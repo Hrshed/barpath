@@ -1,3 +1,4 @@
+import { locale, tr } from "../i18n/index";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useWorkout } from "./context";
@@ -6,7 +7,6 @@ import type { Settings as Preferences } from "./types";
 import { appUrl, repositoryUrl } from "../urls";
 import { database, download } from "../storage";
 import { RecordingPlayer } from "../components/RecordingPlayer";
-
 export function Settings() {
   const ctx = useWorkout(),
     [form, setForm] = useState(ctx.settings),
@@ -56,13 +56,13 @@ export function Settings() {
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">YOUR PHONE. YOUR TRAINING.</p>
-          <h1>Settings</h1>
-          <p>Local preferences and storage.</p>
+          <p className="eyebrow">{tr("YOUR PHONE. YOUR TRAINING.")}</p>
+          <h1>{tr("Settings")}</h1>
+          <p>{tr("Local preferences and storage.")}</p>
         </div>
       </div>
       <section className="card">
-        <h2>Training preferences</h2>
+        <h2>{tr("Training preferences")}</h2>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -75,7 +75,26 @@ export function Settings() {
         >
           <div className="form-grid">
             <label>
-              Display units
+              {tr("Language")}
+              <select
+                aria-label={tr("Language")}
+                value={form.language ?? "auto"}
+                onChange={(e) => {
+                  const language = e.target.value as Preferences["language"];
+                  const next = { ...ctx.settings, language };
+                  setForm((f) => ({ ...f, language }));
+                  void ctx.act(() => putSettings(next));
+                }}
+              >
+                <option value="auto">{tr("Device default")}</option>
+                <option value="en">English</option>
+                <option value="de">Deutsch</option>
+                <option value="tr">Türkçe</option>
+                <option value="zh">中文</option>
+              </select>
+            </label>
+            <label>
+              {tr("Display units") + " "}
               <select
                 value={form.units}
                 onChange={(e) =>
@@ -85,12 +104,13 @@ export function Settings() {
                   })
                 }
               >
-                <option value="kg">kg</option>
-                <option value="lb">lb</option>
+                <option value="kg">{tr("kg")}</option>
+                <option value="lb">{tr("lb")}</option>
               </select>
             </label>
             <label>
-              Percentage load increment ({form.units})
+              {tr("Percentage load increment (")}
+              {form.units})
               <input
                 type="number"
                 min="0.01"
@@ -100,7 +120,7 @@ export function Settings() {
               />
             </label>
             <label>
-              Default rest (seconds)
+              {tr("Default rest (seconds)") + " "}
               <input
                 type="number"
                 min="0"
@@ -112,7 +132,7 @@ export function Settings() {
               />
             </label>
             <label>
-              Video recording
+              {tr("Video recording") + " "}
               <select
                 value={form.videoPolicy}
                 onChange={(e) =>
@@ -121,13 +141,15 @@ export function Settings() {
                   })
                 }
               >
-                <option value="ask">Ask before each camera set</option>
-                <option value="never">Metrics only by default</option>
-                <option value="always">Save video with camera sets</option>
+                <option value="ask">{tr("Ask before each camera set")}</option>
+                <option value="never">{tr("Metrics only by default")}</option>
+                <option value="always">
+                  {tr("Save video with camera sets")}
+                </option>
               </select>
             </label>
             <label>
-              Camera profile
+              {tr("Camera profile") + " "}
               <select
                 value={form.cameraPreset}
                 onChange={(e) =>
@@ -136,11 +158,13 @@ export function Settings() {
                   })
                 }
               >
-                <option value="iphone17">iPhone 17 main camera (26 mm)</option>
-                <option value="iphone17pro">
-                  iPhone 17 Pro main camera (24 mm)
+                <option value="iphone17">
+                  {tr("iPhone 17 main camera (26 mm)")}
                 </option>
-                <option value="auto">Other / browser estimate</option>
+                <option value="iphone17pro">
+                  {tr("iPhone 17 Pro main camera (24 mm)")}
+                </option>
+                <option value="auto">{tr("Other / browser estimate")}</option>
               </select>
             </label>
           </div>
@@ -150,35 +174,44 @@ export function Settings() {
               checked={form.restSound}
               onChange={(e) => change({ restSound: e.target.checked })}
             />{" "}
-            Rest timer sound
+            {tr("Rest timer sound") + " "}
           </label>
           <p className="muted">
-            Rest timers use the clock and survive reopening the app. iPhone
-            background sound is best effort; the timer catches up when you
-            return.
+            {tr(
+              "Rest timers use the clock and survive reopening the app. iPhone background sound is best effort; the timer catches up when you return.",
+            )}
           </p>
           <div className="action-row">
             <button className="button primary" type="submit">
-              Save preferences
+              {tr("Save preferences")}
             </button>
-            {saved && <span role="status">Preferences saved ✓</span>}
+            {saved && (
+              <span role="status">{tr("Preferences saved \u2713")}</span>
+            )}
           </div>
         </form>
       </section>
       <section className="card">
-        <h2>On-device storage</h2>
+        <h2>{tr("On-device storage")}</h2>
         <p>
-          Workouts, captures, and videos stay in this browser on this phone.
-          Clearing website data removes them. Download videos you want to keep.
+          {tr(
+            "Workouts, captures, and videos stay in this browser on this phone. Clearing website data removes them. Download videos you want to keep.",
+          )}
         </p>
         {storage && (
           <p className="muted">
-            {((storage.usage ?? 0) / 1048576).toFixed(1)} MB used ·{" "}
-            {((storage.quota ?? 0) / 1073741824).toFixed(1)} GB browser
-            allowance
-            {persistent !== null
-              ? ` · ${persistent ? "persistent storage granted" : "storage managed by browser"}`
-              : ""}
+            {tr("{{v0}} MB used \u00B7 {{v1}} GB browser allowance {{v2}}", {
+              v0: ((storage.usage ?? 0) / 1048576).toFixed(1),
+              v1: ((storage.quota ?? 0) / 1073741824).toFixed(1),
+              v2:
+                persistent !== null
+                  ? tr(" \u00B7 {{v0}}", {
+                      v0: persistent
+                        ? "persistent storage granted"
+                        : "storage managed by browser",
+                    })
+                  : "",
+            })}
           </p>
         )}
         <div className="action-row">
@@ -186,7 +219,7 @@ export function Settings() {
             className="button small"
             onClick={() => void ctx.act(exportData)}
           >
-            Export all metrics & plans
+            {tr("Export all metrics & plans")}
           </button>
           <button
             className="text-button"
@@ -203,21 +236,25 @@ export function Settings() {
                 .catch((e) => ctx.setError(String(e)))
             }
           >
-            Request persistent storage
+            {tr("Request persistent storage")}
           </button>
         </div>
         <p className="muted small-copy">
-          Metrics backup excludes video bytes. Download videos individually
-          below or in History. Keep the app installed for the best offline
-          experience.
+          {tr(
+            "Metrics backup excludes video bytes. Download videos individually below or in History. Keep the app installed for the best offline experience.",
+          )}
         </p>
         <details>
-          <summary>Manage saved videos ({ctx.recordings.length})</summary>
+          <summary>
+            {tr("Manage saved videos ({{v0}})", { v0: ctx.recordings.length })}
+          </summary>
           {ctx.recordings.map((r) => (
             <details className="card" key={r.id}>
               <summary>
-                {new Date(r.createdAt).toLocaleString()} ·{" "}
-                {(r.bytes / 1048576).toFixed(1)} MB
+                {tr("{{v0}} \u00B7 {{v1}} MB", {
+                  v0: new Date(r.createdAt).toLocaleString(locale()),
+                  v1: (r.bytes / 1048576).toFixed(1),
+                })}
               </summary>
               <RecordingPlayer recording={r} />
             </details>
@@ -225,24 +262,24 @@ export function Settings() {
         </details>
       </section>
       <section className="card">
-        <h2>Velocity & program tools</h2>
+        <h2>{tr("Velocity & program tools")}</h2>
         <p>
-          The current estimator uses camera tracking and motion sensors. It
-          needs real-device validation. Estimated RPE is a rough velocity-loss
-          heuristic and is stored with its method, inputs, and confidence.
+          {tr(
+            "The current estimator uses camera tracking and motion sensors. It needs real-device validation. Estimated RPE is a rough velocity-loss heuristic and is stored with its method, inputs, and confidence.",
+          )}
         </p>
         <div className="action-row">
           <Link className="inline-link" to="/measure">
-            Velocity & calibration lab ↗
+            {tr("Velocity & calibration lab \u2197")}
           </Link>
           <Link className="inline-link" to="/progress/1rm">
-            Tested 1RMs ↗
+            {tr("Tested 1RMs \u2197")}
           </Link>
           <a className="inline-link" href={appUrl("rule.md")} download>
-            Program conversion rules ↗
+            {tr("Program conversion rules \u2197")}
           </a>
           <a className="inline-link" href={repositoryUrl}>
-            Source & attribution ↗
+            {tr("Source & attribution \u2197")}
           </a>
         </div>
       </section>

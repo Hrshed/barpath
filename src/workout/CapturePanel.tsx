@@ -1,3 +1,4 @@
+import { tr } from "../i18n/index";
 import { useEffect, useRef, useState } from "react";
 import { CaptureEngine } from "../capture/engine";
 import { SetRecorder } from "../capture/recorder";
@@ -16,7 +17,6 @@ import type { Workout } from "./types";
 import { numberText } from "./logic";
 import { primeRestAudio } from "../components/RestTimer";
 import { download } from "../storage";
-
 export function CapturePanel({
   workout,
   initialSet,
@@ -357,13 +357,13 @@ export function CapturePanel({
   const inFlight = phase === "lifting" || saving;
   return (
     <Dialog
-      title="Capture a set"
+      title={tr("Capture a set")}
       wide
       onClose={() => void close()}
       locked={saving}
     >
       <label>
-        Set to capture
+        {tr("Set to capture") + " "}
         <select
           value={setId}
           disabled={inFlight || phase === "starting"}
@@ -383,31 +383,35 @@ export function CapturePanel({
         >
           {workout.sets.map((s) => (
             <option key={s.id} value={s.id}>
-              {s.exercise.name} · set {s.round + 1}
-              {s.status === "completed" ? " ✓" : ""}
+              {tr("{{v0}} \u00B7 set {{v1}}{{v2}}", {
+                v0: s.exercise.name,
+                v1: s.round + 1,
+                v2: s.status === "completed" ? " \u2713" : "",
+              })}
             </option>
           ))}
         </select>
       </label>
       {velocity && videoChoice === null && (
         <div className="card">
-          <h3>Keep a video of this set?</h3>
+          <h3>{tr("Keep a video of this set?")}</h3>
           <p>
-            Metrics are saved either way. Video uses local storage on this
-            phone.
+            {tr(
+              "Metrics are saved either way. Video uses local storage on this phone.",
+            )}
           </p>
           <div className="action-row">
             <button
               className="button small"
               onClick={() => setVideoChoice(false)}
             >
-              Metrics only
+              {tr("Metrics only")}
             </button>
             <button
               className="button small"
               onClick={() => setVideoChoice(true)}
             >
-              Save video too
+              {tr("Save video too")}
             </button>
           </div>
           <label className="check-label">
@@ -416,7 +420,7 @@ export function CapturePanel({
               checked={remember}
               onChange={(e) => setRemember(e.target.checked)}
             />{" "}
-            Remember my choice
+            {tr("Remember my choice") + " "}
           </label>
         </div>
       )}
@@ -426,13 +430,13 @@ export function CapturePanel({
         !inFlight && (
           <div className="action-row">
             <span className="muted">
-              {videoChoice ? "Video + metrics" : "Metrics only"}
+              {videoChoice ? tr("Video + metrics") : tr("Metrics only")}
             </span>
             <button
               className="text-button"
               onClick={() => setVideoChoice(null)}
             >
-              Change recording choice
+              {tr("Change recording choice")}
             </button>
             <label className="check-label">
               <input
@@ -440,20 +444,24 @@ export function CapturePanel({
                 checked={remember}
                 onChange={(e) => setRemember(e.target.checked)}
               />{" "}
-              Remember my choice
+              {tr("Remember my choice") + " "}
             </label>
           </div>
         )}
       <p className="muted">
         {velocity
-          ? "Use the main rear camera in portrait. Trace the plate face, tap its sleeve centre, then scan it with a small sideways movement. Settle the phone before lifting."
-          : "Video only for this exercise. Enter reps and load in the set log."}
+          ? tr(
+              "Use the main rear camera in portrait. Trace the plate face, tap its sleeve centre, then scan it with a small sideways movement. Settle the phone before lifting.",
+            )
+          : tr(
+              "Video only for this exercise. Enter reps and load in the set log.",
+            )}
       </p>
       <div
         className={`camera-layout ${selected.exercise.velocityLift ? "with-tools" : ""}`}
       >
         {selected.exercise.velocityLift && (
-          <aside className="capture-mode-tools" aria-label="Camera tools">
+          <aside className="capture-mode-tools" aria-label={tr("Camera tools")}>
             <button
               className={`button small ${!videoOnly ? "primary" : ""}`}
               aria-pressed={!videoOnly}
@@ -467,7 +475,7 @@ export function CapturePanel({
                 setPhase("idle");
               }}
             >
-              ◎ Velocity
+              {tr("\u25CE Velocity")}
             </button>
             <button
               className={`button small ${videoOnly ? "primary" : ""}`}
@@ -482,7 +490,7 @@ export function CapturePanel({
                 setPhase("idle");
               }}
             >
-              ▻ Video only
+              {tr("\u25BB Video only")}
             </button>
           </aside>
         )}
@@ -497,46 +505,51 @@ export function CapturePanel({
             playsInline
             muted
             autoPlay
-            aria-label="Live camera"
+            aria-label={tr("Live camera")}
           />
           <canvas
             ref={canvas}
             onPointerDown={point}
-            aria-label="Plate selection"
+            aria-label={tr("Plate selection")}
           />
           {phase === "lifting" && (
             <div className="capture-readout">
               {velocity
-                ? `${numberText(speed, 2)} m/s · ${reps} reps`
-                : "● Recording"}
+                ? tr("{{v0}} m/s \u00B7 {{v1}} reps", {
+                    v0: numberText(speed, 2),
+                    v1: reps,
+                  })
+                : tr("\u25CF Recording")}
             </div>
           )}
         </div>
       </div>
       <p className="capture-instructions">
         {phase === "outline"
-          ? "Tap at least four points around the plate face in order."
+          ? tr("Tap at least four points around the plate face in order.")
           : phase === "hub"
-            ? "Tap the centre of the bar sleeve."
+            ? tr("Tap the centre of the bar sleeve.")
             : phase === "scan"
-              ? scanStatus
+              ? tr(scanStatus)
               : phase === "ready"
-                ? "Ready. Keep the phone fixed."
+                ? tr("Ready. Keep the phone fixed.")
                 : phase === "starting"
-                  ? "Opening camera and motion sensors…"
+                  ? tr("Opening camera and motion sensors\u2026")
                   : phase === "lifting"
-                    ? "Set in progress."
-                    : "Open the camera when you are ready."}
+                    ? tr("Set in progress.")
+                    : tr("Open the camera when you are ready.")}
       </p>
       {calibration && (
         <p className="muted">
-          Estimated face: {numberText(calibration.widthM * 100)} ×{" "}
-          {numberText(calibration.heightM * 100)} cm
+          {tr("Estimated face: {{v0}} \u00D7 {{v1}} cm", {
+            v0: numberText(calibration.widthM * 100),
+            v1: numberText(calibration.heightM * 100),
+          })}
         </p>
       )}
       {error && (
         <p className="form-error" role="alert">
-          {error}
+          {tr(error)}
         </p>
       )}
       {failedCapture && (
@@ -550,7 +563,7 @@ export function CapturePanel({
               pending.current = persist(failedCapture.session);
             }}
           >
-            Retry saving take
+            {tr("Retry saving take")}
           </button>
           <button
             className="text-button"
@@ -562,13 +575,13 @@ export function CapturePanel({
               )
             }
           >
-            Download unsaved take metrics
+            {tr("Download unsaved take metrics")}
           </button>
         </div>
       )}
       {message && (
         <p role="status" className="success-message">
-          {message}
+          {tr(message)}
         </p>
       )}
       <div className="action-row">
@@ -578,7 +591,7 @@ export function CapturePanel({
             disabled={saving || (velocity && videoChoice === null)}
             onClick={() => void startCamera()}
           >
-            Open camera
+            {tr("Open camera")}
           </button>
         )}
         {phase === "outline" && (
@@ -587,7 +600,7 @@ export function CapturePanel({
               className="text-button"
               onClick={() => setOutline(outline.slice(0, -1))}
             >
-              Undo point
+              {tr("Undo point")}
             </button>
             <button
               className="button small"
@@ -601,13 +614,13 @@ export function CapturePanel({
                   );
               }}
             >
-              Close outline
+              {tr("Close outline")}
             </button>
           </>
         )}
         {phase === "hub" && (
           <button className="text-button" onClick={() => setPhase("outline")}>
-            Edit outline
+            {tr("Edit outline")}
           </button>
         )}
         {phase === "scan" && (
@@ -622,7 +635,7 @@ export function CapturePanel({
               }
             }}
           >
-            Finish scan
+            {tr("Finish scan")}
           </button>
         )}
         {phase === "ready" && (
@@ -632,7 +645,7 @@ export function CapturePanel({
               disabled={saving || (velocity && videoChoice === null)}
               onClick={() => void begin()}
             >
-              Start capture
+              {tr("Start capture")}
             </button>
             {velocity && (
               <button
@@ -644,7 +657,7 @@ export function CapturePanel({
                   engine.current?.rescan();
                 }}
               >
-                Fresh scan
+                {tr("Fresh scan")}
               </button>
             )}
           </>
@@ -656,14 +669,14 @@ export function CapturePanel({
               disabled={saving}
               onClick={() => stop(true)}
             >
-              ✓ Save take & complete set
+              {tr("\u2713 Save take & complete set")}
             </button>
             <button
               className="button small"
               disabled={saving}
               onClick={() => stop(false)}
             >
-              Save take only
+              {tr("Save take only")}
             </button>
           </>
         )}
@@ -672,13 +685,14 @@ export function CapturePanel({
           disabled={saving}
           onClick={() => void close()}
         >
-          {saving ? "Saving…" : "Close camera"}
+          {saving ? tr("Saving\u2026") : tr("Close camera")}
         </button>
       </div>
       {phase === "ready" && velocity && (
         <p className="muted">
-          You can capture the next set here while the camera stays open.
-          Movement, backgrounding, or closing the camera requires a fresh scan.
+          {tr(
+            "You can capture the next set here while the camera stays open. Movement, backgrounding, or closing the camera requires a fresh scan.",
+          )}
         </p>
       )}
     </Dialog>

@@ -1,16 +1,7 @@
 import type { ProgramDay } from "./schema";
 import type { Workout } from "./types";
 export function focusName(day: ProgramDay) {
-  if (day.focus) return day.focus.trim().toLowerCase();
-  const match = day.name.match(
-    /\b(push|pull|legs?|arms?|upper|lower|full body|chest|back|shoulders)\b/i,
-  );
-  return match
-    ? match[0].replace(/^leg$/i, "Legs").replace(/^arm$/i, "Arms").toLowerCase()
-    : day.name
-        .replace(/\b(first|second|third|day|[1-7ab])\b/gi, "")
-        .trim()
-        .toLowerCase() || day.name.toLowerCase();
+  return (day.focus?.trim() || day.name.trim()).toLowerCase();
 }
 export function weekProgress(
   days: ProgramDay[],

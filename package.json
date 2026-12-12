@@ -13,18 +13,21 @@
     "vendor:download": "python3 scripts/vendor.py",
     "icons": "node scripts/icons.mjs",
     "format": "prettier --write src tests vite.config.ts vitest.config.ts playwright.config.ts tsconfig.json package.json index.html",
-    "prebuild": "npm run program:generate && node scripts/legal.mjs",
+    "prebuild": "npm run locales:generate && npm run program:generate && node scripts/legal.mjs",
     "test:pages": "BASE_PATH=/barpath/ npm run build && PAGES_TEST=1 BASE_PATH=/barpath/ playwright test",
-    "program:generate": "node --experimental-strip-types scripts/program-artifacts.mjs"
+    "program:generate": "node --experimental-strip-types scripts/program-artifacts.mjs",
+    "locales:generate": "node scripts/locales.mjs"
   },
   "dependencies": {
     "@techstark/opencv-js": "^4.12.0-release.1",
     "chart.js": "^4.5.1",
+    "i18next": "^27.2.12",
     "idb": "^8.0.3",
     "ml-matrix": "^6.12.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-hook-form": "^7.93.0",
+    "react-i18next": "^18.0.3",
     "react-router-dom": "^7.18.7",
     "workbox-core": "^7.4.1",
     "workbox-precaching": "^7.4.1",

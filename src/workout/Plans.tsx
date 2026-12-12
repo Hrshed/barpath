@@ -1,3 +1,4 @@
+import { tr } from "../i18n/index";
 import { useState } from "react";
 import { useWorkout } from "./context";
 import { ProgramEditor } from "./ProgramEditor";
@@ -16,7 +17,6 @@ import {
 import { Dialog } from "../components/Dialog";
 import { download } from "../storage";
 import { appUrl } from "../urls";
-
 export function Plans() {
   const { programs, attempts, settings, exercises, act } = useWorkout();
   const [edit, setEdit] = useState<Program | "new" | null>(null),
@@ -29,7 +29,7 @@ export function Plans() {
   async function importFile(file?: File) {
     if (!file) return;
     try {
-      if (file.size > 1_000_000)
+      if (file.size > 1000000)
         throw new Error("Programs must be smaller than 1 MB.");
       const parsed = parseProgram(JSON.parse(await file.text()));
       const conflicts = programConflicts(parsed.exercises, exercises);
@@ -44,44 +44,45 @@ export function Plans() {
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">MAKE ROOM FOR PROGRESS</p>
-          <h1>Plans</h1>
-          <p>Build a training block. Bring it to the gym.</p>
+          <p className="eyebrow">{tr("MAKE ROOM FOR PROGRESS")}</p>
+          <h1>{tr("Plans")}</h1>
+          <p>{tr("Build a training block. Bring it to the gym.")}</p>
         </div>
         <button className="button primary" onClick={() => setEdit("new")}>
-          + New program
+          {tr("+ New program")}
         </button>
       </div>
       <section className="card import-card">
         <div>
-          <h2>Bring your own program</h2>
+          <h2>{tr("Bring your own program")}</h2>
           <p>
-            Import a validated JSON file. Your existing workouts and tested 1RMs
-            stay in place.
+            {tr(
+              "Import a validated JSON file. Your existing workouts and tested 1RMs stay in place.",
+            )}
           </p>
           <div className="action-row">
             <a className="inline-link" href={appUrl("rule.md")} download>
-              LLM conversion rules ↗
+              {tr("LLM conversion rules \u2197")}
             </a>
             <a
               className="inline-link"
               href={appUrl("program.schema.json")}
               download
             >
-              JSON schema ↗
+              {tr("JSON schema \u2197")}
             </a>
             <a
               className="inline-link"
               href={appUrl("program.example.json")}
               download
             >
-              Example JSON ↗
+              {tr("Example JSON \u2197")}
             </a>
           </div>
         </div>
         <div className="action-row">
           <label className="button small file-button">
-            Import JSON
+            {tr("Import JSON") + " "}
             <input
               type="file"
               accept=".json,application/json"
@@ -95,46 +96,51 @@ export function Plans() {
             className="text-button"
             onClick={() => setPreview(structuredClone(exampleProgram))}
           >
-            Preview example
+            {tr("Preview example")}
           </button>
         </div>
       </section>
       {error && (
         <p className="form-error" role="alert">
-          {error}
+          {tr(error)}
         </p>
       )}
       {!programs.length && (
         <div className="empty-state">
-          <h2>Your next block starts here.</h2>
-          <p>Create a plan or import one using the format above.</p>
+          <h2>{tr("Your next block starts here.")}</h2>
+          <p>{tr("Create a plan or import one using the format above.")}</p>
         </div>
       )}
       <div className="card-grid">
         {programs.map((p) => (
           <article className="card" key={p.id}>
             <p className="eyebrow">
-              {p.active ? "ACTIVE PROGRAM" : "SAVED PROGRAM"} ·{" "}
-              {p.document.units}
+              {tr("{{v0}} \u00B7 {{v1}}", {
+                v0: p.active ? tr("ACTIVE PROGRAM") : tr("SAVED PROGRAM"),
+                v1: p.document.units,
+              })}
             </p>
             <h2>{p.document.name}</h2>
             <p>
-              {p.document.weeks.length} weeks ·{" "}
-              {p.document.weeks.reduce(
-                (n, w) => n + w.days.filter((d) => d.blocks.length).length,
-                0,
-              )}{" "}
-              training days
+              {tr("{{v0}} weeks \u00B7 {{v1}} training days", {
+                v0: p.document.weeks.length,
+                v1: p.document.weeks.reduce(
+                  (n, w) => n + w.days.filter((d) => d.blocks.length).length,
+                  0,
+                ),
+              })}
             </p>
             {p.startDate && (
-              <p className="muted">Week 1, day 1: {p.startDate}</p>
+              <p className="muted">
+                {tr("Week 1, day 1: {{v0}}", { v0: p.startDate })}
+              </p>
             )}
             <div className="action-row">
               <button className="button small" onClick={() => setView(p)}>
-                View targets
+                {tr("View targets")}
               </button>
               <button className="text-button" onClick={() => setEdit(p)}>
-                Edit
+                {tr("Edit")}
               </button>
               <button
                 className="text-button"
@@ -143,7 +149,7 @@ export function Plans() {
                   setActivate(p);
                 }}
               >
-                {p.active ? "Change start" : "Activate"}
+                {p.active ? tr("Change start") : tr("Activate")}
               </button>
             </div>
             <div className="action-row">
@@ -158,7 +164,7 @@ export function Plans() {
                   )
                 }
               >
-                Duplicate
+                {tr("Duplicate")}
               </button>
               <button
                 className="text-button"
@@ -170,13 +176,13 @@ export function Plans() {
                   )
                 }
               >
-                Export JSON
+                {tr("Export JSON")}
               </button>
               <button
                 className="text-button danger-text"
                 onClick={() => setRemove(p)}
               >
-                Delete
+                {tr("Delete")}
               </button>
             </div>
           </article>
@@ -184,7 +190,7 @@ export function Plans() {
       </div>
       {edit && (
         <Dialog
-          title={edit === "new" ? "New program" : "Edit program"}
+          title={edit === "new" ? tr("New program") : tr("Edit program")}
           wide
           onClose={() => setEdit(null)}
         >
@@ -195,11 +201,16 @@ export function Plans() {
         </Dialog>
       )}
       {preview && (
-        <Dialog title="Import preview" wide onClose={() => setPreview(null)}>
+        <Dialog
+          title={tr("Import preview")}
+          wide
+          onClose={() => setPreview(null)}
+        >
           <ProgramPreview document={preview} />
           <p className="muted">
-            Save as a new program. Activate it separately to choose its start
-            date.
+            {tr(
+              "Save as a new program. Activate it separately to choose its start date.",
+            )}
           </p>
           <button
             className="button primary"
@@ -211,7 +222,7 @@ export function Plans() {
               })
             }
           >
-            Save new copy
+            {tr("Save new copy")}
           </button>
         </Dialog>
       )}
@@ -221,14 +232,17 @@ export function Plans() {
         </Dialog>
       )}
       {activate && (
-        <Dialog title="Activate program" onClose={() => setActivate(null)}>
+        <Dialog
+          title={tr("Activate program")}
+          onClose={() => setActivate(null)}
+        >
           <p>
-            Choose the date for week 1, day 1. This creates a fixed calendar;
-            missed workouts can be started later or rescheduled. Your active
-            workout keeps its existing targets.
+            {tr(
+              "Choose the date for week 1, day 1. This creates a fixed calendar; missed workouts can be started later or rescheduled. Your active workout keeps its existing targets.",
+            )}
           </p>
           <label>
-            Start date
+            {tr("Start date") + " "}
             <input
               type="date"
               value={start}
@@ -245,15 +259,17 @@ export function Plans() {
               })
             }
           >
-            Activate {activate.document.name}
+            {tr("Activate {{v0}}", { v0: activate.document.name })}
           </button>
         </Dialog>
       )}
       {remove && (
-        <Dialog title="Delete program?" onClose={() => setRemove(null)}>
+        <Dialog title={tr("Delete program?")} onClose={() => setRemove(null)}>
           <p>
-            Remove {remove.document.name} from Plans? Saved workouts and tested
-            1RMs will remain.
+            {tr(
+              "Remove {{v0}} from Plans? Saved workouts and tested 1RMs will remain.",
+              { v0: remove.document.name },
+            )}
           </p>
           <div className="action-row">
             <button
@@ -266,10 +282,10 @@ export function Plans() {
                 })
               }
             >
-              Delete program
+              {tr("Delete program")}
             </button>
             <button className="button small" onClick={() => setRemove(null)}>
-              Keep program
+              {tr("Keep program")}
             </button>
           </div>
         </Dialog>
@@ -283,32 +299,43 @@ function ProgramPreview({ document: p }: { document: ProgramDocument }) {
     <div className="program-preview">
       <h3>{p.name}</h3>
       <p>
-        {p.units} · {p.weeks.length} weeks
+        {tr("{{v0}} \u00B7 {{v1}} weeks", { v0: p.units, v1: p.weeks.length })}
       </p>
       {p.notes && <p className="preserve-lines">{p.notes}</p>}
-      {p.source && <p className="muted">Source: {p.source}</p>}
+      {p.source && (
+        <p className="muted">{tr("Source: {{v0}}", { v0: p.source })}</p>
+      )}
       {p.weeks.map((w) => (
         <details key={w.week} className="preview-week">
           <summary>
-            Week {w.week} · {w.days.filter((d) => d.blocks.length).length}{" "}
-            sessions
+            {tr("Week {{v0}} \u00B7 {{v1}} sessions", {
+              v0: w.week,
+              v1: w.days.filter((d) => d.blocks.length).length,
+            })}
           </summary>
-          <h3>Week {w.week}</h3>
+          <h3>{tr("Week {{v0}}", { v0: w.week })}</h3>
           {w.notes && <p>{w.notes}</p>}
           {w.days.map((d) => (
             <div key={d.day} className="preview-day">
               <h4>
-                Day {d.day} · {d.name}
+                {tr("Day {{v0}} \u00B7 {{v1}}", { v0: d.day, v1: d.name })}
               </h4>
-              {!d.blocks.length && <p>Rest day</p>}
+              {!d.blocks.length && <p>{tr("Rest day")}</p>}
               {d.notes && <p>{d.notes}</p>}
               {d.blocks.map((b, bi) => (
                 <div key={bi}>
                   <p className="eyebrow">
-                    {b.kind === "superset"
-                      ? `SUPERSET · ${b.roundRestSeconds ?? settings.defaultRestSeconds}s ROUND REST`
-                      : "STRAIGHT SETS"}{" "}
-                    {b.name}
+                    {tr("{{v0}} {{v1}}", {
+                      v0:
+                        b.kind === "superset"
+                          ? tr("SUPERSET \u00B7 {{v0}}s ROUND REST", {
+                              v0:
+                                b.roundRestSeconds ??
+                                settings.defaultRestSeconds,
+                            })
+                          : tr("STRAIGHT SETS"),
+                      v1: b.name,
+                    })}
                   </p>
                   {b.exercises.map((e, ei) => (
                     <div key={ei}>
@@ -326,20 +353,42 @@ function ProgramPreview({ document: p }: { document: ProgramDocument }) {
                         );
                         return (
                           <p className="muted" key={si}>
-                            Set {si + 1} · {s.kind} · {repTarget(s)} reps ·{" "}
-                            {s.load.kind === "percent1rm"
-                              ? `${s.load.percent}% → `
-                              : ""}
-                            {s.load.kind === "bodyweight"
-                              ? "bodyweight"
-                              : load.rounded !== null
-                                ? `${numberText(fromKg(load.rounded, settings.units))} ${settings.units}`
-                                : s.load.kind === "percent1rm"
-                                  ? "needs tested 1RM"
-                                  : "enter load"}{" "}
-                            · RPE {rpeTarget(s)} ·{" "}
-                            {s.restSeconds ?? settings.defaultRestSeconds}s rest
-                            {s.notes ? ` · ${s.notes}` : ""}
+                            {tr(
+                              "Set {{v0}} \u00B7 {{v1}} \u00B7 {{v2}} reps \u00B7 {{v3}}{{v4}} \u00B7 RPE {{v5}} \u00B7 {{v6}}s rest {{v7}}",
+                              {
+                                v0: si + 1,
+                                v1: s.kind,
+                                v2: repTarget(s),
+                                v3:
+                                  s.load.kind === "percent1rm"
+                                    ? tr("{{v0}}% \u2192 ", {
+                                        v0: s.load.percent,
+                                      })
+                                    : "",
+                                v4:
+                                  s.load.kind === "bodyweight"
+                                    ? tr("bodyweight")
+                                    : load.rounded !== null
+                                      ? tr("{{v0}} {{v1}}", {
+                                          v0: numberText(
+                                            fromKg(
+                                              load.rounded,
+                                              settings.units,
+                                            ),
+                                          ),
+                                          v1: settings.units,
+                                        })
+                                      : s.load.kind === "percent1rm"
+                                        ? tr("needs tested 1RM")
+                                        : tr("enter load"),
+                                v5: rpeTarget(s),
+                                v6:
+                                  s.restSeconds ?? settings.defaultRestSeconds,
+                                v7: s.notes
+                                  ? tr(" \u00B7 {{v0}}", { v0: s.notes })
+                                  : "",
+                              },
+                            )}
                           </p>
                         );
                       })}

@@ -71,6 +71,7 @@ export const blockSchema = z.strictObject({
 });
 export const daySchema = z.strictObject({
   focus: z.string().trim().max(80).optional(),
+  emphasis: z.string().trim().max(160).optional(),
   day: z.number().int().min(1).max(7),
   name: z.string().trim().min(1).max(160),
   blocks: z.array(blockSchema).max(40),
@@ -78,6 +79,7 @@ export const daySchema = z.strictObject({
 });
 export const programSchema = z.strictObject({
   schemaVersion: z.literal(1),
+  trainingStyle: z.string().trim().max(160).optional(),
   name: z.string().trim().min(1).max(160),
   units: z.enum(["kg", "lb"]),
   exercises: z.array(exerciseSchema).min(1).max(200),

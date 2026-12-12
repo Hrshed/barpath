@@ -1,3 +1,4 @@
+import { useLocale, tr } from "./i18n/index";
 import {
   HashRouter,
   Link,
@@ -19,7 +20,7 @@ import "./companion.css";
 function Navigation() {
   const { pathname } = useLocation();
   return (
-    <nav className="companion-nav" aria-label="Main navigation">
+    <nav className="companion-nav" aria-label={tr("Main navigation")}>
       {[
         ["/", "Today", "◷"],
         ["/plans", "Plans", "▤"],
@@ -38,13 +39,14 @@ function Navigation() {
           }
         >
           <span aria-hidden="true">{icon}</span>
-          {label}
+          {tr(label)}
         </NavLink>
       ))}
     </nav>
   );
 }
 function Shell() {
+  useLocale();
   const ctx = useWorkout(),
     location = useLocation(),
     measure = location.pathname === "/measure";
@@ -53,7 +55,7 @@ function Shell() {
       {measure ? (
         <>
           <div className="lab-back">
-            <Link to="/">← Workout companion</Link>
+            <Link to="/">{tr("\u2190 Workout companion")}</Link>
           </div>
           <App />
           <Navigation />
@@ -63,19 +65,22 @@ function Shell() {
           <header className="companion-header">
             <Link className="wordmark" to="/">
               <img src={appUrl("icon.svg")} width="32" height="32" alt="" />
-              barpath<span className="companion-tag">TRAINING JOURNAL</span>
+              {tr("barpath")}
+              <span className="companion-tag">{tr("TRAINING JOURNAL")}</span>
             </Link>
             <Link
               className="header-tool"
               to="/measure"
-              aria-label="Velocity"
-              title="Velocity tool"
+              aria-label={tr("Velocity")}
+              title={tr("Velocity tool")}
             >
               〰
             </Link>
             <span className="local-state">
               <i />
-              {ctx.offlineReady ? "Ready offline" : "Preparing offline files…"}
+              {ctx.offlineReady
+                ? tr("Ready offline")
+                : tr("Preparing offline files\u2026")}
             </span>
           </header>
           <Navigation />
@@ -83,17 +88,17 @@ function Shell() {
             {location.pathname !== "/" &&
               ctx.workouts.some((w) => w.status === "active") && (
                 <Link className="card" to="/">
-                  Workout in progress · Resume training →
+                  {tr("Workout in progress \u00B7 Resume training \u2192")}
                 </Link>
               )}
             {ctx.error && (
               <div className="global-error" role="alert">
-                <p>{ctx.error}</p>
+                <p>{tr(ctx.error)}</p>
                 <button
                   className="text-button"
                   onClick={() => ctx.setError("")}
                 >
-                  Dismiss
+                  {tr("Dismiss")}
                 </button>
               </div>
             )}
@@ -101,21 +106,25 @@ function Shell() {
               <div className="update-banner">
                 <p>
                   {ctx.canUpdate
-                    ? "An app update is ready. Your saved data will stay in place."
-                    : "An app update is ready. Finish or cancel your workout before installing it."}
+                    ? tr(
+                        "An app update is ready. Your saved data will stay in place.",
+                      )
+                    : tr(
+                        "An app update is ready. Finish or cancel your workout before installing it.",
+                      )}
                 </p>
                 <button
                   className="button small"
                   disabled={!ctx.canUpdate}
                   onClick={ctx.updateApp}
                 >
-                  Update app
+                  {tr("Update app")}
                 </button>
               </div>
             )}
             {ctx.loading ? (
               <p role="status" className="empty-state">
-                Opening your training journal…
+                {tr("Opening your training journal\u2026")}
               </p>
             ) : (
               <Routes>
@@ -137,8 +146,8 @@ function Shell() {
             )}
           </main>
           <footer className="companion-footer">
-            <span>BUILT FOR YOUR NEXT REP</span>
-            <span>LOCAL STORAGE · NO ACCOUNT</span>
+            <span>{tr("BUILT FOR YOUR NEXT REP")}</span>
+            <span>{tr("LOCAL STORAGE \u00B7 NO ACCOUNT")}</span>
           </footer>
         </div>
       )}

@@ -21,7 +21,7 @@ for (const path of [...new Set(packages)].sort()) {
   if (!names.length) throw new Error(`Missing license text for ${pkg.name}`);
   for (const name of names)
     output.push(
-      `\n${"=".repeat(72)}\n${pkg.name} ${pkg.version} — ${name}\n\n${await readFile(join(path, name), "utf8")}`,
+      `\n${"=".repeat(72)}\n${pkg.name} ${pkg.version} — ${name}\n\n${(await readFile(join(path, name), "utf8")).replace(/\r\n/g, "\n").replace(/[ \t]+$/gm, "")}`,
     );
 }
 for (const path of [

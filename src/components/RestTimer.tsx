@@ -1,6 +1,6 @@
+import { tr } from "../i18n/index";
 import { useEffect, useRef, useState } from "react";
 import type { Workout } from "../workout/types";
-
 let audio: AudioContext | null = null;
 export function primeRestAudio() {
   try {
@@ -56,13 +56,18 @@ export function RestTimer({
   }, [deadline, seconds, sound]);
   if (!deadline) return null;
   return (
-    <section className="rest-timer" aria-label="Rest timer">
+    <section className="rest-timer" aria-label={tr("Rest timer")}>
       <div>
         <p className="eyebrow">
-          {seconds ? "REST · " + workout.restLabel : "REST COMPLETE"}
+          {seconds
+            ? tr("REST · {{label}}", { label: workout.restLabel })
+            : tr("REST COMPLETE")}
         </p>
         <strong role="timer">
-          {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+          {tr("{{v0}}:{{v1}}", {
+            v0: Math.floor(seconds / 60),
+            v1: String(seconds % 60).padStart(2, "0"),
+          })}
         </strong>
       </div>
       <div className="timer-controls">
@@ -70,13 +75,13 @@ export function RestTimer({
           className="text-button"
           onClick={() => onChange(Math.max(Date.now(), deadline) + 30000)}
         >
-          +30 sec
+          {tr("+30 sec")}
         </button>
         <button className="text-button" onClick={onToggleSound}>
-          {sound ? "Mute" : "Unmute"}
+          {sound ? tr("Mute") : tr("Unmute")}
         </button>
         <button className="button small" onClick={() => onChange(null)}>
-          {seconds ? "Skip rest" : "Dismiss"}
+          {seconds ? tr("Skip rest") : tr("Dismiss")}
         </button>
       </div>
     </section>

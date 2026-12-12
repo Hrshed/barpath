@@ -1,3 +1,4 @@
+import { exerciseLabel, tr } from "../i18n/index";
 import { useState } from "react";
 import { ExercisePicker } from "./ExercisePicker";
 import { Dialog } from "../components/Dialog";
@@ -30,7 +31,7 @@ export function AddExercise({
       />
     );
   return (
-    <Dialog title={exercise.name} onClose={onClose}>
+    <Dialog title={exerciseLabel(exercise)} onClose={onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -50,7 +51,7 @@ export function AddExercise({
       >
         <div className="form-grid">
           <label>
-            Sets
+            {tr("Sets") + " "}
             <input
               required
               min="1"
@@ -62,7 +63,7 @@ export function AddExercise({
             />
           </label>
           <label>
-            Reps
+            {tr("Reps") + " "}
             <input
               required
               min="1"
@@ -74,14 +75,15 @@ export function AddExercise({
             />
           </label>
           <label>
-            Load ({workout.units})
+            {tr("Load (")}
+            {workout.units})
             <input
               min="0"
               step="any"
               type="number"
               inputMode="decimal"
               value={weight}
-              placeholder="Enter during set"
+              placeholder={tr("Enter during set")}
               onChange={(e) => setWeight(e.target.value)}
             />
           </label>
@@ -92,19 +94,21 @@ export function AddExercise({
             checked={bodyweight}
             onChange={(e) => setBodyweight(e.target.checked)}
           />{" "}
-          Bodyweight
+          {tr("Bodyweight") + " "}
         </label>
         <p className="muted small-copy">
-          Total external load; for a pair of dumbbells, log the combined weight.
+          {tr(
+            "Total external load; for a pair of dumbbells, log the combined weight.",
+          )}
         </p>
         <div className="action-row">
-          <button className="button primary">Add exercise</button>
+          <button className="button primary">{tr("Add exercise")}</button>
           <button
             type="button"
             className="text-button"
             onClick={() => setExercise(null)}
           >
-            Choose another
+            {tr("Choose another")}
           </button>
         </div>
       </form>

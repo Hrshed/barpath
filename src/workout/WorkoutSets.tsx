@@ -1,13 +1,17 @@
+import { exerciseLabel, tr } from "../i18n/index";
 import { useState, type CSSProperties } from "react";
 import type { Workout, SetLog } from "./types";
 import { SetCard } from "./Today";
 import { useWorkout } from "./context";
 import { appendSet } from "./repository";
 import { SetRest } from "./SetRest";
-
 export function workoutGroups(workout: Workout) {
   const warmups = workout.sets.filter((s) => s.prescription.kind === "warmup");
-  const groups: { id: string; name: string; rows: SetLog[] }[] = warmups.length
+  const groups: {
+    id: string;
+    name: string;
+    rows: SetLog[];
+  }[] = warmups.length
     ? [{ id: "warmups", name: "Warm-up", rows: warmups }]
     : [];
   for (const block of new Set(workout.sets.map((s) => s.block))) {
@@ -79,7 +83,13 @@ export function WorkoutSets({
             }
           >
             <summary>
-              <strong>{g.name}</strong>
+              <strong>
+                {g.id === "warmups"
+                  ? tr("Warm-up")
+                  : Array.from(
+                      new Set(g.rows.map((s) => exerciseLabel(s.exercise))),
+                    ).join(" + ")}
+              </strong>
               <span className="exercise-capture-actions">
                 {(["video", "velocity"] as const).map((mode) => {
                   const chosen =
@@ -93,32 +103,41 @@ export function WorkoutSets({
                       }
                       title={
                         mode === "velocity"
-                          ? "Measure bar velocity"
-                          : "Record set video"
+                          ? tr("Measure bar velocity")
+                          : tr("Record set video")
                       }
-                      aria-label={mode === "video" ? "Record" : "Velocity"}
+                      aria-label={
+                        mode === "video" ? tr("Record") : tr("Velocity")
+                      }
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
                         onCapture(chosen.id, mode);
                       }}
                     >
-                      {mode === "video" ? "◉" : "〰"}
-                      <span>{mode === "video" ? "Record" : "Velocity"}</span>
+                      {mode === "video" ? "\u25C9" : "\u3030"}
+                      <span>
+                        {mode === "video" ? tr("Record") : tr("Velocity")}
+                      </span>
                     </button>
                   );
                 })}
               </span>
-              <span aria-label={`${done} of ${g.rows.length} sets completed`}>
-                {done}/{g.rows.length} ✓
+              <span
+                aria-label={tr("{{v0}} of {{v1}} sets completed", {
+                  v0: done,
+                  v1: g.rows.length,
+                })}
+              >
+                {tr("{{v0}}/{{v1}} \u2713", { v0: done, v1: g.rows.length })}
               </span>
             </summary>
             {commonNote && <p className="pinned-note">{commonNote}</p>}
             <div className="set-table-header">
-              <span>Set</span>
-              <span>Previous</span>
+              <span>{tr("Set")}</span>
+              <span>{tr("Previous")}</span>
               <span>{workout.units}</span>
-              <span>Reps</span>
+              <span>{tr("Reps")}</span>
               <span>✓</span>
               <span />
             </div>
@@ -157,14 +176,14 @@ export function WorkoutSets({
                 void ctx.act(() => appendSet(workout.id, g.rows.at(-1)!.id))
               }
             >
-              ＋ Add Set
+              {tr("\uFF0B Add Set")}
             </button>
             {done === g.rows.length && groups[gi + 1] && (
               <button
                 className="next-exercise"
                 onClick={() => go(groups[gi + 1].id)}
               >
-                Next · {groups[gi + 1].name} →
+                {tr("Next \u00B7 {{v0}} \u2192", { v0: groups[gi + 1].name })}
               </button>
             )}
           </details>

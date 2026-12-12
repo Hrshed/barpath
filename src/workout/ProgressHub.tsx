@@ -1,3 +1,4 @@
+import { tr } from "../i18n/index";
 import { NavLink } from "react-router-dom";
 import { Progress, OneRmLedger } from "./Progress";
 import { History } from "./WorkoutDetail";
@@ -8,12 +9,12 @@ export function ProgressHub({
 }) {
   return (
     <>
-      <nav className="progress-tabs" aria-label="Progress sections">
+      <nav className="progress-tabs" aria-label={tr("Progress sections")}>
         <NavLink to="/progress" end>
-          Graphs
+          {tr("Graphs")}
         </NavLink>
-        <NavLink to="/progress/1rm">1RM</NavLink>
-        <NavLink to="/history">History</NavLink>
+        <NavLink to="/progress/1rm">{tr("1RM")}</NavLink>
+        <NavLink to="/history">{tr("History")}</NavLink>
       </nav>
       {section === "graphs" ? (
         <Progress />
@@ -23,7 +24,7 @@ export function ProgressHub({
         <>
           <div className="page-heading">
             <div>
-              <h1>1RM</h1>
+              <h1>{tr("1RM")}</h1>
             </div>
           </div>
           <OneRmLedger />

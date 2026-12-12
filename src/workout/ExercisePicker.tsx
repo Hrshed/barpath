@@ -1,3 +1,4 @@
+import { exerciseLabel, tr } from "../i18n/index";
 import { useState } from "react";
 import { Dialog } from "../components/Dialog";
 import { useWorkout } from "./context";
@@ -7,7 +8,7 @@ import { database } from "../storage";
 export function ExercisePicker({
   onChoose,
   onClose,
-  title = "Add exercises",
+  title,
 }: {
   onChoose: (exercise: Exercise) => void;
   onClose: () => void;
@@ -19,15 +20,20 @@ export function ExercisePicker({
     [limit, setLimit] = useState(50),
     [custom, setCustom] = useState(false),
     [name, setName] = useState("");
-  const matches = exerciseSearch(ctx.exercises, query, equipment);
+  const matches = exerciseSearch(
+    ctx.exercises,
+    query,
+    equipment,
+    exerciseLabel,
+  );
   return (
-    <Dialog title={title} onClose={onClose} wide>
+    <Dialog title={title ?? tr("Add exercises")} onClose={onClose} wide>
       <div className="picker-search">
         <input
           autoFocus
           type="search"
-          aria-label="Search exercises"
-          placeholder="Search exercise or muscle"
+          aria-label={tr("Search exercises")}
+          placeholder={tr("Search exercise or muscle")}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
@@ -35,30 +41,32 @@ export function ExercisePicker({
           }}
         />
         <select
-          aria-label="Equipment"
+          aria-label={tr("Equipment")}
           value={equipment}
           onChange={(e) => {
             setEquipment(e.target.value);
             setLimit(50);
           }}
         >
-          <option value="all">All equipment</option>
+          <option value="all">{tr("All equipment")}</option>
           {Array.from(new Set(catalogEntries.map((r) => r.equipment)))
             .sort()
             .map((eq) => (
               <option key={eq} value={eq}>
-                {eq}
+                {tr(eq)}
               </option>
             ))}
         </select>
       </div>
       <p className="muted small-copy">
-        {matches.length} exercises · available offline
+        {tr("{{v0}} exercises \u00B7 available offline", {
+          v0: matches.length,
+        })}
       </p>
       <div className="exercise-results">
         {matches.slice(0, limit).map((e) => (
           <button key={e.id} onClick={() => onChoose(e)}>
-            <strong>{e.name}</strong>
+            <strong>{exerciseLabel(e)}</strong>
             <span>＋</span>
           </button>
         ))}
@@ -68,7 +76,7 @@ export function ExercisePicker({
           className="button small"
           onClick={() => setLimit((n) => n + 50)}
         >
-          Show more
+          {tr("Show more")}
         </button>
       )}
       <button
@@ -78,20 +86,24 @@ export function ExercisePicker({
           setName(query);
         }}
       >
-        ＋ Custom exercise
+        {tr("\uFF0B Custom exercise")}
       </button>
       {custom && (
         <form
           onSubmit={(e) => {
             e.preventDefault();
             void ctx.act(async () => {
+              const existing = ctx.exercises.find(
+                (e) => e.name === name.trim(),
+              );
+              const slug = name
+                .toLowerCase()
+                .normalize("NFKD")
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/^-|-$/g, "")
+                .slice(0, 80);
               const id =
-                "custom-" +
-                name
-                  .toLowerCase()
-                  .normalize("NFKD")
-                  .replace(/[^a-z0-9]+/g, "-")
-                  .replace(/^-|-$/g, "");
+                existing?.id ?? "custom-" + (slug || crypto.randomUUID());
               const found = ctx.exercises.find((x) => x.id === id);
               const entry = exerciseSchema.parse({
                 id,
@@ -109,7 +121,7 @@ export function ExercisePicker({
           }}
         >
           <label>
-            Exercise name
+            {tr("Exercise name") + " "}
             <input
               required
               maxLength={160}
@@ -117,7 +129,9 @@ export function ExercisePicker({
               onChange={(e) => setName(e.target.value)}
             />
           </label>
-          <button className="button primary">Add custom exercise</button>
+          <button className="button primary">
+            {tr("Add custom exercise")}
+          </button>
         </form>
       )}
     </Dialog>

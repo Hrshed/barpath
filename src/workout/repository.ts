@@ -54,6 +54,8 @@ export async function readCompanion() {
   };
 }
 export async function putSettings(settings: Settings) {
+  if (!["auto", "en", "de", "tr", "zh"].includes(settings.language ?? "auto"))
+    throw new Error("Choose a supported language.");
   if (
     !Number.isFinite(settings.increment) ||
     settings.increment <= 0 ||

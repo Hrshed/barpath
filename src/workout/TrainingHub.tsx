@@ -1,13 +1,13 @@
+import { locale, tr } from "../i18n/index";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useWorkout } from "./context";
 import { startQuickWorkout } from "./repository";
 import { database } from "../storage";
-import { addDays, dateKey, dayDifference } from "./logic";
-
+import { addDays, dateKey, dayDifference, validDateKey } from "./logic";
 import type { ScheduleDay } from "./types";
+import { trainingChains } from "./chains";
 import { focusName, weekProgress } from "./rotation";
-
 export function TrainingHub({
   onStart,
 }: {
@@ -25,23 +25,23 @@ export function TrainingHub({
       <>
         <div className="page-heading">
           <div>
-            <p className="eyebrow">YOUR TRAINING, AT YOUR PACE</p>
-            <h1>Today’s training</h1>
+            <p className="eyebrow">{tr("YOUR TRAINING, AT YOUR PACE")}</p>
+            <h1>{tr("Today\u2019s training")}</h1>
           </div>
           <Link className="button small" to="/measure">
-            Velocity tool ↗
+            {tr("Velocity tool \u2197")}
           </Link>
         </div>
         <div className="empty-state">
-          <h2>Give your training a home.</h2>
+          <h2>{tr("Give your training a home.")}</h2>
           <button
             className="button primary"
             onClick={() => void ctx.act(() => startQuickWorkout())}
           >
-            Quick workout
+            {tr("Quick workout")}
           </button>
           <Link className="button small" to="/plans">
-            Build your plan →
+            {tr("Build your plan \u2192")}
           </Link>
         </div>
       </>
@@ -60,10 +60,12 @@ export function TrainingHub({
     progress = weekProgress(days, ctx.workouts, p.id, week.week);
   const quotas =
     week.quota ??
-    Array.from(new Set(days.map(focusName))).map((focus) => ({
-      focus,
-      sessions: days.filter((d) => focusName(d) === focus).length,
-    }));
+    (days.every((d) => d.focus?.trim())
+      ? Array.from(new Set(days.map(focusName))).map((focus) => ({
+          focus,
+          sessions: days.filter((d) => focusName(d) === focus).length,
+        }))
+      : []);
   const next = days.find((d) => !progress.done.has(d.day));
   const anchor =
     p.weekStartedAt ??
@@ -105,6 +107,11 @@ export function TrainingHub({
     });
     setPreview(null);
   }
+  const chains = trainingChains(
+    ctx.workouts,
+    week.restDays ?? Math.max(0, 7 - days.length),
+    today,
+  );
   const first = month + "-01",
     offset = (new Date(first + "T12:00:00").getDay() + 6) % 7;
   const cells = Array.from({ length: 42 }, (_, i) =>
@@ -120,26 +127,26 @@ export function TrainingHub({
       <div className="page-heading">
         <div>
           <p className="eyebrow">{p.document.name}</p>
-          <h1>Today’s training</h1>
-          <p>Suggested order. Your pace.</p>
+          <h1>{tr("Today\u2019s training")}</h1>
+          <p>{tr("Suggested order. Your pace.")}</p>
         </div>
       </div>
       <button
         className="button small quick-workout"
         onClick={() => void ctx.act(() => startQuickWorkout())}
       >
-        ＋ Quick workout
+        {tr("\uFF0B Quick workout")}
       </button>
       <div className="hub-toolbar">
         <label>
-          Program week
+          {tr("Program week") + " "}
           <select
             value={week.week}
             onChange={(e) => void chooseWeek(Number(e.target.value))}
           >
             {weeks.map((w) => (
               <option key={w.week} value={w.week}>
-                Week {w.week}
+                {tr("Week {{v0}}", { v0: w.week })}
               </option>
             ))}
           </select>
@@ -148,10 +155,23 @@ export function TrainingHub({
           className="button small"
           onClick={() => setShowCalendar(!showCalendar)}
         >
-          ▦ Calendar · {selectedDate}
+          {tr("\u25A6 Calendar \u00B7 {{v0}}", {
+            v0: new Date(selectedDate + "T12:00:00").toLocaleDateString(
+              locale(),
+              { day: "numeric", month: "short" },
+            ),
+          })}
         </button>
       </div>
       <div className="quota-strip">
+        {!quotas.length && (
+          <span>
+            {tr("Sessions {{done}}/{{total}}", {
+              done: progress.done.size,
+              total: days.length,
+            })}
+          </span>
+        )}
         {quotas.map((q) => (
           <span key={q.focus}>
             <strong>{q.focus}</strong>{" "}
@@ -160,58 +180,71 @@ export function TrainingHub({
           </span>
         ))}
         <span>
-          Rest {delta >= 0 ? "+" : ""}
-          {delta} days
+          {tr("Rest {{v0}}{{v1}} days", {
+            v0: delta >= 0 ? "+" : "",
+            v1: delta,
+          })}
         </span>
       </div>
       <details className="hub-help">
-        <summary>About rest balance</summary>
+        <summary>{tr("About rest balance")}</summary>
         <p className="muted small-copy">
-          Rest balance compares elapsed rest days with the suggested order up to
-          your next session. Suggested total:{" "}
-          {week.restDays ?? Math.max(0, 7 - days.length)} rest days. No sessions
-          expire or move automatically.
+          {tr(
+            "Rest balance compares elapsed rest days with the suggested order up to your next session. Suggested total: {{v0}} rest days. No sessions expire or move automatically.",
+            { v0: week.restDays ?? Math.max(0, 7 - days.length) },
+          )}
         </p>
       </details>
       {showCalendar && (
-        <section className="card month-calendar" aria-label="Training calendar">
+        <section
+          className="card month-calendar"
+          aria-label={tr("Training calendar")}
+        >
           <div className="row-between">
             <button
               className="text-button"
-              aria-label="Previous month"
+              aria-label={tr("Previous month")}
               onClick={() => shift(-1)}
             >
               ←
             </button>
             <h2>
-              {new Date(first + "T12:00:00").toLocaleDateString(undefined, {
+              {new Date(first + "T12:00:00").toLocaleDateString(locale(), {
                 month: "long",
                 year: "numeric",
               })}
             </h2>
             <button
               className="text-button"
-              aria-label="Next month"
+              aria-label={tr("Next month")}
               onClick={() => shift(1)}
             >
               →
             </button>
           </div>
           <div className="calendar-grid">
-            {["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => (
-              <span key={d}>{d}</span>
+            {Array.from({ length: 7 }, (_, i) =>
+              new Date(2026, 0, 5 + i, 12).toLocaleDateString(locale(), {
+                weekday: "short",
+              }),
+            ).map((d, i) => (
+              <span key={i}>{d}</span>
             ))}
             {cells.map((d) => {
               const logs = ctx.workouts.filter(
                 (w) =>
                   (w.trainingDate ?? dateKey(new Date(w.startedAt))) === d &&
-                  w.status === "finished",
+                  w.status === "finished" &&
+                  w.sets.some((s) => s.status === "completed"),
               );
+              const chain = chains.get(d);
               return (
                 <button
                   key={d}
-                  className={`${d === selectedDate ? "selected" : ""} ${d.slice(0, 7) !== month ? "outside" : ""}`}
-                  aria-label={`Choose ${d}`}
+                  className={`${d === selectedDate ? "selected" : ""} ${d.slice(0, 7) !== month ? "outside" : ""} ${chain?.training ? (chain.connected ? "chain-training" : "training-day") : chain ? "chain-rest" : ""} ${chain?.before ? "chain-before" : ""} ${chain?.after ? "chain-after" : ""}`}
+                  data-chain={chain?.chain}
+                  data-training={chain?.training ? "true" : undefined}
+                  aria-label={tr("Choose {{v0}}", { v0: d })}
                   aria-pressed={d === selectedDate}
                   onClick={() => setSelectedDate(d)}
                 >
@@ -221,17 +254,26 @@ export function TrainingHub({
               );
             })}
           </div>
-          <label>
-            Training date
+          <div className="chain-legend">
+            <span className="legend-training">{tr("Training")}</span>
+            <span className="legend-rest">{tr("Rest day")}</span>
+          </div>
+          <label className="training-date-field">
+            {tr("Training date") + " "}
             <input
               type="date"
               value={selectedDate}
-              onChange={(e) => setSelectedDate(e.target.value)}
+              onChange={(e) => {
+                if (!validDateKey(e.target.value)) return;
+                setSelectedDate(e.target.value);
+                setMonth(e.target.value.slice(0, 7));
+              }}
             />
           </label>
           <p className="muted">
-            Choose the date, then the session you’re at below. Calendar dots
-            show completed training.
+            {tr(
+              "Choose the date, then the session you\u2019re at below. Calendar dots show completed training.",
+            )}
           </p>
           {ctx.workouts
             .filter(
@@ -241,7 +283,7 @@ export function TrainingHub({
             )
             .map((w) => (
               <Link className="calendar-log" key={w.id} to={`/history/${w.id}`}>
-                {w.name} ✓ →
+                {tr("{{v0}} \u2713 \u2192", { v0: w.name })}
               </Link>
             ))}
         </section>
@@ -258,26 +300,27 @@ export function TrainingHub({
             >
               <p className="eyebrow">
                 {done
-                  ? "COMPLETED"
+                  ? tr("COMPLETED")
                   : isNext
-                    ? "UP NEXT"
-                    : `SESSION ${index + 1}`}{" "}
-                · {focusName(d)}
+                    ? tr("UP NEXT")
+                    : tr("SESSION {{v0}}", { v0: index + 1 })}
+                {d.focus?.trim() ? ` · ${d.focus}` : ""}
               </p>
               <h2>{d.name}</h2>
+              {d.emphasis && <p className="session-emphasis">{d.emphasis}</p>}
               <p className="muted">
-                {d.blocks.reduce((n, b) => n + b.exercises.length, 0)} exercises
-                ·{" "}
-                {d.blocks.reduce(
-                  (n, b) =>
-                    n + b.exercises.reduce((m, e) => m + e.sets.length, 0),
-                  0,
-                )}{" "}
-                sets
+                {tr("{{v0}} exercises \u00B7 {{v1}} sets", {
+                  v0: d.blocks.reduce((n, b) => n + b.exercises.length, 0),
+                  v1: d.blocks.reduce(
+                    (n, b) =>
+                      n + b.exercises.reduce((m, e) => m + e.sets.length, 0),
+                    0,
+                  ),
+                })}
               </p>
               {done ? (
                 <Link className="button small" to={`/history/${saved!.id}`}>
-                  View workout ✓
+                  {tr("View workout \u2713")}
                 </Link>
               ) : (
                 <button
@@ -293,15 +336,15 @@ export function TrainingHub({
                     })
                   }
                 >
-                  Start workout →
+                  {tr("Start workout \u2192")}
                 </button>
               )}
               <button
                 className="text-button tile-exercises"
-                aria-label={`Show exercises for ${d.name}`}
+                aria-label={tr("Show exercises for {{v0}}", { v0: d.name })}
                 onClick={() => setPreview(preview === d.day ? null : d.day)}
               >
-                {preview === d.day ? "−" : "≡"}
+                {preview === d.day ? "\u2212" : "\u2261"}
               </button>
               {preview === d.day && (
                 <ul>
@@ -309,12 +352,12 @@ export function TrainingHub({
                     .flatMap((b) => b.exercises)
                     .map((e, i) => (
                       <li key={i}>
-                        {
-                          p.document.exercises.find(
+                        {tr("{{v0}} \u00B7 {{v1}} sets", {
+                          v0: p.document.exercises.find(
                             (x) => x.id === e.exerciseId,
-                          )?.name
-                        }{" "}
-                        · {e.sets.length} sets
+                          )?.name,
+                          v1: e.sets.length,
+                        })}
                       </li>
                     ))}
                 </ul>
@@ -325,7 +368,9 @@ export function TrainingHub({
       </div>
       {!next && (
         <p className="card">
-          Week complete ✓ Choose the next program week whenever you’re ready.
+          {tr(
+            "Week complete \u2713 Choose the next program week whenever you\u2019re ready.",
+          )}
         </p>
       )}
     </>

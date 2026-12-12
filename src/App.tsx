@@ -1,3 +1,4 @@
+import { locale, tr } from "./i18n/index";
 import { useEffect, useRef, useState } from "react";
 import { useWorkout } from "./workout/context";
 import { CaptureEngine } from "./capture/engine";
@@ -29,7 +30,6 @@ import type {
   VelocitySample,
 } from "./types";
 import "./styles.css";
-
 const defaults: Diagnostics = {
   fps: 0,
   latencyMs: 0,
@@ -47,14 +47,13 @@ const defaults: Diagnostics = {
 const number = (value: number | null | undefined, digits = 2) =>
   value === null || value === undefined ? "—" : value.toFixed(digits);
 const date = (s: string) =>
-  new Date(s).toLocaleString(undefined, {
+  new Date(s).toLocaleString(locale(), {
     month: "short",
     day: "numeric",
     hour: "2-digit",
     minute: "2-digit",
   });
 const stages = ["Select plate", "Scan & settle", "Lift"];
-
 export default function App() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [tab, setTab] = useState<"measure" | "history" | "lab">("measure");
@@ -112,7 +111,6 @@ export default function App() {
     : null;
   const latest = currentReps.at(-1);
   const currentCalibration = calibration ?? session?.calibration ?? null;
-
   const refresh = async () => {
     try {
       setSessions(await listSessions());
@@ -162,7 +160,6 @@ export default function App() {
       wakeLock.current = null;
     };
   }, [busy]);
-
   useEffect(() => {
     const canvas = overlay.current;
     if (!canvas) return;
@@ -215,7 +212,6 @@ export default function App() {
         context.fillRect(p[0] - 1, p[1] - 1, 2, 2);
       });
   }, [outline, hub, track, phase]);
-
   const start = () => {
     setError("");
     setSession(null);
@@ -387,7 +383,6 @@ export default function App() {
         toCsv(session.samples),
       );
   };
-
   return (
     <div className="app-shell">
       <header className="site-header">
@@ -400,9 +395,10 @@ export default function App() {
           }}
         >
           <img src={appUrl("icon.svg")} width="32" height="32" alt="" />
-          barpath<span className="wordmark-tag">VELOCITY LAB</span>
+          {tr("barpath")}
+          <span className="wordmark-tag">{tr("VELOCITY LAB")}</span>
         </a>
-        <nav aria-label="Main navigation">
+        <nav aria-label={tr("Main navigation")}>
           {(["measure", "history", "lab"] as const).map((t) => (
             <button
               key={t}
@@ -411,61 +407,69 @@ export default function App() {
               onClick={() => setTab(t)}
             >
               {t === "measure"
-                ? "Measure"
+                ? tr("Measure")
                 : t === "history"
-                  ? "Sessions"
-                  : "Calibration lab"}
+                  ? tr("Sessions")
+                  : tr("Calibration lab")}
             </button>
           ))}
         </nav>
         <span className="local-badge">
-          <i /> On your device
+          <i />
+          {" " + tr("On your device") + " "}
         </span>
       </header>
 
       <main>
         <div className="page-heading">
           <div>
-            <p className="eyebrow">YOUR PERSONAL TRAINING INSTRUMENT</p>
+            <p className="eyebrow">{tr("YOUR PERSONAL TRAINING INSTRUMENT")}</p>
             <h1>
               {tab === "history"
-                ? "A record of your work."
+                ? tr("A record of your work.")
                 : tab === "lab"
-                  ? "Measure the measurement."
-                  : "Every rep tells a story."}
+                  ? tr("Measure the measurement.")
+                  : tr("Every rep tells a story.")}
             </h1>
             <p className="lede">
               {tab === "history"
-                ? "Your sets stay right here, on this device."
+                ? tr("Your sets stay right here, on this device.")
                 : tab === "lab"
-                  ? "Check automatic sizing against a real measurement before trusting the numbers."
-                  : "A clearer view of bar speed. Scan your plate, set down your phone, and lift."}
+                  ? tr(
+                      "Check automatic sizing against a real measurement before trusting the numbers.",
+                    )
+                  : tr(
+                      "A clearer view of bar speed. Scan your plate, set down your phone, and lift.",
+                    )}
             </p>
           </div>
           <div className="version-label">
-            <span>CAMERA + MOTION</span>
-            <b>01 / PERSONAL EDITION</b>
+            <span>{tr("CAMERA + MOTION")}</span>
+            <b>{tr("01 / PERSONAL EDITION")}</b>
           </div>
         </div>
 
         {error && (
           <div className="notice error" role="alert">
-            <span>{error}</span>
-            <button aria-label="Dismiss message" onClick={() => setError("")}>
+            <span>{tr(error)}</span>
+            <button
+              aria-label={tr("Dismiss message")}
+              onClick={() => setError("")}
+            >
               ×
             </button>
           </div>
         )}
         {storageError && (
           <div className="notice" role="status">
-            {storageError}
+            {tr(storageError)}
           </div>
         )}
         {needRefresh && !busy && canUpdate && (
           <div className="notice">
-            A new version is ready.
+            {tr("A new version is ready.") + " "}
             <button onClick={() => void updateServiceWorker(true)}>
-              Update app ↗
+              {tr("Update app \u2197")}
             </button>
           </div>
         )}
@@ -478,27 +482,30 @@ export default function App() {
                   key={stage}
                   className={`workflow-step ${i === activeStage && phase !== "review" ? "current" : ""} ${i < activeStage ? "complete" : ""}`}
                 >
-                  <span>{i < activeStage ? "✓" : `0${i + 1}`}</span>
-                  {stage}
+                  <span>
+                    {i < activeStage ? "\u2713" : tr("0{{v0}}", { v0: i + 1 })}
+                  </span>
+                  {tr(stage)}
                   <small>
-                    {
+                    {tr(
                       [
                         "Choose the visible face",
                         "Find its real-world scale",
                         "See your velocity",
-                      ][i]
-                    }
+                      ][i],
+                    )}
                   </small>
                 </div>
               ))}
               <span className="workflow-end">
-                NO STANDARD PLATE SIZE REQUIRED <span>↗</span>
+                {tr("NO STANDARD PLATE SIZE REQUIRED") + " "}
+                <span>↗</span>
               </span>
             </div>
             <div className="measurement-grid">
               <section
                 className="camera-card"
-                aria-label="Camera and plate selection"
+                aria-label={tr("Camera and plate selection")}
               >
                 <div className="card-title">
                   <span>
@@ -506,19 +513,19 @@ export default function App() {
                       className={`status-dot ${phase === "lifting" ? "recording" : ""}`}
                     />
                     {sampleMode
-                      ? "SAMPLE SESSION"
+                      ? tr("SAMPLE SESSION")
                       : phase === "review"
-                        ? "SESSION COMPLETE"
+                        ? tr("SESSION COMPLETE")
                         : busy
-                          ? "CAMERA VIEW"
-                          : "YOUR NEXT SET"}
+                          ? tr("CAMERA VIEW")
+                          : tr("YOUR NEXT SET")}
                   </span>
                   <span className="mono">
                     {phase === "lifting"
-                      ? `${number(sample?.time ?? 0, 1)} s`
+                      ? tr("{{v0}} s", { v0: number(sample?.time ?? 0, 1) })
                       : busy
                         ? engine.current?.profile
-                        : "1× REAR CAMERA"}
+                        : tr("1\u00D7 REAR CAMERA")}
                   </span>
                 </div>
                 <div className={`viewfinder ${busy ? "camera-active" : ""}`}>
@@ -527,7 +534,7 @@ export default function App() {
                     muted
                     playsInline
                     autoPlay
-                    aria-label="Rear camera preview"
+                    aria-label={tr("Rear camera preview")}
                   />
                   <canvas
                     ref={overlay}
@@ -537,7 +544,9 @@ export default function App() {
                         : ""
                     }
                     onPointerDown={captureClick}
-                    aria-label="Tap around the plate face, then mark the sleeve centre"
+                    aria-label={tr(
+                      "Tap around the plate face, then mark the sleeve centre",
+                    )}
                   />
                   {(!busy || phase === "starting") && (
                     <div className="camera-placeholder">
@@ -548,33 +557,41 @@ export default function App() {
                         </div>
                         <div className="plate-track" />
                         <span className="plate-label">
-                          TRACK THE CENTRE. SEE THE SPEED.
+                          {tr("TRACK THE CENTRE. SEE THE SPEED.")}
                         </span>
                       </div>
                       <h2>
                         {phase === "starting"
-                          ? "Opening your camera…"
+                          ? tr("Opening your camera\u2026")
                           : phase === "review"
                             ? sampleMode
-                              ? "A feel for the flow."
-                              : "Good work. Keep the data."
-                            : "Ready when you are."}
+                              ? tr("A feel for the flow.")
+                              : tr("Good work. Keep the data.")
+                            : tr("Ready when you are.")}
                       </h2>
                       <p>
                         {phase === "starting"
-                          ? "Allow camera and motion access. Hold your phone upright."
+                          ? tr(
+                              "Allow camera and motion access. Hold your phone upright.",
+                            )
                           : phase === "review"
                             ? sampleMode
-                              ? "This is a synthetic example, not a camera measurement."
-                              : "Review your velocity curve and export the frame data below."
-                            : "Start with your phone supported, facing a clear, textured plate. Keep the entire bar path in view."}
+                              ? tr(
+                                  "This is a synthetic example, not a camera measurement.",
+                                )
+                              : tr(
+                                  "Review your velocity curve and export the frame data below.",
+                                )
+                            : tr(
+                                "Start with your phone supported, facing a clear, textured plate. Keep the entire bar path in view.",
+                              )}
                       </p>
                       {phase !== "starting" && (
                         <div className="placeholder-actions">
                           <button className="button primary" onClick={start}>
                             {phase === "review"
-                              ? "Measure a new set"
-                              : "Start camera"}{" "}
+                              ? tr("Measure a new set")
+                              : tr("Start camera")}{" "}
                             <span>↗</span>
                           </button>
                           {phase === "idle" && (
@@ -582,7 +599,8 @@ export default function App() {
                               className="text-button"
                               onClick={showSample}
                             >
-                              Explore a sample <span>→</span>
+                              {tr("Explore a sample") + " "}
+                              <span>→</span>
                             </button>
                           )}
                         </div>
@@ -594,30 +612,38 @@ export default function App() {
                       <div className="viewfinder-corners" />
                       <div className="camera-instruction">
                         <span className="instruction-index">
-                          0{activeStage + 1}
+                          {tr("0{{v0}}", { v0: activeStage + 1 })}
                         </span>
                         <div>
                           <strong>
                             {phase === "outline"
-                              ? "Outline the plate face"
+                              ? tr("Outline the plate face")
                               : phase === "hub"
-                                ? "Tap the sleeve centre"
+                                ? tr("Tap the sleeve centre")
                                 : phase === "scan"
-                                  ? "Scan, then set the phone down"
+                                  ? tr("Scan, then set the phone down")
                                   : phase === "ready"
-                                    ? "Calibrated. Ready to lift."
-                                    : "Capture in progress"}
+                                    ? tr("Calibrated. Ready to lift.")
+                                    : tr("Capture in progress")}
                           </strong>
                           <p>
                             {phase === "outline"
-                              ? "Tap 6–12 points around the face, in order. Keep the phone still."
+                              ? tr(
+                                  "Tap 6\u201312 points around the face, in order. Keep the phone still.",
+                                )
                               : phase === "hub"
-                                ? "Mark the centre where the bar passes through the plate."
+                                ? tr(
+                                    "Mark the centre where the bar passes through the plate.",
+                                  )
                                 : phase === "scan"
-                                  ? diagnostics.scanStatus
+                                  ? tr(diagnostics.scanStatus)
                                   : phase === "ready"
-                                    ? "Keep the phone fixed and the plate visible. Start when ready."
-                                    : "Move in the plate plane. Keep the phone fixed."}
+                                    ? tr(
+                                        "Keep the phone fixed and the plate visible. Start when ready.",
+                                      )
+                                    : tr(
+                                        "Move in the plate plane. Keep the phone fixed.",
+                                      )}
                           </p>
                         </div>
                       </div>
@@ -627,16 +653,28 @@ export default function App() {
                 <div className="camera-controls">
                   <span className="camera-note">
                     {phase === "scan"
-                      ? `${number(diagnostics.baselineM, 2)} m scan span · ${diagnostics.landmarks} plate landmarks`
+                      ? tr("{{v0}} m scan span \u00B7 {{v1}} plate landmarks", {
+                          v0: number(diagnostics.baselineM, 2),
+                          v1: diagnostics.landmarks,
+                        })
                       : phase === "ready" && calibration
-                        ? `${number(calibration.widthM * 100, 1)} × ${number(calibration.heightM * 100, 1)} cm estimated face`
+                        ? tr("{{v0}} \u00D7 {{v1}} cm estimated face", {
+                            v0: number(calibration.widthM * 100, 1),
+                            v1: number(calibration.heightM * 100, 1),
+                          })
                         : phase === "review"
                           ? sampleMode
-                            ? "SYNTHETIC EXAMPLE · 4 REPS"
-                            : "SET COMPLETE · EXPORT A COPY"
+                            ? tr("SYNTHETIC EXAMPLE \u00B7 4 REPS")
+                            : tr("SET COMPLETE \u00B7 EXPORT A COPY")
                           : phase === "lifting"
-                            ? `${diagnostics.fps} processed fps · ${number(diagnostics.latencyMs, 0)} ms est. delay`
-                            : "Camera frames stay on your phone"}
+                            ? tr(
+                                "{{v0}} processed fps \u00B7 {{v1}} ms est. delay",
+                                {
+                                  v0: diagnostics.fps,
+                                  v1: number(diagnostics.latencyMs, 0),
+                                },
+                              )
+                            : tr("Camera frames stay on your phone")}
                   </span>
                   <div className="control-actions">
                     {phase === "outline" && (
@@ -646,14 +684,14 @@ export default function App() {
                           disabled={!outline.length}
                           onClick={() => setOutline(outline.slice(0, -1))}
                         >
-                          Undo
+                          {tr("Undo")}
                         </button>
                         <button
                           className="button small primary"
                           disabled={outline.length < 4}
                           onClick={closeOutline}
                         >
-                          Close outline →
+                          {tr("Close outline \u2192")}
                         </button>
                       </>
                     )}
@@ -662,7 +700,7 @@ export default function App() {
                         className="text-button"
                         onClick={() => setPhase("outline")}
                       >
-                        Edit outline
+                        {tr("Edit outline")}
                       </button>
                     )}
                     {phase === "scan" && (
@@ -671,19 +709,19 @@ export default function App() {
                         disabled={!calibration}
                         onClick={finishScan}
                       >
-                        Finish scan →
+                        {tr("Finish scan \u2192")}
                       </button>
                     )}
                     {phase === "ready" && (
                       <>
                         <button className="text-button" onClick={rescan}>
-                          Rescan
+                          {tr("Rescan")}
                         </button>
                         <button
                           className="button small primary"
                           onClick={beginSet}
                         >
-                          Start set →
+                          {tr("Start set \u2192")}
                         </button>
                       </>
                     )}
@@ -692,7 +730,9 @@ export default function App() {
                         className={`button small ${phase === "lifting" ? "stop-button" : "quiet"}`}
                         onClick={stop}
                       >
-                        {phase === "lifting" ? "■ Stop set" : "Cancel"}
+                        {phase === "lifting"
+                          ? tr("\u25A0 Stop set")
+                          : tr("Cancel")}
                       </button>
                     )}
                   </div>
@@ -704,19 +744,19 @@ export default function App() {
                   <div className="card-title">
                     <span>
                       {phase === "review"
-                        ? "SET MEAN CONCENTRIC"
-                        : "VERTICAL VELOCITY"}
+                        ? tr("SET MEAN CONCENTRIC")
+                        : tr("VERTICAL VELOCITY")}
                     </span>
                     <span
                       className={`readout-state ${phase === "lifting" ? "live" : ""}`}
                     >
                       {sampleMode
-                        ? "SAMPLE"
+                        ? tr("SAMPLE")
                         : phase === "lifting"
-                          ? "LIVE"
+                          ? tr("LIVE")
                           : phase === "review"
-                            ? "RESULT"
-                            : "STANDBY"}
+                            ? tr("RESULT")
+                            : tr("STANDBY")}
                     </span>
                   </div>
                   <div className="big-number">
@@ -727,10 +767,10 @@ export default function App() {
                           ? sample?.velocityMps
                           : null,
                     )}
-                    <span>m/s</span>
+                    <span>{tr("m/s")}</span>
                   </div>
                   <div className="velocity-axis">
-                    <span>ECCENTRIC</span>
+                    <span>{tr("ECCENTRIC")}</span>
                     <div>
                       <i
                         style={{
@@ -738,44 +778,52 @@ export default function App() {
                         }}
                       />
                     </div>
-                    <span>CONCENTRIC</span>
+                    <span>{tr("CONCENTRIC")}</span>
                   </div>
                   <p className="readout-caption">
                     {sampleMode
-                      ? "An example of the results you can explore."
+                      ? tr("An example of the results you can explore.")
                       : phase === "lifting"
                         ? sample?.valid
-                          ? "Positive is up. Live estimate uses a 100 ms filter."
-                          : "Collecting enough frames for a velocity estimate…"
+                          ? tr(
+                              "Positive is up. Live estimate uses a 100 ms filter.",
+                            )
+                          : tr(
+                              "Collecting enough frames for a velocity estimate\u2026",
+                            )
                         : phase === "review"
-                          ? "Mean upward speed across completed reps."
-                          : "Live speed appears once you start a calibrated set."}
+                          ? tr("Mean upward speed across completed reps.")
+                          : tr(
+                              "Live speed appears once you start a calibrated set.",
+                            )}
                   </p>
                 </section>
                 <section className="stat-grid">
                   <div>
-                    <span>COMPLETED REPS</span>
+                    <span>{tr("COMPLETED REPS")}</span>
                     <strong>
                       {currentReps.length.toString().padStart(2, "0")}
                     </strong>
                   </div>
                   <div>
                     <span>
-                      {phase === "review" ? "BEST REP" : "LAST REP MEAN"}
+                      {phase === "review"
+                        ? tr("BEST REP")
+                        : tr("LAST REP MEAN")}
                     </span>
                     <strong>
                       {number(phase === "review" ? best : latest?.meanMps)}
-                      <small>m/s</small>
+                      <small>{tr("m/s")}</small>
                     </strong>
                   </div>
                 </section>
                 <section className="setup-card">
                   <div className="card-title">
-                    <span>THE MOVEMENT</span>
+                    <span>{tr("THE MOVEMENT")}</span>
                     <span>↙</span>
                   </div>
                   <label className="sr-only" htmlFor="lift">
-                    Movement
+                    {tr("Movement")}
                   </label>
                   <select
                     id="lift"
@@ -783,13 +831,14 @@ export default function App() {
                     disabled={phase === "lifting" || phase === "review"}
                     onChange={(e) => setLift(e.target.value as Lift)}
                   >
-                    <option>Squat</option>
-                    <option>Bench press</option>
-                    <option>Deadlift</option>
+                    <option value="Squat">{tr("Squat")}</option>
+                    <option value="Bench press">{tr("Bench press")}</option>
+                    <option value="Deadlift">{tr("Deadlift")}</option>
                   </select>
                   <p>
-                    A fixed, mostly side-on view. Keep the bar’s motion in the
-                    visible plate plane.
+                    {tr(
+                      "A fixed, mostly side-on view. Keep the bar\u2019s motion in the visible plate plane.",
+                    )}
                   </p>
                 </section>
               </aside>
@@ -800,42 +849,46 @@ export default function App() {
                 <div>
                   <strong>
                     {calibration
-                      ? "Geometry is stable"
-                      : "Finding metric scale"}
+                      ? tr("Geometry is stable")
+                      : tr("Finding metric scale")}
                   </strong>
                   <span>
-                    {number(diagnostics.elapsed, 0)} s · {diagnostics.backend}
+                    {tr("{{v0}} s \u00B7 {{v1}}", {
+                      v0: number(diagnostics.elapsed, 0),
+                      v1: diagnostics.backend,
+                    })}
                   </span>
                 </div>
                 <progress
                   value={diagnostics.stability}
                   max={1}
-                  aria-label="Calibration stability"
+                  aria-label={tr("Calibration stability")}
                 />
                 <p>
-                  Keep the plate stationary. Start with a still hold, then sweep
-                  the phone sideways about half a metre with gentle changes of
-                  view. Scale is accepted only after a stable plate plane is
-                  found.
+                  {tr(
+                    "Keep the plate stationary. Start with a still hold, then sweep the phone sideways about half a metre with gentle changes of view. Scale is accepted only after a stable plate plane is found.",
+                  )}
                 </p>
               </section>
             )}
             {diagnostics.warnings.map((w) => (
               <div className="notice" key={w}>
-                {w}
+                {tr(w)}
               </div>
             ))}
             {session?.interrupted && phase === "review" && (
               <div className="notice">
-                This set ended early: {session.interrupted}
+                {tr("This set ended early: {{v0}}", {
+                  v0: session.interrupted,
+                })}
               </div>
             )}
             <section className="chart-card">
               <div className="section-title">
                 <div>
-                  <p className="eyebrow">THE SHAPE OF YOUR SET</p>
+                  <p className="eyebrow">{tr("THE SHAPE OF YOUR SET")}</p>
                   <h2>
-                    Velocity over time
+                    {tr("Velocity over time") + " "}
                     <span className="chart-dot" />
                   </h2>
                 </div>
@@ -843,7 +896,7 @@ export default function App() {
                   {phase === "review" && session && (
                     <>
                       <button className="text-button" onClick={exportSession}>
-                        Export CSV ↗
+                        {tr("Export CSV \u2197")}
                       </button>
                       <button
                         className="text-button"
@@ -855,7 +908,7 @@ export default function App() {
                           )
                         }
                       >
-                        Session JSON ↗
+                        {tr("Session JSON \u2197")}
                       </button>
                     </>
                   )}
@@ -866,9 +919,9 @@ export default function App() {
               ) : (
                 <div className="chart-empty">
                   <div className="empty-chart-line" />
-                  <p>A little effort. A useful signal.</p>
+                  <p>{tr("A little effort. A useful signal.")}</p>
                   <span>
-                    Your velocity curve will appear here during the set.
+                    {tr("Your velocity curve will appear here during the set.")}
                   </span>
                 </div>
               )}
@@ -877,11 +930,11 @@ export default function App() {
                   <table className="rep-table">
                     <thead>
                       <tr>
-                        <th>REP</th>
-                        <th>MEAN ↑</th>
-                        <th>PEAK ↑</th>
-                        <th>TRAVEL</th>
-                        <th>DURATION</th>
+                        <th>{tr("REP")}</th>
+                        <th>{tr("MEAN \u2191")}</th>
+                        <th>{tr("PEAK \u2191")}</th>
+                        <th>{tr("TRAVEL")}</th>
+                        <th>{tr("DURATION")}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -889,16 +942,18 @@ export default function App() {
                         <tr key={r.number}>
                           <td>{String(r.number).padStart(2, "0")}</td>
                           <td>
-                            {number(r.meanMps)} <small>m/s</small>
+                            {number(r.meanMps)} <small>{tr("m/s")}</small>
                           </td>
                           <td>
-                            {number(r.peakMps)} <small>m/s</small>
+                            {number(r.peakMps)} <small>{tr("m/s")}</small>
                           </td>
                           <td>
-                            {number(r.travelM * 100, 1)} <small>cm</small>
+                            {number(r.travelM * 100, 1)}{" "}
+                            <small>{tr("cm")}</small>
                           </td>
                           <td>
-                            {number(r.end - r.start, 2)} <small>s</small>
+                            {number(r.end - r.start, 2)}{" "}
+                            <small>{tr("s")}</small>
                           </td>
                         </tr>
                       ))}
@@ -909,23 +964,25 @@ export default function App() {
             </section>
             <div className="bottom-notes">
               <p>
-                <strong>A personal experiment in better feedback.</strong>{" "}
-                Automatic scale is experimental. Use the calibration lab to
-                check it; the accuracy target is 10% for rep means, not a
-                guarantee.
+                <strong>
+                  {tr("A personal experiment in better feedback.")}
+                </strong>{" "}
+                {tr(
+                  "Automatic scale is experimental. Use the calibration lab to check it; the accuracy target is 10% for rep means, not a guarantee.",
+                ) + " "}
               </p>
               <details>
                 <summary>
-                  Setup & device details <span>+</span>
+                  {tr("Setup & device details") + " "}
+                  <span>+</span>
                 </summary>
                 <p>
-                  Use the rear 1× camera in portrait. Avoid edge-on plates,
-                  blank shiny faces, poor light, and moving backgrounds. Scan
-                  with the bar stationary, then leave the phone fixed throughout
-                  the set. Each camera reposition needs a fresh scan.
+                  {tr(
+                    "Use the rear 1\u00D7 camera in portrait. Avoid edge-on plates, blank shiny faces, poor light, and moving backgrounds. Scan with the bar stationary, then leave the phone fixed throughout the set. Each camera reposition needs a fresh scan.",
+                  )}
                 </p>
                 <label className="preset-label" htmlFor="camera-preset">
-                  Camera model
+                  {tr("Camera model")}
                 </label>
                 <select
                   id="camera-preset"
@@ -936,32 +993,41 @@ export default function App() {
                     setCameraPreset(e.target.value as CameraPreset)
                   }
                 >
-                  <option value="iphone17">iPhone 17 · main 26 mm</option>
-                  <option value="iphone17pro">
-                    iPhone 17 Pro / Pro Max · main 24 mm
+                  <option value="iphone17">
+                    {tr("iPhone 17 \u00B7 main 26 mm")}
                   </option>
-                  <option value="auto">Other device · detected profile</option>
+                  <option value="iphone17pro">
+                    {tr("iPhone 17 Pro / Pro Max \u00B7 main 24 mm")}
+                  </option>
+                  <option value="auto">
+                    {tr("Other device \u00B7 detected profile")}
+                  </option>
                 </select>
                 <p>
-                  Choose your actual model. Safari cannot distinguish every
-                  iPhone from its screen size.
+                  {tr(
+                    "Choose your actual model. Safari cannot distinguish every iPhone from its screen size.",
+                  )}
                 </p>
                 <dl>
                   <div>
-                    <dt>Processing</dt>
-                    <dd>{diagnostics.fps} fps</dd>
+                    <dt>{tr("Processing")}</dt>
+                    <dd>{tr("{{v0}} fps", { v0: diagnostics.fps })}</dd>
                   </div>
                   <div>
-                    <dt>Motion samples</dt>
-                    <dd>{diagnostics.imuHz} Hz</dd>
+                    <dt>{tr("Motion samples")}</dt>
+                    <dd>{tr("{{v0}} Hz", { v0: diagnostics.imuHz })}</dd>
                   </div>
                   <div>
-                    <dt>Vision</dt>
-                    <dd>{diagnostics.backend}</dd>
+                    <dt>{tr("Vision")}</dt>
+                    <dd>{tr(diagnostics.backend)}</dd>
                   </div>
                   <div>
-                    <dt>Plane residual</dt>
-                    <dd>{number(diagnostics.residualMm, 1)} mm</dd>
+                    <dt>{tr("Plane residual")}</dt>
+                    <dd>
+                      {tr("{{v0}} mm", {
+                        v0: number(diagnostics.residualMm, 1),
+                      })}
+                    </dd>
                   </div>
                 </dl>
                 <button
@@ -969,12 +1035,15 @@ export default function App() {
                   disabled={busy || checking}
                   onClick={() => void check()}
                 >
-                  {checking ? "Checking…" : "Check vision engines ↗"}
+                  {checking
+                    ? tr("Checking\u2026")
+                    : tr("Check vision engines \u2197")}
                 </button>
                 {health && <p role="status">{health}</p>}
                 <p>
-                  Install on iPhone: Safari → Share → Add to Home Screen. Load
-                  once online so vision assets are cached.
+                  {tr(
+                    "Install on iPhone: Safari \u2192 Share \u2192 Add to Home Screen. Load once online so vision assets are cached.",
+                  )}
                 </p>
               </details>
             </div>
@@ -985,25 +1054,27 @@ export default function App() {
           <section className="history-panel">
             <div className="section-title">
               <h2>
-                Saved sessions <span className="count">{sessions.length}</span>
+                {tr("Saved sessions") + " "}
+                <span className="count">{sessions.length}</span>
               </h2>
               <button className="text-button" onClick={() => setTab("measure")}>
-                Measure a set ↗
+                {tr("Measure a set \u2197")}
               </button>
             </div>
             {sessions.length === 0 ? (
               <div className="empty-state">
                 <span>↗</span>
-                <h3>Your first set starts here.</h3>
+                <h3>{tr("Your first set starts here.")}</h3>
                 <p>
-                  Completed sets are saved automatically. No account, no
-                  uploads.
+                  {tr(
+                    "Completed sets are saved automatically. No account, no uploads.",
+                  )}
                 </p>
                 <button
                   className="button primary"
                   onClick={() => setTab("measure")}
                 >
-                  Go to measure →
+                  {tr("Go to measure \u2192")}
                 </button>
               </div>
             ) : (
@@ -1018,26 +1089,33 @@ export default function App() {
                       <span>
                         <strong>{s.lift}</strong>
                         <small>
-                          {date(s.createdAt)}
-                          {s.interrupted ? " · interrupted" : ""}
+                          {tr("{{v0}}{{v1}}", {
+                            v0: date(s.createdAt),
+                            v1: s.interrupted ? tr(" \u00B7 interrupted") : "",
+                          })}
                         </small>
                       </span>
                       <span className="session-summary">
-                        {s.reps.length} reps
+                        {s.reps.length}
+                        {" " + tr("reps") + " "}
                         <small>
-                          {s.reps.length
-                            ? number(
-                                s.reps.reduce((v, r) => v + r.meanMps, 0) /
-                                  s.reps.length,
-                              )
-                            : "—"}{" "}
-                          m/s mean
+                          {tr("{{v0}} m/s mean", {
+                            v0: s.reps.length
+                              ? number(
+                                  s.reps.reduce((v, r) => v + r.meanMps, 0) /
+                                    s.reps.length,
+                                )
+                              : "\u2014",
+                          })}
                         </small>
                       </span>
                     </button>
                     <button
                       className="delete-button"
-                      aria-label={`Delete ${s.lift} session from ${date(s.createdAt)}`}
+                      aria-label={tr("Delete {{v0}} session from {{v1}}", {
+                        v0: s.lift,
+                        v1: date(s.createdAt),
+                      })}
                       onClick={() =>
                         void removeSession(s.id)
                           .then(refresh)
@@ -1058,24 +1136,28 @@ export default function App() {
         {tab === "lab" && (
           <div className="lab-grid">
             <section className="lab-card">
-              <p className="eyebrow">FIRST MILESTONE · SCALE VALIDATION</p>
-              <h2>How close is your scan?</h2>
+              <p className="eyebrow">
+                {tr("FIRST MILESTONE \u00B7 SCALE VALIDATION")}
+              </p>
+              <h2>{tr("How close is your scan?")}</h2>
               <p>
-                For development, measure the horizontal width of the same plate
-                face you outlined. Compare it with the reconstructed width. The
-                app never uses this measurement to set scale.
+                {tr(
+                  "For development, measure the horizontal width of the same plate face you outlined. Compare it with the reconstructed width. The app never uses this measurement to set scale.",
+                )}
               </p>
               <div className="lab-value">
-                <span>LATEST ESTIMATED WIDTH</span>
+                <span>{tr("LATEST ESTIMATED WIDTH")}</span>
                 <strong>
                   {number(
                     currentCalibration ? currentCalibration.widthM * 100 : null,
                     1,
                   )}{" "}
-                  <small>cm</small>
+                  <small>{tr("cm")}</small>
                 </strong>
               </div>
-              <label htmlFor="measured">Measured horizontal width (cm)</label>
+              <label htmlFor="measured">
+                {tr("Measured horizontal width (cm)")}
+              </label>
               <div className="lab-input">
                 <input
                   id="measured"
@@ -1086,34 +1168,33 @@ export default function App() {
                   inputMode="decimal"
                   value={measured}
                   onChange={(e) => setMeasured(e.target.value)}
-                  placeholder="e.g. 37.5"
+                  placeholder={tr("e.g. 37.5")}
                 />
                 <button
                   className="button primary"
                   disabled={!currentCalibration || !measured}
                   onClick={() => void addTrial()}
                 >
-                  Compare →
+                  {tr("Compare \u2192")}
                 </button>
               </div>
               {!currentCalibration && (
                 <p className="muted">
-                  Complete a scan first, or open a saved camera session.
+                  {tr("Complete a scan first, or open a saved camera session.")}
                 </p>
               )}
               <div className="lab-protocol">
-                <h3>The first acceptance check</h3>
+                <h3>{tr("The first acceptance check")}</h3>
                 <p>
-                  Scan three different plate sizes three times each. Aim for
-                  scale error within 5%, then verify rep mean velocity against
-                  marked travel and independently timed upward phases. Target
-                  the larger of 10% or 0.05 m/s error.
+                  {tr(
+                    "Scan three different plate sizes three times each. Aim for scale error within 5%, then verify rep mean velocity against marked travel and independently timed upward phases. Target the larger of 10% or 0.05 m/s error.",
+                  )}
                 </p>
               </div>
             </section>
             <section className="lab-card">
               <div className="section-title">
-                <h2>Validation log</h2>
+                <h2>{tr("Validation log")}</h2>
                 {trials.length > 0 && (
                   <button
                     className="text-button"
@@ -1125,23 +1206,23 @@ export default function App() {
                       )
                     }
                   >
-                    Export ↗
+                    {tr("Export \u2197")}
                   </button>
                 )}
               </div>
               {!trials.length ? (
                 <div className="empty-state compact">
                   <span>◎</span>
-                  <p>Scan comparisons will appear here.</p>
+                  <p>{tr("Scan comparisons will appear here.")}</p>
                 </div>
               ) : (
                 <table className="rep-table">
                   <thead>
                     <tr>
-                      <th>SCAN</th>
-                      <th>EST.</th>
-                      <th>REAL</th>
-                      <th>ERROR</th>
+                      <th>{tr("SCAN")}</th>
+                      <th>{tr("EST.")}</th>
+                      <th>{tr("REAL")}</th>
+                      <th>{tr("ERROR")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1157,8 +1238,10 @@ export default function App() {
                               : "error-text"
                           }
                         >
-                          {t.errorPercent >= 0 ? "+" : ""}
-                          {number(t.errorPercent, 1)}%
+                          {tr("{{v0}}{{v1}}%", {
+                            v0: t.errorPercent >= 0 ? "+" : "",
+                            v1: number(t.errorPercent, 1),
+                          })}
                         </td>
                       </tr>
                     ))}
@@ -1172,8 +1255,8 @@ export default function App() {
                   onClick={() => void check()}
                 >
                   {checking
-                    ? "Loading vision engines…"
-                    : "Check vision engines ↗"}
+                    ? tr("Loading vision engines\u2026")
+                    : tr("Check vision engines \u2197")}
                 </button>
                 {health && <p role="status">{health}</p>}
               </div>
@@ -1183,22 +1266,24 @@ export default function App() {
       </main>
       <footer>
         <span>
-          barpath{" "}
+          {tr("barpath")}{" "}
           <small>
-            BY{" "}
+            {tr("BY")}{" "}
             <a href={repositoryUrl} target="_blank" rel="noreferrer">
-              HRSHED & CONTRIBUTORS
+              {tr("HRSHED & CONTRIBUTORS")}
             </a>
           </small>
         </span>
         <p>
           <a href={appUrl("license.txt")} target="_blank" rel="noreferrer">
-            Noncommercial · attribution required
+            {tr("Noncommercial \u00B7 attribution required")}
           </a>
         </p>
         <span className="offline-status">
           <i />
-          {offlineReady || cacheReady ? "READY OFFLINE" : "LOCAL PROCESSING"}
+          {offlineReady || cacheReady
+            ? tr("READY OFFLINE")
+            : tr("LOCAL PROCESSING")}
         </span>
       </footer>
     </div>

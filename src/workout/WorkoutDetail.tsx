@@ -1,3 +1,4 @@
+import { locale, tr } from "../i18n/index";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useWorkout } from "./context";
@@ -9,7 +10,6 @@ import { RecordingPlayer } from "../components/RecordingPlayer";
 import { VelocityChart } from "../components/VelocityChart";
 import { SetCard } from "./Today";
 import { download } from "../storage";
-
 export function History() {
   const { workouts } = useWorkout(),
     finished = workouts.filter((w) => w.status === "finished");
@@ -17,18 +17,18 @@ export function History() {
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">EVERY SET ADDS UP</p>
-          <h1>History</h1>
-          <p>Your finished workouts and saved captures.</p>
+          <p className="eyebrow">{tr("EVERY SET ADDS UP")}</p>
+          <h1>{tr("History")}</h1>
+          <p>{tr("Your finished workouts and saved captures.")}</p>
         </div>
         <Link className="button small" to="/measure">
-          Earlier velocity sessions ↗
+          {tr("Earlier velocity sessions \u2197")}
         </Link>
       </div>
       {!finished.length && (
         <div className="empty-state">
-          <h2>Your training story starts here.</h2>
-          <p>Finish a workout to save it in your history.</p>
+          <h2>{tr("Your training story starts here.")}</h2>
+          <p>{tr("Finish a workout to save it in your history.")}</p>
         </div>
       )}
       <div className="card-grid">
@@ -41,16 +41,25 @@ export function History() {
               to={`/history/${w.id}`}
             >
               <p className="eyebrow">
-                {new Date(w.startedAt).toLocaleDateString()}
+                {new Date(w.startedAt).toLocaleDateString(locale())}
               </p>
-              <h2>{w.name} ↗</h2>
+              <h2>{tr("{{v0}} \u2197", { v0: w.name })}</h2>
               <p>
-                {totals.sets} work sets · {totals.reps} reps ·{" "}
-                {numberText(fromKg(totals.volume, w.units), 0)} {w.units} volume
+                {tr(
+                  "{{v0}} work sets \u00B7 {{v1}} reps \u00B7 {{v2}} {{v3}} volume",
+                  {
+                    v0: totals.sets,
+                    v1: totals.reps,
+                    v2: numberText(fromKg(totals.volume, w.units), 0),
+                    v3: w.units,
+                  },
+                )}
               </p>
               <p className="muted">
-                {w.sets.filter((s) => s.status === "skipped").length} skipped ·{" "}
-                {duration(w)} min
+                {tr("{{v0}} skipped \u00B7 {{v1}} min", {
+                  v0: w.sets.filter((s) => s.status === "skipped").length,
+                  v1: duration(w),
+                })}
               </p>
             </Link>
           );
@@ -75,8 +84,8 @@ export function WorkoutDetail() {
   if (!w)
     return (
       <div className="empty-state">
-        <h1>Workout not found</h1>
-        <Link to="/history">Back to history</Link>
+        <h1>{tr("Workout not found")}</h1>
+        <Link to="/history">{tr("Back to history")}</Link>
       </div>
     );
   async function exportJson() {
@@ -101,16 +110,23 @@ export function WorkoutDetail() {
   return (
     <>
       <Link className="inline-link" to="/history">
-        ← History
+        {tr("\u2190 History")}
       </Link>
       <div className="page-heading">
         <div>
           <p className="eyebrow">
-            {new Date(w.startedAt).toLocaleString()} · {w.status.toUpperCase()}
+            {tr("{{v0}} \u00B7 {{v1}}", {
+              v0: new Date(w.startedAt).toLocaleString(locale()),
+              v1: tr(w.status.toUpperCase()),
+            })}
           </p>
           <h1>{w.name}</h1>
           <p>
-            {duration(w)} min · Week {w.week}, day {w.day}
+            {tr("{{v0}} min \u00B7 Week {{v1}}, day {{v2}}", {
+              v0: duration(w),
+              v1: w.week,
+              v2: w.day,
+            })}
           </p>
         </div>
         <div className="action-row">
@@ -118,16 +134,17 @@ export function WorkoutDetail() {
             className="button small"
             onClick={() => void ctx.act(exportJson)}
           >
-            Export metrics JSON
+            {tr("Export metrics JSON")}
           </button>
           <button className="text-button" onClick={() => exportCsv(w)}>
-            Export CSV
+            {tr("Export CSV")}
           </button>
         </div>
       </div>
       <p className="muted">
-        Videos can be replayed and downloaded with each set below. Metrics
-        exports contain video metadata; download video files separately.
+        {tr(
+          "Videos can be replayed and downloaded with each set below. Metrics exports contain video metadata; download video files separately.",
+        )}
       </p>
       {w.notes && <p className="card preserve-lines">{w.notes}</p>}
       {w.sets.map((s, i) => (
@@ -165,14 +182,19 @@ export function SetCaptures({
       onToggle={(e) => setOpen(e.currentTarget.open)}
     >
       <summary>
-        {s.captureIds.length} saved{" "}
-        {s.captureIds.length === 1 ? "take" : "takes"} · videos & velocity
+        {tr("{{v0}} saved {{v1}} \u00B7 videos & velocity", {
+          v0: s.captureIds.length,
+          v1: s.captureIds.length === 1 ? tr("take") : tr("takes"),
+        })}
       </summary>
       {captures.map((c, i) => (
         <section className="take" key={c.id}>
           <div className="row-between">
             <h3>
-              Take {i + 1} {s.activeCaptureId === c.id ? "· selected" : ""}
+              {tr("Take {{v0}} {{v1}}", {
+                v0: i + 1,
+                v1: s.activeCaptureId === c.id ? tr("\u00B7 selected") : "",
+              })}
             </h3>
             {s.activeCaptureId !== c.id && (
               <button
@@ -181,13 +203,18 @@ export function SetCaptures({
                   void ctx.act(() => selectCapture(workout.id, s.id, c.id))
                 }
               >
-                Use for metrics
+                {tr("Use for metrics")}
               </button>
             )}
           </div>
           <p className="muted">
-            {new Date(c.createdAt).toLocaleTimeString()} · {c.reps.length}{" "}
-            detected reps {c.interrupted ? `· ${c.interrupted}` : ""}
+            {tr("{{v0}} \u00B7 {{v1}} detected reps {{v2}}", {
+              v0: new Date(c.createdAt).toLocaleTimeString(locale()),
+              v1: c.reps.length,
+              v2: c.interrupted
+                ? tr("\u00B7 {{v0}}", { v0: c.interrupted })
+                : "",
+            })}
           </p>
           {c.samples.length > 0 && (
             <VelocityChart samples={c.samples} compact />
@@ -198,7 +225,7 @@ export function SetCaptures({
               <RecordingPlayer key={r.id} recording={r} />
             ))}
           {!ctx.recordings.some((r) => r.captureId === c.id) && (
-            <p className="muted">Metrics only · no saved video</p>
+            <p className="muted">{tr("Metrics only \u00B7 no saved video")}</p>
           )}
         </section>
       ))}

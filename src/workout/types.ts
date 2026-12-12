@@ -2,6 +2,7 @@ import type { CameraPreset } from "../capture/sensors";
 import type { Exercise, Prescription, ProgramDocument, Unit } from "./schema";
 
 export interface Settings {
+  language: import("../i18n/index").LanguageChoice;
   units: Unit;
   increment: number;
   defaultRestSeconds: number;
@@ -10,6 +11,7 @@ export interface Settings {
   cameraPreset: CameraPreset;
 }
 export const defaultSettings: Settings = {
+  language: "auto",
   units: "kg",
   increment: 2.5,
   defaultRestSeconds: 120,

@@ -8,6 +8,7 @@ This application uses existing libraries; retain their notices when distributing
 | OpenCV.js via @techstark/opencv-js | Optical flow, corners, masks, homographies | Apache-2.0; [distribution](https://github.com/TechStark/opencv-js) |
 | ml-matrix | SVD for plane fitting | MIT; [upstream](https://github.com/mljs/matrix) |
 | React / React DOM | UI | MIT; [upstream](https://github.com/facebook/react) |
+| i18next / react-i18next | Offline UI translations and device-language selection | MIT; bundled runtime license texts in `third-party-licenses.txt` |
 | Chart.js | Velocity plots | MIT; [upstream](https://github.com/chartjs/Chart.js) |
 | idb | IndexedDB wrapper | ISC; [upstream](https://github.com/jakearchibald/idb) |
 | React Hook Form | Program editor form and repeated fields | MIT; [upstream](https://github.com/react-hook-form/react-hook-form) |

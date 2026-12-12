@@ -1,3 +1,4 @@
+import { exerciseLabel, tr } from "../i18n/index";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useWorkout } from "./context";
@@ -29,7 +30,6 @@ import { TrainingHub } from "./TrainingHub";
 import { AddExercise } from "./AddExercise";
 import { WorkoutSets } from "./WorkoutSets";
 import { SetCaptures } from "./WorkoutDetail";
-
 export function Today() {
   const ctx = useWorkout(),
     navigate = useNavigate(),
@@ -82,7 +82,7 @@ export function Today() {
             disabled={ctx.captureBusy}
             onClick={() => setFinishing(true)}
           >
-            Finish workout
+            {tr("Finish workout")}
           </button>
         </div>
         <div className="page-heading">
@@ -90,7 +90,7 @@ export function Today() {
             <div className="routine-title">
               <h1>{active.name}</h1>
               <button
-                aria-label="Rename workout"
+                aria-label={tr("Rename workout")}
                 onClick={() => {
                   setName(active.name);
                   setRenaming(true);
@@ -102,9 +102,9 @@ export function Today() {
           </div>
         </div>
         <details className="card workout-notes">
-          <summary>Notes</summary>
+          <summary>{tr("Notes")}</summary>
           <label>
-            <span className="sr-only">Workout notes</span>
+            <span className="sr-only">{tr("Workout notes")}</span>
             <textarea
               defaultValue={active.notes}
               key={active.id}
@@ -119,7 +119,10 @@ export function Today() {
           </label>
         </details>
         {renaming && (
-          <Dialog title="Rename workout" onClose={() => setRenaming(false)}>
+          <Dialog
+            title={tr("Rename workout")}
+            onClose={() => setRenaming(false)}
+          >
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -135,7 +138,7 @@ export function Today() {
               }}
             >
               <label>
-                Workout name
+                {tr("Workout name") + " "}
                 <input
                   required
                   maxLength={160}
@@ -143,7 +146,7 @@ export function Today() {
                   onChange={(e) => setName(e.target.value)}
                 />
               </label>
-              <button className="button primary">Save name</button>
+              <button className="button primary">{tr("Save name")}</button>
             </form>
           </Dialog>
         )}
@@ -156,7 +159,7 @@ export function Today() {
           className="add-exercises-button"
           onClick={() => setAdding(true)}
         >
-          ＋ Add exercises
+          {tr("\uFF0B Add exercises")}
         </button>
         {adding && (
           <AddExercise workout={active} onClose={() => setAdding(false)} />
@@ -164,9 +167,11 @@ export function Today() {
 
         <div className="workout-actions">
           <p>
-            {totals!.reps} reps ·{" "}
-            {numberText(fromKg(totals!.volume, active.units), 0)} {active.units}{" "}
-            volume
+            {tr("{{v0}} reps \u00B7 {{v1}} {{v2}} volume", {
+              v0: totals!.reps,
+              v1: numberText(fromKg(totals!.volume, active.units), 0),
+              v2: active.units,
+            })}
           </p>
           <div className="action-row">
             <button
@@ -174,16 +179,19 @@ export function Today() {
               disabled={ctx.captureBusy}
               onClick={() => setCancel(true)}
             >
-              Cancel workout
+              {tr("Cancel workout")}
             </button>
           </div>
         </div>
         {cancel && (
-          <Dialog title="Cancel this workout?" onClose={() => setCancel(false)}>
+          <Dialog
+            title={tr("Cancel this workout?")}
+            onClose={() => setCancel(false)}
+          >
             <p>
-              Are you sure? You’ll lose all set logs, captures, and video
-              recordings for this workout. Your plan, previous workouts, and
-              previously saved 1RM tests will remain.
+              {tr(
+                "Are you sure? You\u2019ll lose all set logs, captures, and video recordings for this workout. Your plan, previous workouts, and previously saved 1RM tests will remain.",
+              )}
             </p>
             <div className="action-row">
               <button
@@ -196,24 +204,33 @@ export function Today() {
                   })
                 }
               >
-                Discard workout & recordings
+                {tr("Discard workout & recordings")}
               </button>
               <button className="button small" onClick={() => setCancel(false)}>
-                Keep training
+                {tr("Keep training")}
               </button>
             </div>
           </Dialog>
         )}
         {finishing && (
-          <Dialog title="Finish workout?" onClose={() => setFinishing(false)}>
+          <Dialog
+            title={tr("Finish workout?")}
+            onClose={() => setFinishing(false)}
+          >
             <p>
-              {active.sets.filter((s) => s.status === "completed").length} of{" "}
-              {active.sets.length} sets completed. Remaining sets will be marked
-              skipped. Your logs and recordings will be kept.
+              {tr(
+                "{{v0}} of {{v1}} sets completed. Remaining sets will be marked skipped. Your logs and recordings will be kept.",
+                {
+                  v0: active.sets.filter((s) => s.status === "completed")
+                    .length,
+                  v1: active.sets.length,
+                },
+              )}
             </p>
             <p className="muted">
-              Only sets you explicitly marked as 1RM attempts are added to your
-              test history.
+              {tr(
+                "Only sets you explicitly marked as 1RM attempts are added to your test history.",
+              )}
             </p>
             <div className="action-row">
               <button
@@ -227,13 +244,13 @@ export function Today() {
                   })
                 }
               >
-                Save & finish
+                {tr("Save & finish")}
               </button>
               <button
                 className="text-button"
                 onClick={() => setFinishing(false)}
               >
-                Keep training
+                {tr("Keep training")}
               </button>
             </div>
           </Dialog>
@@ -250,7 +267,6 @@ export function Today() {
     );
   return <TrainingHub onStart={start} />;
 }
-
 export function SetCard({
   workout,
   set: s,
@@ -337,43 +353,66 @@ export function SetCard({
     <article
       className={`${compact ? "compact-set" : "card"} set-card ${s.status === "completed" ? "completed" : ""}`}
     >
-      {(!compact || showExercise) && <h2>{s.exercise.name}</h2>}
+      {(!compact || showExercise) && <h2>{exerciseLabel(s.exercise)}</h2>}
       {readOnly ? (
         <>
           <p className="eyebrow">
-            SET {s.round + 1} · {s.prescription.kind.toUpperCase()}
-            {s.status === "skipped" ? " · SKIPPED" : ""}
+            {tr("SET {{v0}} \u00B7 {{v1}}{{v2}}", {
+              v0: s.round + 1,
+              v1: tr(s.prescription.kind.toUpperCase()),
+              v2: s.status === "skipped" ? tr(" \u00B7 SKIPPED") : "",
+            })}
           </p>
           <p>
-            {numberText(s.actualReps, 0)} reps ×{" "}
-            {s.prescription.load.kind === "bodyweight" &&
-            s.actualWeightKg === null
-              ? "bodyweight"
-              : `${s.actualWeightKg === null ? "—" : numberText(fromKg(s.actualWeightKg, workout.units))} ${workout.units}`}{" "}
-            · reported RPE {numberText(s.reportedRpe)}
-            {s.status === "completed" ? " ✓" : ""}
+            {tr("{{v0}} reps \u00D7 {{v1}} \u00B7 reported RPE {{v2}}{{v3}}", {
+              v0: numberText(s.actualReps, 0),
+              v1:
+                s.prescription.load.kind === "bodyweight" &&
+                s.actualWeightKg === null
+                  ? tr("bodyweight")
+                  : tr("{{v0}} {{v1}}", {
+                      v0:
+                        s.actualWeightKg === null
+                          ? "—"
+                          : numberText(fromKg(s.actualWeightKg, workout.units)),
+                      v1: workout.units,
+                    }),
+              v2: numberText(s.reportedRpe),
+              v3: s.status === "completed" ? " \u2713" : "",
+            })}
           </p>
           {s.notes && <p>{s.notes}</p>}
         </>
       ) : (
         <>
           <div className="set-input-row">
-            <span className="set-number" aria-label={`Set ${s.round + 1}`}>
+            <span
+              className="set-number"
+              aria-label={tr("Set {{v0}}", { v0: s.round + 1 })}
+            >
               {s.round + 1}
             </span>
-            <span className="previous-set" aria-label="Previous set">
+            <span className="previous-set" aria-label={tr("Previous set")}>
               {previous
-                ? `${previous.actualWeightKg === null ? "BW" : numberText(fromKg(previous.actualWeightKg, workout.units))} × ${previous.actualReps ?? "—"}`
-                : "—"}
+                ? tr("{{v0}} \u00D7 {{v1}}", {
+                    v0:
+                      previous.actualWeightKg === null
+                        ? "BW"
+                        : numberText(
+                            fromKg(previous.actualWeightKg, workout.units),
+                          ),
+                    v1: previous.actualReps ?? "—",
+                  })
+                : "\u2014"}
             </span>
             <label>
               <span>
                 {s.prescription.load.kind === "bodyweight"
-                  ? `+${workout.units}`
+                  ? tr("+{{v0}}", { v0: workout.units })
                   : workout.units}
               </span>
               <input
-                aria-label={`Actual load (${workout.units})`}
+                aria-label={tr("Actual load ({{v0}})", { v0: workout.units })}
                 className={prescribed("weight") ? "prescribed-value" : ""}
                 inputMode="decimal"
                 type="number"
@@ -382,9 +421,9 @@ export function SetCard({
                 value={fields.weight}
                 placeholder={
                   s.prescription.load.kind === "bodyweight"
-                    ? "BW"
+                    ? tr("BW")
                     : s.targetLoadKg === null
-                      ? "—"
+                      ? "\u2014"
                       : numberText(fromKg(s.targetLoadKg, workout.units))
                 }
                 onChange={(e) => changeField("weight", e.target.value)}
@@ -394,9 +433,9 @@ export function SetCard({
               />
             </label>
             <label>
-              <span>reps</span>
+              <span>{tr("reps")}</span>
               <input
-                aria-label="Actual reps"
+                aria-label={tr("Actual reps")}
                 className={prescribed("reps") ? "prescribed-value" : ""}
                 inputMode="numeric"
                 type="number"
@@ -416,21 +455,21 @@ export function SetCard({
               disabled={saving}
               aria-label={
                 s.status === "completed"
-                  ? `Undo completion of set ${index + 1}`
-                  : `Complete set ${index + 1}`
+                  ? tr("Undo completion of set {{v0}}", { v0: index + 1 })
+                  : tr("Complete set {{v0}}", { v0: index + 1 })
               }
               aria-pressed={s.status === "completed"}
               onClick={() => void tick()}
             >
-              {saving ? "…" : "✓"}
+              {saving ? "\u2026" : "\u2713"}
             </button>
             <details className="set-options">
-              <summary aria-label="Set options">⋯</summary>
+              <summary aria-label={tr("Set options")}>⋯</summary>
               <div className="set-option-panel">
                 <label>
-                  <span>RPE</span>
+                  <span>{tr("RPE")}</span>
                   <input
-                    aria-label="Your RPE"
+                    aria-label={tr("Your RPE")}
                     inputMode="decimal"
                     type="number"
                     min="1"
@@ -438,7 +477,7 @@ export function SetCard({
                     step="0.5"
                     value={fields.rpe}
                     placeholder={
-                      s.prescription.rpe ? rpeTarget(s.prescription) : "—"
+                      s.prescription.rpe ? rpeTarget(s.prescription) : "\u2014"
                     }
                     onChange={(e) => changeField("rpe", e.target.value)}
                     onBlur={() =>
@@ -451,11 +490,11 @@ export function SetCard({
                   onClick={onCapture}
                 >
                   {s.exercise.velocityLift
-                    ? "◎ Measure velocity / record video"
-                    : "◎ Record video"}
+                    ? tr("\u25CE Measure velocity / record video")
+                    : tr("\u25CE Record video")}
                 </button>
                 <label>
-                  Set notes
+                  {tr("Set notes") + " "}
                   <textarea
                     defaultValue={s.notes}
                     onChange={(e) =>
@@ -477,11 +516,13 @@ export function SetCard({
                       )
                     }
                   />{" "}
-                  Explicitly record this as a tested 1RM attempt on Finish
+                  {tr(
+                    "Explicitly record this as a tested 1RM attempt on Finish",
+                  ) + " "}
                 </label>
                 {s.confirmOneRm && (
                   <label>
-                    Attempt result
+                    {tr("Attempt result") + " "}
                     <select
                       value={s.testSuccessful ? "success" : "failed"}
                       onChange={(e) =>
@@ -492,8 +533,8 @@ export function SetCard({
                         )
                       }
                     >
-                      <option value="success">Successful single</option>
-                      <option value="failed">Failed attempt</option>
+                      <option value="success">{tr("Successful single")}</option>
+                      <option value="failed">{tr("Failed attempt")}</option>
                     </select>
                   </label>
                 )}
@@ -508,16 +549,21 @@ export function SetCard({
       {(s.stats.meanVelocity !== null || est) && (
         <p className="set-metrics">
           {s.stats.meanVelocity !== null && (
-            <span>{numberText(s.stats.meanVelocity, 2)} m/s</span>
+            <span>
+              {tr("{{v0}} m/s", { v0: numberText(s.stats.meanVelocity, 2) })}
+            </span>
           )}
           {est && (
             <span
-              title="Low confidence velocity-loss heuristic"
-              aria-label={`Estimated RPE ${est.value}, low confidence`}
+              title={tr("Low confidence velocity-loss heuristic")}
+              aria-label={tr("Estimated RPE {{v0}}, low confidence", {
+                v0: est.value,
+              })}
             >
-              {" "}
-              ~{est.upperBound ? "≤" : ""}
-              {est.value} RPE
+              {tr("~{{v0}}{{v1}} RPE", {
+                v0: est.upperBound ? "\u2264" : "",
+                v1: est.value,
+              })}
             </span>
           )}
         </p>
@@ -526,7 +572,6 @@ export function SetCard({
     </article>
   );
 }
-
 function WorkoutClock({ startedAt }: { startedAt: string }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -535,8 +580,11 @@ function WorkoutClock({ startedAt }: { startedAt: string }) {
   }, []);
   const seconds = Math.max(0, Math.floor((now - Date.parse(startedAt)) / 1000));
   return (
-    <time className="workout-clock" aria-label="Workout duration">
-      ◷ {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+    <time className="workout-clock" aria-label={tr("Workout duration")}>
+      {tr("\u25F7 {{v0}}:{{v1}}", {
+        v0: Math.floor(seconds / 60),
+        v1: String(seconds % 60).padStart(2, "0"),
+      })}
     </time>
   );
 }

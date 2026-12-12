@@ -1,3 +1,4 @@
+import { useLocale, tr } from "../i18n/index";
 import { useEffect, useRef } from "react";
 import {
   Chart,
@@ -17,7 +18,6 @@ Chart.register(
   Tooltip,
   Filler,
 );
-
 export function VelocityChart({
   samples,
   compact = false,
@@ -25,6 +25,7 @@ export function VelocityChart({
   samples: VelocitySample[];
   compact?: boolean;
 }) {
+  const language = useLocale();
   const canvas = useRef<HTMLCanvasElement>(null);
   const chart = useRef<Chart<"line"> | null>(null);
   useEffect(() => {
@@ -66,7 +67,7 @@ export function VelocityChart({
             ticks: { maxTicksLimit: 6, color: "#8a9188", font: { size: 10 } },
             title: {
               display: !compact,
-              text: "TIME / s",
+              text: tr("TIME / s"),
               color: "#8a9188",
               font: { size: 9 },
             },
@@ -80,7 +81,7 @@ export function VelocityChart({
             ticks: { maxTicksLimit: 5, color: "#8a9188", font: { size: 10 } },
             title: {
               display: !compact,
-              text: "VERTICAL VELOCITY / m/s",
+              text: tr("VERTICAL VELOCITY / m/s"),
               color: "#8a9188",
               font: { size: 9 },
             },
@@ -92,7 +93,7 @@ export function VelocityChart({
       chart.current?.destroy();
       chart.current = null;
     };
-  }, [compact]);
+  }, [compact, language]);
   useEffect(() => {
     if (!chart.current) return;
     chart.current.data.datasets[0].data = samples.map((s) => ({
@@ -100,12 +101,12 @@ export function VelocityChart({
       y: s.valid ? s.velocityMps : null,
     })) as never;
     chart.current.update("none");
-  }, [samples]);
+  }, [samples, language]);
   return (
     <div className={`velocity-chart ${compact ? "compact" : ""}`}>
       <canvas
         ref={canvas}
-        aria-label="Vertical velocity over time"
+        aria-label={tr("Vertical velocity over time")}
         role="img"
       />
     </div>

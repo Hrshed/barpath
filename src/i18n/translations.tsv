@@ -1,0 +1,627 @@
+Today	Heute	Bugün	今天
+Plans	Pläne	Programlar	计划
+Progress	Fortschritt	Gelişim	进展
+Settings	Einstellungen	Ayarlar	设置
+History	Verlauf	Geçmiş	历史
+Graphs	Diagramme	Grafikler	图表
+Language	Sprache	Dil	语言
+Device default	Gerätesprache	Cihaz dili	设备语言
+Main navigation	Hauptnavigation	Ana menü	主导航
+Progress sections	Fortschrittsbereiche	Gelişim bölümleri	进展分区
+Today’s training	Heutiges Training	Bugünkü antrenman	今日训练
+Suggested order. Your pace.	Empfohlene Reihenfolge. Dein Tempo.	Önerilen sıra. Kendi tempon.	建议顺序，按你的节奏。
+YOUR TRAINING, AT YOUR PACE	DEIN TRAINING, DEIN TEMPO	ANTRENMANIN, SENİN TEMPON	按自己的节奏训练
+TRAINING JOURNAL	TRAININGSTAGEBUCH	ANTRENMAN GÜNLÜĞÜ	训练日志
+Ready offline	Offline bereit	Çevrimdışı hazır	离线就绪
+Preparing offline files…	Offlinedaten werden vorbereitet…	Çevrimdışı dosyalar hazırlanıyor…	正在准备离线文件…
+Opening your training journal…	Trainingstagebuch wird geöffnet…	Antrenman günlüğün açılıyor…	正在打开训练日志…
+Quick workout	Freies Training	Serbest antrenman	快速训练
+＋ Quick workout	＋ Freies Training	＋ Serbest antrenman	＋ 快速训练
+Give your training a home.	Dein Platz fürs Training.	Antrenmanını burada tut.	为训练建立记录。
+Build your plan →	Plan erstellen →	Programını oluştur →	创建计划 →
+Program week	Trainingswoche	Program haftası	计划周次
+Week {{v0}}	Woche {{v0}}	{{v0}}. hafta	第 {{v0}} 周
+Day {{v0}}	Tag {{v0}}	{{v0}}. gün	第 {{v0}} 天
+Day {{v0}} · {{v1}}	Tag {{v0}} · {{v1}}	{{v0}}. gün · {{v1}}	第 {{v0}} 天 · {{v1}}
+▦ Calendar · {{v0}}	▦ Kalender · {{v0}}	▦ Takvim · {{v0}}	▦ 日历 · {{v0}}
+Training calendar	Trainingskalender	Antrenman takvimi	训练日历
+Training date	Trainingsdatum	Antrenman tarihi	训练日期
+Previous month	Vorheriger Monat	Önceki ay	上个月
+Next month	Nächster Monat	Sonraki ay	下个月
+Choose {{v0}}	{{v0}} auswählen	{{v0}} seç	选择 {{v0}}
+Sessions {{done}}/{{total}}	Einheiten {{done}}/{{total}}	Antrenman {{done}}/{{total}}	训练 {{done}}/{{total}}
+Training	Training	Antrenman	训练
+Rest	Erholung	Dinlenme	休息
+Rest day	Ruhetag	Dinlenme günü	休息日
+Rest {{v0}}{{v1}} days	Erholung {{v0}}{{v1}} Tage	Dinlenme {{v0}}{{v1}} gün	休息 {{v0}}{{v1}} 天
+About rest balance	Zur Erholungsbilanz	Dinlenme dengesi hakkında	关于休息天数
+Rest balance compares elapsed rest days with the suggested order up to your next session. Suggested total: {{v0}} rest days. No sessions expire or move automatically.	Die Bilanz vergleicht deine Erholung mit der empfohlenen Reihenfolge. Vorgesehen: {{v0}} Ruhetage. Einheiten verfallen nicht und werden nicht verschoben.	Denge, geçen dinlenme günlerini önerilen sırayla karşılaştırır. Önerilen toplam: {{v0}} gün. Antrenmanlar silinmez veya otomatik taşınmaz.	根据建议顺序比较已休息的天数。建议共休息 {{v0}} 天。训练不会过期或自动改期。
+Choose the date, then the session you’re at below. Calendar dots show completed training.	Wähle das Datum und dann deine Einheit. Markierungen zeigen abgeschlossene Trainings.	Tarihi, ardından yapacağın antrenmanı seç. İşaretler tamamlanan antrenmanları gösterir.	选择日期后，再选择训练。标记表示已完成的训练。
+COMPLETED	ABGESCHLOSSEN	TAMAMLANDI	已完成
+UP NEXT	ALS NÄCHSTES	SIRADAKİ	下一项
+SESSION {{v0}}	EINHEIT {{v0}}	{{v0}}. ANTRENMAN	第 {{v0}} 次训练
+{{v0}} exercises · {{v1}} sets	{{v0}} Übungen · {{v1}} Sätze	{{v0}} hareket · {{v1}} set	{{v0}} 个动作 · {{v1}} 组
+Start workout →	Training starten →	Antrenmana başla →	开始训练 →
+View workout ✓	Training ansehen ✓	Antrenmanı görüntüle ✓	查看训练 ✓
+Show exercises for {{v0}}	Übungen für {{v0}} anzeigen	{{v0}} hareketlerini göster	显示 {{v0}} 的动作
+Week complete ✓ Choose the next program week whenever you’re ready.	Woche abgeschlossen ✓ Wähle die nächste Woche, wenn du bereit bist.	Hafta tamamlandı ✓ Hazır olduğunda sonraki haftayı seç.	本周完成 ✓ 准备好后选择下一周。
+Finish workout	Training beenden	Antrenmanı bitir	结束训练
+Finish workout?	Training beenden?	Antrenman bitsin mi?	结束训练？
+Save & finish	Speichern und beenden	Kaydet ve bitir	保存并结束
+Keep training	Weitertrainieren	Devam et	继续训练
+{{v0}} of {{v1}} sets completed. Remaining sets will be marked skipped. Your logs and recordings will be kept.	{{v0}} von {{v1}} Sätzen abgeschlossen. Übrige Sätze werden übersprungen. Daten und Aufnahmen bleiben gespeichert.	{{v1}} setin {{v0}} tanesi tamamlandı. Kalanlar atlandı olarak işaretlenecek. Kayıtların saklanacak.	已完成 {{v0}}/{{v1}} 组。其余组将标为跳过。日志和录像会保留。
+Only sets you explicitly marked as 1RM attempts are added to your test history.	Nur ausdrücklich markierte 1RM-Versuche kommen in den Testverlauf.	Yalnızca açıkça 1RM denemesi olarak işaretlediğin setler test geçmişine eklenir.	只有明确标记为 1RM 尝试的组才会加入测试记录。
+Cancel workout	Training verwerfen	Antrenmanı iptal et	取消训练
+Cancel this workout?	Training verwerfen?	Bu antrenman iptal edilsin mi?	取消此次训练？
+Are you sure? You’ll lose all set logs, captures, and video recordings for this workout. Your plan, previous workouts, and previously saved 1RM tests will remain.	Wirklich verwerfen? Satzdaten und Aufnahmen dieses Trainings gehen verloren. Dein Plan, frühere Trainings und gespeicherte 1RM-Tests bleiben erhalten.	Emin misin? Bu antrenmanın tüm set ve video kayıtları silinecek. Programın, önceki antrenmanların ve kayıtlı 1RM testlerin korunacak.	确定取消吗？本次训练的组数日志、采集数据和录像将丢失。计划、以前的训练和已保存的 1RM 测试会保留。
+Discard workout & recordings	Training und Aufnahmen verwerfen	Antrenmanı ve kayıtları sil	丢弃训练及录像
+Rename workout	Training umbenennen	Antrenmanı yeniden adlandır	重命名训练
+Workout name	Trainingsname	Antrenman adı	训练名称
+Save name	Namen speichern	Adı kaydet	保存名称
+Workout duration	Trainingsdauer	Antrenman süresi	训练时长
+Workout notes	Trainingsnotizen	Antrenman notları	训练备注
+Notes	Notizen	Notlar	备注
+Warm-up	Aufwärmen	Isınma	热身
+Set	Satz	Set	组
+Sets	Sätze	Setler	组数
+Reps	Wdh.	Tekrar	次数
+reps	Wdh.	tekrar	次
+Previous	Zuletzt	Önceki	上次
+Previous set	Vorheriger Satz	Önceki set	上次该组
+Record	Video	Kaydet	录像
+Velocity	Geschw.	Hız	速度
+Set options	Satzoptionen	Set seçenekleri	组设置
+Set notes	Satznotizen	Set notları	组备注
+Set {{v0}}	Satz {{v0}}	{{v0}}. set	第 {{v0}} 组
+Complete set {{v0}}	Satz {{v0}} abschließen	{{v0}}. seti tamamla	完成第 {{v0}} 组
+Undo completion of set {{v0}}	Abschluss von Satz {{v0}} aufheben	{{v0}}. setin tamamlanmasını geri al	撤销第 {{v0}} 组完成状态
+{{v0}} of {{v1}} sets completed	{{v0}} von {{v1}} Sätzen abgeschlossen	{{v1}} setin {{v0}} tanesi tamamlandı	已完成 {{v0}}/{{v1}} 组
+Actual load ({{v0}})	Tatsächliche Last ({{v0}})	Gerçek ağırlık ({{v0}})	实际负重（{{v0}}）
+Actual reps	Tatsächliche Wiederholungen	Gerçek tekrar	实际次数
+Your RPE	Deine RPE	RPE değerin	你的 RPE
+Bodyweight	Körpergewicht	Vücut ağırlığı	自重
+bodyweight	Körpergewicht	vücut ağırlığı	自重
+BW	KGew.	VA	自重
+＋ Add Set	＋ Satz hinzufügen	＋ Set ekle	＋ 添加组
+＋ Add exercises	＋ Übungen hinzufügen	＋ Hareket ekle	＋ 添加动作
+Add exercise	Übung hinzufügen	Hareket ekle	添加动作
+Add custom exercise	Eigene Übung hinzufügen	Özel hareket ekle	添加自定义动作
+＋ Custom exercise	＋ Eigene Übung	＋ Özel hareket	＋ 自定义动作
+Search exercises	Übungen suchen	Hareket ara	搜索动作
+Search exercise or muscle	Übung oder Muskel suchen	Hareket veya kas ara	搜索动作或肌群
+Equipment	Gerät	Ekipman	器械
+All equipment	Alle Geräte	Tüm ekipmanlar	全部器械
+{{v0}} exercises · available offline	{{v0}} Übungen · offline verfügbar	{{v0}} hareket · çevrimdışı kullanılabilir	{{v0}} 个动作 · 离线可用
+Show more	Mehr anzeigen	Daha fazla göster	显示更多
+Exercise name	Übungsname	Hareket adı	动作名称
+Choose another	Andere auswählen	Başka seç	选择其他
+Total external load; for a pair of dumbbells, log the combined weight.	Gesamte externe Last; bei zwei Kurzhanteln das Gesamtgewicht eintragen.	Toplam dış ağırlık; iki dambıl için toplam ağırlığı gir.	填写外部总负重；使用一对哑铃时填写两只的合计重量。
+Enter during set	Beim Satz eintragen	Set sırasında gir	训练时填写
+Load (	Last (	Ağırlık (	负重（
+Rest after set {{v0}}	Pause nach Satz {{v0}}	{{v0}}. set sonrası dinlenme	第 {{v0}} 组后休息
+Edit rest after set {{v0}}	Pause nach Satz {{v0}} ändern	{{v0}}. set sonrası dinlenmeyi düzenle	编辑第 {{v0}} 组后的休息
+Increase rest after set {{v0}} by 15 seconds	Pause nach Satz {{v0}} um 15 Sekunden verlängern	{{v0}}. set sonrası dinlenmeye 15 saniye ekle	第 {{v0}} 组后休息增加 15 秒
+Reduce rest after set {{v0}} by 15 seconds	Pause nach Satz {{v0}} um 15 Sekunden verkürzen	{{v0}}. set sonrası dinlenmeden 15 saniye çıkar	第 {{v0}} 组后休息减少 15 秒
+Rest duration	Pausendauer	Dinlenme süresi	休息时长
+Rest remaining	Verbleibende Pause	Kalan dinlenme	剩余休息
+Seconds	Sekunden	Saniye	秒
+Save rest	Pause speichern	Dinlenmeyi kaydet	保存休息设置
+Skip rest	Pause überspringen	Dinlenmeyi atla	跳过休息
+Dismiss rest	Pause schließen	Dinlenmeyi kapat	关闭休息计时
+Sound	Ton	Ses	声音
+Rest timer	Pausentimer	Dinlenme sayacı	休息计时
+Rest timer sound	Pausenton	Dinlenme sayacı sesi	休息提示音
+Mute	Stumm	Sesi kapat	静音
+Unmute	Ton an	Sesi aç	开启声音
++30 sec	+30 Sek.	+30 sn	+30 秒
+REST COMPLETE	PAUSE BEENDET	DİNLENME BİTTİ	休息结束
+Next · {{v0}} →	Weiter · {{v0}} →	Sonraki · {{v0}} →	下一项 · {{v0}} →
+{{v0}} reps · {{v1}} {{v2}} volume	{{v0}} Wdh. · {{v1}} {{v2}} Volumen	{{v0}} tekrar · {{v1}} {{v2}} hacim	{{v0}} 次 · {{v1}} {{v2}} 总量
+Estimated RPE {{v0}}, low confidence	Geschätzte RPE {{v0}}, geringe Sicherheit	Tahmini RPE {{v0}}, düşük güven	估计 RPE {{v0}}，低置信度
+Low confidence velocity-loss heuristic	Grobe Schätzung aus Geschwindigkeitsverlust	Hız kaybına dayalı düşük güvenli tahmin	基于速度损失的低置信度估计
+Explicitly record this as a tested 1RM attempt on Finish	Beim Beenden ausdrücklich als 1RM-Test speichern	Bitirirken bunu açıkça bir 1RM denemesi olarak kaydet	结束时明确将此组记录为 1RM 测试
+Attempt result	Testergebnis	Deneme sonucu	尝试结果
+Successful single	Erfolgreiche Einzelwiederholung	Başarılı tek tekrar	成功完成单次
+Failed attempt	Fehlversuch	Başarısız deneme	失败尝试
+successful	erfolgreich	başarılı	成功
+failed	fehlgeschlagen	başarısız	失败
+not recorded	nicht erfasst	kaydedilmedi	尚未记录
+Current tested 1RM:	Aktuelle getestete 1RM:	Güncel test edilmiş 1RM:	当前测试 1RM：
+Tested 1RM history	1RM-Testverlauf	1RM test geçmişi	1RM 测试记录
+Tested 1RMs ↗	Getestete 1RM ↗	Test edilmiş 1RM’ler ↗	已测试的 1RM ↗
+Test exercise	Testübung	Test hareketi	测试动作
+Test date	Testdatum	Test tarihi	测试日期
+Test weight (	Testgewicht (	Test ağırlığı (	测试重量（
+Test result	Testergebnis	Test sonucu	测试结果
+Save explicit 1RM test	1RM-Test speichern	1RM testini kaydet	保存明确的 1RM 测试
+＋ Other exercise	＋ Andere Übung	＋ Başka hareket	＋ 其他动作
+Choose a 1RM exercise	1RM-Übung auswählen	1RM hareketi seç	选择 1RM 动作
+How to establish a 1RM	Eine 1RM ermitteln	1RM nasıl belirlenir	如何确定 1RM
+A 1RM is the heaviest load you complete once with controlled technique. If you already know yours, enter the load and date below.	Eine 1RM ist die höchste Last, die du einmal sauber bewältigst. Wenn du sie kennst, trage unten Last und Datum ein.	1RM, kontrollü teknikle bir kez kaldırabildiğin en yüksek ağırlıktır. Biliyorsan aşağıya ağırlığı ve tarihi gir.	1RM 是保持可控动作技术时，能完成一次的最大负重。若已知数值，直接填写重量和日期。
+Warm up with light movement and progressively heavier practice sets. If you are experienced with the lift, use a spotter or rack safeties for heavy attempts and rest fully between attempts. Stop if technique breaks down or you feel pain. A maximal attempt is optional; you can keep training without one.	Wärme dich leicht auf und steigere die Last schrittweise. Bei schweren Versuchen sichere dich durch einen Trainingspartner oder Ablagen ab und erhole dich vollständig. Bei Schmerzen oder Technikverlust aufhören. Ein Maximaltest ist freiwillig; du kannst auch ohne ihn trainieren.	Hafif hareketlerle ve giderek ağırlaşan hazırlık setleriyle ısın. Ağır denemelerde deneyimliysen yardımcı veya güvenlik kolları kullan, denemeler arasında tam dinlen. Teknik bozulursa veya ağrı hissedersen dur. Maksimum deneme zorunlu değildir; onsuz da antrenman yapabilirsin.	先轻度热身，再逐渐增加练习组重量。熟悉该动作后，重负重尝试应使用保护者或安全架，并充分休息。动作变形或疼痛时停止。最大重量测试并非必需，不测试也能正常训练。
+Weight training technique guidance ↗	Hinweise zur Krafttrainingstechnik ↗	Ağırlık antrenmanı tekniği rehberi ↗	力量训练技术指南 ↗
+Compare on Strength Level ↗	Auf Strength Level vergleichen ↗	Strength Level’da karşılaştır ↗	在 Strength Level 上比较 ↗
+Open their standards to compare by bodyweight, age and sex. Your data is not sent automatically.	Vergleiche dort nach Körpergewicht, Alter und Geschlecht. Deine Daten werden nicht automatisch übertragen.	Vücut ağırlığı, yaş ve cinsiyete göre karşılaştır. Verilerin otomatik gönderilmez.	打开其标准，按体重、年龄及性别比较。不会自动发送你的数据。
+EXPLICIT TESTS ONLY	NUR AUSDRÜCKLICHE TESTS	YALNIZCA AÇIK TESTLER	仅限明确的测试
+Percentage targets use the latest successful test for that exercise, even if it is lower than an earlier result.	Prozentlasten nutzen den neuesten erfolgreichen Test dieser Übung, auch wenn er niedriger als ein älterer Wert ist.	Yüzde hedefleri, önceki sonuçtan düşük olsa bile hareketin en son başarılı testini kullanır.	百分比目标采用该动作最近一次成功测试，即使它低于以前的结果。
+Delete test	Test löschen	Testi sil	删除测试
+Delete tested 1RM?	1RM-Test löschen?	1RM testi silinsin mi?	删除 1RM 测试？
+Keep test	Test behalten	Testi tut	保留测试
+Future percentage targets will use the remaining latest successful test. Workouts already started keep their saved target weights.	Künftige Prozentlasten nutzen den verbleibenden neuesten erfolgreichen Test. Begonnene Trainings behalten ihre gespeicherten Lasten.	Gelecekteki yüzde hedefleri kalan en son başarılı testi kullanır. Başlatılmış antrenmanların ağırlıkları korunur.	之后的百分比目标将采用剩余的最近成功测试。已开始的训练保留原有目标重量。
+ · current baseline	 · aktuelle Grundlage	 · güncel temel	 · 当前基准
+ · recorded in workout	 · im Training erfasst	 · antrenmanda kaydedildi	 · 在训练中记录
+ · SKIPPED	 · ÜBERSPRUNGEN	 · ATLANDI	 · 已跳过
+ · interrupted	 · unterbrochen	 · kesildi	 · 已中断
+MAKE ROOM FOR PROGRESS	PLATZ FÜR FORTSCHRITT	GELİŞİME YER AÇ	为进步留出空间
+Build a training block. Bring it to the gym.	Erstelle einen Trainingsblock für dein Training.	Bir antrenman bloğu oluştur, salona götür.	建立训练周期，带去健身房。
++ New program	+ Neuer Plan	+ Yeni program	+ 新建计划
+New program	Neuer Plan	Yeni program	新建计划
+Program name	Planname	Program adı	计划名称
+Program units	Planeinheiten	Program birimi	计划单位
+Program notes	Plannotizen	Program notları	计划备注
+Program structure (optional)	Trainingsstruktur (optional)	Program yapısı (isteğe bağlı)	计划结构（可选）
+Session group (optional)	Einheitengruppe (optional)	Antrenman grubu (isteğe bağlı)	训练分组（可选）
+Emphasis (optional)	Schwerpunkt (optional)	Vurgu (isteğe bağlı)	侧重点（可选）
+No automatic grouping	Keine automatische Gruppierung	Otomatik gruplama yok	不自动分组
+Bring your own program	Eigenen Plan mitbringen	Kendi programını getir	导入自己的计划
+Import a validated JSON file. Your existing workouts and tested 1RMs stay in place.	Importiere eine geprüfte JSON-Datei. Trainings und 1RM-Tests bleiben erhalten.	Doğrulanmış JSON dosyası yükle. Antrenmanların ve 1RM testlerin korunur.	导入经过验证的 JSON 文件。已有训练和 1RM 测试会保留。
+LLM conversion rules ↗	LLM-Konvertierungsregeln ↗	LLM dönüştürme kuralları ↗	LLM 转换规则 ↗
+Program conversion rules ↗	Plan-Konvertierungsregeln ↗	Program dönüştürme kuralları ↗	计划转换规则 ↗
+JSON schema ↗	JSON-Schema ↗	JSON şeması ↗	JSON 格式定义 ↗
+Example JSON ↗	JSON-Beispiel ↗	Örnek JSON ↗	JSON 示例 ↗
+Import JSON	JSON importieren	JSON içe aktar	导入 JSON
+Import preview	Importvorschau	İçe aktarma önizlemesi	导入预览
+Preview example	Beispiel ansehen	Örneği önizle	预览示例
+Save new copy	Neue Kopie speichern	Yeni kopya kaydet	另存新副本
+Save as a new program. Activate it separately to choose its start date.	Als neuen Plan speichern. Aktiviere ihn danach und wähle das Startdatum.	Yeni program olarak kaydet. Başlangıç tarihi için ayrıca etkinleştir.	保存为新计划，再单独启用并选择开始日期。
+Your next block starts here.	Hier beginnt dein nächster Block.	Yeni bloğun burada başlar.	下一个训练周期从这里开始。
+Create a plan or import one using the format above.	Erstelle einen Plan oder importiere das obige Format.	Program oluştur veya yukarıdaki biçimle içe aktar.	创建计划，或使用上述格式导入。
+ACTIVE PROGRAM	AKTIVER PLAN	ETKİN PROGRAM	当前计划
+SAVED PROGRAM	GESPEICHERTER PLAN	KAYITLI PROGRAM	已保存计划
+View targets	Plan ansehen	Programı görüntüle	查看计划
+Edit	Bearbeiten	Düzenle	编辑
+Edit program	Plan bearbeiten	Programı düzenle	编辑计划
+Activate	Aktivieren	Etkinleştir	启用
+Activate program	Plan aktivieren	Programı etkinleştir	启用计划
+Activate {{v0}}	{{v0}} aktivieren	{{v0}} etkinleştir	启用 {{v0}}
+Change start	Start ändern	Başlangıcı değiştir	修改开始日期
+Start date	Startdatum	Başlangıç tarihi	开始日期
+Choose the date for week 1, day 1. This creates a fixed calendar; missed workouts can be started later or rescheduled. Your active workout keeps its existing targets.	Wähle den Beginn der ersten Woche. Die Einheiten bleiben flexibel; dein laufendes Training behält seine Ziele.	İlk haftanın başlangıcını seç. Antrenmanlar esnek kalır; devam eden antrenmanın hedefleri korunur.	选择第一周的开始日期。训练顺序保持灵活；正在进行的训练保留原有目标。
+Duplicate	Duplizieren	Kopyala	复制
+Delete	Löschen	Sil	删除
+Delete program	Plan löschen	Programı sil	删除计划
+Delete program?	Plan löschen?	Program silinsin mi?	删除计划？
+Remove {{v0}} from Plans? Saved workouts and tested 1RMs will remain.	{{v0}} aus den Plänen entfernen? Trainings und 1RM-Tests bleiben erhalten.	{{v0}} programlardan kaldırılsın mı? Antrenmanlar ve 1RM testleri korunur.	从计划中删除 {{v0}}？已保存的训练和 1RM 测试会保留。
+Keep program	Plan behalten	Programı tut	保留计划
+Export JSON	JSON exportieren	JSON dışa aktar	导出 JSON
+Save program	Plan speichern	Programı kaydet	保存计划
+Close editor	Editor schließen	Düzenleyiciyi kapat	关闭编辑器
+Exercise catalog · add a variant	Übungskatalog · Variante hinzufügen	Hareket kütüphanesi · varyasyon ekle	动作库 · 添加变式
+Browse exercise library	Übungsbibliothek öffnen	Hareket kütüphanesine göz at	浏览动作库
+Keep separate IDs for each movement variant. Additional exercises use manual logging or video only.	Nutze eigene IDs für jede Variante. Weitere Übungen können manuell oder per Video erfasst werden.	Her varyasyon için ayrı kimlik kullan. Diğer hareketler elle veya videoyla kaydedilir.	每个动作变式使用独立 ID。其他动作支持手动记录或录像。
+Stable ID (optional)	Feste ID (optional)	Sabit kimlik (isteğe bağlı)	固定 ID（可选）
+Add to catalog	Zum Katalog hinzufügen	Kütüphaneye ekle	添加到动作库
+Day 1 is your program start date, not necessarily Monday. Empty or omitted days are rest days. Fixed weights are total external load. Rest is in seconds.	Tagnummern beschreiben die empfohlene Reihenfolge. Leere Tage sind Pausen. Lasten sind externe Gesamtgewichte; Pausen stehen in Sekunden.	Gün numaraları önerilen sırayı belirtir. Boş günler dinlenmedir. Ağırlıklar toplam dış yük, dinlenmeler saniyedir.	天数表示建议顺序。空白日为休息日。重量为外部总负重，休息以秒计。
+Week number	Wochennummer	Hafta numarası	周次
+Week notes	Wochennotizen	Hafta notları	周备注
+Duplicate week	Woche duplizieren	Haftayı kopyala	复制本周
+Remove week	Woche entfernen	Haftayı kaldır	删除本周
+Week {{v0}} · {{v1}} planned days	Woche {{v0}} · {{v1}} geplante Tage	{{v0}}. hafta · {{v1}} planlı gün	第 {{v0}} 周 · {{v1}} 个计划日
+Week {{v0}} · {{v1}} sessions	Woche {{v0}} · {{v1}} Einheiten	{{v0}}. hafta · {{v1}} antrenman	第 {{v0}} 周 · {{v1}} 次训练
++ Week	+ Woche	+ Hafta	+ 添加周
++ Day	+ Tag	+ Gün	+ 添加天
+Program day	Plantag	Program günü	计划日
+Day notes	Tagesnotizen	Gün notları	当日备注
+Remove day	Tag entfernen	Günü kaldır	删除该日
+Exercise	Übung	Hareket	动作
+Exercise notes	Übungsnotizen	Hareket notları	动作备注
+Block notes	Blocknotizen	Blok notları	训练块备注
+Remove block	Block entfernen	Bloğu kaldır	删除训练块
++ Exercise	+ Übung	+ Hareket	+ 添加动作
++ Superset	+ Supersatz	+ Süperset	+ 添加超级组
+Superset	Supersatz	Süperset	超级组
+Superset name	Supersatzname	Süperset adı	超级组名称
+Rest after each round (seconds)	Pause nach jeder Runde (Sekunden)	Her tur sonrası dinlenme (saniye)	每轮后休息（秒）
+Sets alternate between exercises. Rest starts when the round is complete.	Sätze wechseln zwischen den Übungen. Die Pause beginnt nach der Runde.	Setler hareketler arasında sırayla yapılır. Dinlenme tur bitince başlar.	不同动作交替进行；一轮完成后开始休息。
++ Exercise in superset	+ Übung im Supersatz	+ Süpersete hareket	+ 超级组内添加动作
+Remove exercise	Übung entfernen	Hareketi kaldır	删除动作
++ Set	+ Satz	+ Set	+ 添加组
+Remove set	Satz entfernen	Seti kaldır	删除组
+Set type	Satzart	Set türü	组类型
+Work	Arbeitssatz	Çalışma seti	正式组
+1RM test	1RM-Test	1RM testi	1RM 测试
+Rep target	Wiederholungsziel	Tekrar hedefi	目标次数
+Fixed	Fest	Sabit	固定
+Range	Bereich	Aralık	范围
+Minimum reps	Minimale Wiederholungen	En az tekrar	最少次数
+Maximum reps	Maximale Wiederholungen	En fazla tekrar	最多次数
+AMRAP cap (optional)	AMRAP-Obergrenze (optional)	AMRAP sınırı (isteğe bağlı)	AMRAP 上限（可选）
+Load target	Lastvorgabe	Ağırlık hedefi	目标负重
+Enter during workout	Im Training eintragen	Antrenmanda gir	训练时填写
+Fixed weight	Feste Last	Sabit ağırlık	固定重量
+% of tested 1RM	% der getesteten 1RM	Test edilmiş 1RM yüzdesi	测试 1RM 的百分比
+Percent of 1RM	1RM-Prozent	1RM yüzdesi	1RM 百分比
+1RM reference	1RM-Bezug	1RM referansı	1RM 参照
+This exercise	Diese Übung	Bu hareket	此动作
+RPE target	RPE-Ziel	RPE hedefi	目标 RPE
+RPE minimum	Minimale RPE	En düşük RPE	最低 RPE
+RPE maximum	Maximale RPE	En yüksek RPE	最高 RPE
+Set a target	Ziel festlegen	Hedef belirle	设置目标
+None	Keine	Yok	无
+Rest seconds (blank = default)	Pause in Sekunden (leer = Standard)	Dinlenme saniyesi (boş = varsayılan)	休息秒数（留空使用默认值）
+Total external weight (	Externes Gesamtgewicht (	Toplam dış ağırlık (	外部总重量（
+Rest day. Add an exercise to make this a training day.	Ruhetag. Füge für einen Trainingstag eine Übung hinzu.	Dinlenme günü. Antrenman günü yapmak için hareket ekle.	休息日。添加动作可改为训练日。
+STRAIGHT SETS	NORMALE SÄTZE	NORMAL SETLER	普通组
+SUPERSET · {{v0}}s ROUND REST	SUPERSATZ · {{v0}}s RUNDENPAUSE	SÜPERSET · {{v0}} sn TUR DİNLENMESİ	超级组 · 每轮休息 {{v0}} 秒
+Set {{v0}} · {{v1}} · {{v2}} reps · {{v3}}{{v4}} · RPE {{v5}} · {{v6}}s rest {{v7}}	Satz {{v0}} · {{v1}} · {{v2}} Wdh. · {{v3}}{{v4}} · RPE {{v5}} · {{v6}}s Pause {{v7}}	{{v0}}. set · {{v1}} · {{v2}} tekrar · {{v3}}{{v4}} · RPE {{v5}} · {{v6}} sn dinlenme {{v7}}	第 {{v0}} 组 · {{v1}} · {{v2}} 次 · {{v3}}{{v4}} · RPE {{v5}} · 休息 {{v6}} 秒 {{v7}}
+enter load	Last eintragen	ağırlık gir	填写负重
+needs tested 1RM	1RM-Test fehlt	1RM testi gerekli	需要测试 1RM
+Week 1, day 1: {{v0}}	Woche 1, Tag 1: {{v0}}	1. hafta, 1. gün: {{v0}}	第 1 周第 1 天：{{v0}}
+{{v0}} weeks · {{v1}} training days	{{v0}} Wochen · {{v1}} Trainingstage	{{v0}} hafta · {{v1}} antrenman günü	{{v0}} 周 · {{v1}} 个训练日
+{{v0}} · {{v1}} weeks	{{v0}} · {{v1}} Wochen	{{v0}} · {{v1}} hafta	{{v0}} · {{v1}} 周
+Source: {{v0}}	Quelle: {{v0}}	Kaynak: {{v0}}	来源：{{v0}}
+EVERY SET ADDS UP	JEDER SATZ ZÄHLT	HER SET BİRİKİR	每一组都算数
+Your finished workouts and saved captures.	Abgeschlossene Trainings und Aufnahmen.	Tamamlanan antrenmanların ve kayıtların.	已完成的训练及采集记录。
+Earlier velocity sessions ↗	Frühere Geschwindigkeitsmessungen ↗	Önceki hız kayıtları ↗	以前的速度记录 ↗
+Your training story starts here.	Hier beginnt dein Trainingsverlauf.	Antrenman geçmişin burada başlar.	训练记录从这里开始。
+Finish a workout to save it in your history.	Beende ein Training für deinen Verlauf.	Geçmişe kaydetmek için antrenmanı bitir.	结束训练后即可保存到历史。
+{{v0}} work sets · {{v1}} reps · {{v2}} {{v3}} volume	{{v0}} Arbeitssätze · {{v1}} Wdh. · {{v2}} {{v3}} Volumen	{{v0}} çalışma seti · {{v1}} tekrar · {{v2}} {{v3}} hacim	{{v0}} 个正式组 · {{v1}} 次 · {{v2}} {{v3}} 总量
+{{v0}} skipped · {{v1}} min	{{v0}} übersprungen · {{v1}} Min.	{{v0}} atlandı · {{v1}} dk	跳过 {{v0}} 组 · {{v1}} 分钟
+Workout not found	Training nicht gefunden	Antrenman bulunamadı	未找到训练
+Back to history	Zurück zum Verlauf	Geçmişe dön	返回历史
+← History	← Verlauf	← Geçmiş	← 历史
+{{v0}} min · Week {{v1}}, day {{v2}}	{{v0}} Min. · Woche {{v1}}, Tag {{v2}}	{{v0}} dk · {{v1}}. hafta, {{v2}}. gün	{{v0}} 分钟 · 第 {{v1}} 周第 {{v2}} 天
+Export metrics JSON	Messdaten als JSON exportieren	Ölçümleri JSON dışa aktar	导出 JSON 数据
+Export CSV	CSV exportieren	CSV dışa aktar	导出 CSV
+Videos can be replayed and downloaded with each set below. Metrics exports contain video metadata; download video files separately.	Videos lassen sich unten pro Satz ansehen und herunterladen. Messdatenexporte enthalten nur Videoinformationen; lade Videodateien separat herunter.	Videolar her setten izlenip indirilebilir. Ölçüm dışa aktarımı yalnızca video bilgilerini içerir; videoları ayrıca indir.	可在下方各组中回放并下载录像。数据导出仅包含录像信息，视频文件需单独下载。
+{{v0}} reps × {{v1}} · reported RPE {{v2}}{{v3}}	{{v0}} Wdh. × {{v1}} · gemeldete RPE {{v2}}{{v3}}	{{v0}} tekrar × {{v1}} · bildirilen RPE {{v2}}{{v3}}	{{v0}} 次 × {{v1}} · 自评 RPE {{v2}}{{v3}}
+{{v0}} saved {{v1}} · videos & velocity	{{v0}} gespeicherte {{v1}} · Video und Geschwindigkeit	{{v0}} kayıtlı {{v1}} · video ve hız	{{v0}} 个已保存{{v1}} · 录像与速度
+Take {{v0}} {{v1}}	Aufnahme {{v0}} {{v1}}	{{v0}}. kayıt {{v1}}	录像 {{v0}} {{v1}}
+· selected	· ausgewählt	· seçili	· 已选
+Use for metrics	Für Messdaten verwenden	Ölçüm için kullan	用于统计
+{{v0}} · {{v1}} detected reps {{v2}}	{{v0}} · {{v1}} erkannte Wdh. {{v2}}	{{v0}} · algılanan {{v1}} tekrar {{v2}}	{{v0}} · 检测到 {{v1}} 次 {{v2}}
+Metrics only · no saved video	Nur Messdaten · kein Video	Yalnızca ölçüm · video yok	仅有数据 · 无保存录像
+Saved set video	Gespeichertes Satzvideo	Kayıtlı set videosu	已保存的训练录像
+Download video ↗	Video herunterladen ↗	Videoyu indir ↗	下载录像 ↗
+Delete video only	Nur Video löschen	Yalnızca videoyu sil	仅删除录像
+THE LONG VIEW	LANGFRISTIGER BLICK	UZUN VADELİ BAKIŞ	长期进展
+Finished workouts. Measured over time.	Abgeschlossene Trainings im Zeitverlauf.	Tamamlanan antrenmanlar, zaman içindeki ölçümler.	随时间查看已完成的训练。
+All exercises	Alle Übungen	Tüm hareketler	全部动作
+Metric	Messgröße	Ölçüm	指标
+Period	Zeitraum	Dönem	时间范围
+7 days	7 Tage	7 gün	7 天
+30 days	30 Tage	30 gün	30 天
+90 days	90 Tage	90 gün	90 天
+All time	Gesamter Zeitraum	Tüm zamanlar	全部时间
+Include warm-up sets	Aufwärmsätze einbeziehen	Isınma setlerini dahil et	包含热身组
+View graph data	Diagrammdaten ansehen	Grafik verilerini gör	查看图表数据
+Date	Datum	Tarih	日期
+Workout / test	Training / Test	Antrenman / test	训练／测试
+Secondary series	Zweite Datenreihe	İkinci veri serisi	第二组数据
+No data for this view yet.	Für diese Ansicht fehlen noch Daten.	Bu görünüm için henüz veri yok.	此视图暂时没有数据。
+Complete sets and finish a workout to see your progress.	Schließe Sätze und ein Training ab, um Fortschritte zu sehen.	Gelişimini görmek için setleri ve antrenmanı tamamla.	完成组并结束训练后即可查看进展。
+Volume is total external load × reps. Bodyweight is excluded unless added load is logged. Calculated e1RM uses Epley for 1–10 reps (singles use the actual load). It never sets your percentage targets. Estimated RPE uses an unvalidated velocity-loss heuristic. Duration covers elapsed time from Start to Finish, including breaks.	Volumen ist externe Last × Wiederholungen; Körpergewicht wird nicht geschätzt. e1RM nutzt Epley für 1–10 Wiederholungen und bestimmt nie Prozentlasten. Die RPE-Schätzung aus Geschwindigkeitsverlust ist nicht validiert. Die Dauer enthält Pausen.	Hacim, toplam dış ağırlık × tekrardır; vücut ağırlığı tahmin edilmez. e1RM, 1–10 tekrarda Epley ile hesaplanır ve yüzde hedeflerini belirlemez. Hız kaybından RPE tahmini doğrulanmamıştır. Süre dinlenmeleri de içerir.	总量为外部负重 × 次数，不估算自身体重。e1RM 对 1–10 次使用 Epley 公式，绝不用于设定百分比目标。基于速度损失的 RPE 估计尚未验证。时长包含休息。
+Volume	Volumen	Hacim	总量
+Heaviest load	Höchste Last	En yüksek ağırlık	最大负重
+Completed sets	Abgeschlossene Sätze	Tamamlanan setler	完成组数
+Estimated & tested 1RM	Geschätzte und getestete 1RM	Tahmini ve test edilmiş 1RM	估计和测试 1RM
+Bar velocity	Hantelgeschwindigkeit	Bar hızı	杠铃速度
+Velocity loss	Geschwindigkeitsverlust	Hız kaybı	速度损失
+Reported RPE	Gemeldete RPE	Bildirilen RPE	自评 RPE
+Estimated RPE · low confidence	Geschätzte RPE · geringe Sicherheit	Tahmini RPE · düşük güven	估计 RPE · 低置信度
+Mean concentric	Mittlere konzentrische Geschwindigkeit	Ortalama konsantrik hız	平均向心速度
+Calculated e1RM	Berechnete e1RM	Hesaplanan e1RM	计算 e1RM
+Peak velocity	Spitzengeschwindigkeit	En yüksek hız	峰值速度
+Successful tested 1RM	Erfolgreich getestete 1RM	Başarılı 1RM testi	成功测试的 1RM
+YOUR PHONE. YOUR TRAINING.	DEIN GERÄT. DEIN TRAINING.	CİHAZIN. ANTRENMANIN.	你的设备，你的训练。
+Local preferences and storage.	Lokale Einstellungen und Speicher.	Yerel tercihler ve depolama.	本地偏好与存储。
+Training preferences	Trainingseinstellungen	Antrenman tercihleri	训练偏好
+Display units	Anzeigeeinheiten	Gösterim birimi	显示单位
+Percentage load increment (	Schrittweite für Prozentlasten (	Yüzde ağırlık artışı (	百分比重量取整步长（
+Default rest (seconds)	Standardpause (Sekunden)	Varsayılan dinlenme (saniye)	默认休息（秒）
+Video recording	Videoaufnahme	Video kaydı	录像设置
+Ask before each camera set	Vor jeder Kameraaufnahme fragen	Her kamera setinden önce sor	每次拍摄前询问
+Metrics only by default	Standardmäßig nur Messdaten	Varsayılan olarak yalnızca ölçüm	默认仅记录数据
+Save video with camera sets	Kamerasätze mit Video speichern	Kamera setlerinde video kaydet	摄像训练组同时保存录像
+Camera profile	Kameraprofil	Kamera profili	相机配置
+Other / browser estimate	Anderes Gerät / Browserschätzung	Diğer / tarayıcı tahmini	其他设备／浏览器估计
+Rest timers use the clock and survive reopening the app. iPhone background sound is best effort; the timer catches up when you return.	Pausentimer bleiben nach erneutem Öffnen korrekt. Hintergrundtöne hängen vom iPhone ab; beim Zurückkehren wird die Zeit aktualisiert.	Sayaçlar uygulama yeniden açılsa da doğru kalır. iPhone arka plan sesi garanti değildir; döndüğünde süre güncellenir.	重新打开应用后休息计时仍准确。iPhone 后台提示音尽力提供，返回时会更新计时。
+Save preferences	Einstellungen speichern	Tercihleri kaydet	保存偏好
+Preferences saved ✓	Einstellungen gespeichert ✓	Tercihler kaydedildi ✓	偏好已保存 ✓
+On-device storage	Gerätespeicher	Cihaz depolaması	设备存储
+Workouts, captures, and videos stay in this browser on this phone. Clearing website data removes them. Download videos you want to keep.	Trainings und Aufnahmen bleiben in diesem Browser. Beim Löschen der Websitedaten gehen sie verloren. Lade wichtige Videos herunter.	Antrenman ve videolar bu cihazın tarayıcısında saklanır. Site verilerini silmek bunları kaldırır. Saklamak istediğin videoları indir.	训练、采集数据和录像保存在本机浏览器中。清除网站数据会删除它们，请下载需要保留的录像。
+{{v0}} MB used · {{v1}} GB browser allowance {{v2}}	{{v0}} MB belegt · {{v1}} GB Browserlimit {{v2}}	{{v0}} MB kullanıldı · {{v1}} GB tarayıcı sınırı {{v2}}	已用 {{v0}} MB · 浏览器配额 {{v1}} GB {{v2}}
+Export all metrics & plans	Alle Daten und Pläne exportieren	Tüm ölçüm ve programları dışa aktar	导出全部数据和计划
+Request persistent storage	Dauerhaften Speicher anfordern	Kalıcı depolama iste	申请持久存储
+Metrics backup excludes video bytes. Download videos individually below or in History. Keep the app installed for the best offline experience.	Die Datensicherung enthält keine Videodateien. Lade sie unten oder im Verlauf einzeln herunter. Die installierte App funktioniert am besten offline.	Ölçüm yedeği video dosyalarını içermez. Aşağıdan veya geçmişten ayrı ayrı indir. En iyi çevrimdışı kullanım için uygulamayı yüklü tut.	数据备份不含视频文件，请在下方或历史中逐个下载。保持应用已安装以获得更好的离线体验。
+Manage saved videos ({{v0}})	Gespeicherte Videos verwalten ({{v0}})	Kayıtlı videoları yönet ({{v0}})	管理已保存录像（{{v0}}）
+Velocity & program tools	Geschwindigkeits- und Planwerkzeuge	Hız ve program araçları	速度与计划工具
+The current estimator uses camera tracking and motion sensors. It needs real-device validation. Estimated RPE is a rough velocity-loss heuristic and is stored with its method, inputs, and confidence.	Die Schätzung nutzt Kamera und Bewegungssensoren und muss am echten Gerät geprüft werden. Die grobe RPE-Schätzung speichert Methode, Eingaben und Sicherheit.	Tahmin, kamera takibi ve hareket sensörlerini kullanır; gerçek cihazda doğrulanmalıdır. Kaba RPE tahmini yöntem, girdiler ve güven düzeyiyle saklanır.	估计器使用相机追踪和运动传感器，仍需实机验证。粗略的 RPE 估计会连同方法、输入及置信度保存。
+Velocity & calibration lab ↗	Geschwindigkeits- und Kalibrierlabor ↗	Hız ve kalibrasyon laboratuvarı ↗	速度与校准工具 ↗
+Source & attribution ↗	Quellcode und Urheber ↗	Kaynak ve atıf ↗	源码与署名 ↗
+BUILT FOR YOUR NEXT REP	FÜR DEINE NÄCHSTE WIEDERHOLUNG	BİR SONRAKİ TEKRARIN İÇİN	为下一次重复而造
+LOCAL STORAGE · NO ACCOUNT	LOKAL GESPEICHERT · OHNE KONTO	YEREL DEPOLAMA · HESAP YOK	本地存储 · 无需账户
+Workout in progress · Resume training →	Training läuft · Fortsetzen →	Antrenman sürüyor · Devam et →	训练进行中 · 继续 →
+An app update is ready. Your saved data will stay in place.	Ein Update ist bereit. Gespeicherte Daten bleiben erhalten.	Güncelleme hazır. Kayıtlı verilerin korunacak.	有新版本可用，已保存的数据会保留。
+An app update is ready. Finish or cancel your workout before installing it.	Ein Update ist bereit. Beende oder verwirf zuerst dein Training.	Güncelleme hazır. Yüklemeden önce antrenmanı bitir veya iptal et.	有新版本可用。安装前请先结束或取消当前训练。
+Update app	App aktualisieren	Uygulamayı güncelle	更新应用
+Update app ↗	App aktualisieren ↗	Uygulamayı güncelle ↗	更新应用 ↗
+A new version is ready.	Eine neue Version ist bereit.	Yeni sürüm hazır.	新版本已就绪。
+Dismiss	Schließen	Kapat	关闭
+Dismiss error	Fehler schließen	Hatayı kapat	关闭错误
+Dismiss message	Meldung schließen	Mesajı kapat	关闭消息
+Close dialog	Dialog schließen	Pencereyi kapat	关闭弹窗
+Cancel	Abbrechen	İptal	取消
+← Workout companion	← Trainingsbegleiter	← Antrenman uygulaması	← 返回训练助手
+Velocity tool	Geschwindigkeitswerkzeug	Hız aracı	速度工具
+Velocity tool ↗	Geschwindigkeitswerkzeug ↗	Hız aracı ↗	速度工具 ↗
+Capture a set	Satz aufnehmen	Set kaydet	拍摄训练组
+Set to capture	Aufzunehmender Satz	Kaydedilecek set	选择拍摄组
+{{v0}} · set {{v1}}{{v2}}	{{v0}} · Satz {{v1}}{{v2}}	{{v0}} · {{v1}}. set{{v2}}	{{v0}} · 第 {{v1}} 组{{v2}}
+Keep a video of this set?	Video dieses Satzes speichern?	Bu setin videosu saklansın mı?	保存此组录像吗？
+Metrics are saved either way. Video uses local storage on this phone.	Messdaten werden immer gespeichert. Videos belegen lokalen Gerätespeicher.	Ölçümler her durumda saklanır. Video bu cihazda yer kaplar.	无论如何都会保存数据，录像会占用本机存储空间。
+Metrics only	Nur Messdaten	Yalnızca ölçüm	仅记录数据
+Save video too	Auch Video speichern	Videoyu da kaydet	同时保存录像
+Remember my choice	Auswahl merken	Seçimimi hatırla	记住选择
+Video + metrics	Video und Messdaten	Video ve ölçüm	录像与数据
+Change recording choice	Aufnahmeauswahl ändern	Kayıt seçimini değiştir	修改录像选择
+Use the main rear camera in portrait. Trace the plate face, tap its sleeve centre, then scan it with a small sideways movement. Settle the phone before lifting.	Nutze die rückseitige Hauptkamera im Hochformat. Umrande die Scheibe, markiere die Hülsenmitte und scanne seitlich. Stelle das Gerät vor dem Heben ruhig ab.	Dikey konumda ana arka kamerayı kullan. Plakayı çevrele, manşon merkezine dokun ve yana hareketle tara. Kaldırmadan önce telefonu sabitle.	竖屏使用后置主摄像头。勾勒杠铃片、标记套筒中心，再小幅横移扫描。举起前固定手机。
+Video only for this exercise. Enter reps and load in the set log.	Für diese Übung nur Video. Trage Wiederholungen und Last manuell ein.	Bu hareket yalnızca video destekler. Tekrar ve ağırlığı set kaydına gir.	此动作仅支持录像，请手动填写次数和负重。
+Camera tools	Kamerawerkzeuge	Kamera araçları	相机工具
+Measure bar velocity	Hantelgeschwindigkeit messen	Bar hızını ölç	测量杠铃速度
+Record set video	Satzvideo aufnehmen	Set videosu kaydet	录制训练组
+◎ Velocity	◎ Geschwindigkeit	◎ Hız	◎ 速度
+▻ Video only	▻ Nur Video	▻ Yalnızca video	▻ 仅录像
+Live camera	Livekamera	Canlı kamera	实时相机
+Plate selection	Scheibenauswahl	Plaka seçimi	选择杠铃片
+Open camera	Kamera öffnen	Kamerayı aç	打开相机
+Close camera	Kamera schließen	Kamerayı kapat	关闭相机
+Open the camera when you are ready.	Öffne die Kamera, wenn du bereit bist.	Hazır olduğunda kamerayı aç.	准备好后打开相机。
+Opening camera and motion sensors…	Kamera und Bewegungssensoren starten…	Kamera ve hareket sensörleri açılıyor…	正在打开相机和运动传感器…
+Opening your camera…	Kamera wird geöffnet…	Kameran açılıyor…	正在打开相机…
+Ready. Keep the phone fixed.	Bereit. Halte das Gerät fest.	Hazır. Telefonu sabit tut.	准备就绪，请固定手机。
+Tap at least four points around the plate face in order.	Tippe der Reihe nach mindestens vier Punkte am Scheibenrand an.	Plakanın çevresine sırayla en az dört nokta dokun.	沿杠铃片边缘按顺序点选四个或更多点。
+Tap the centre of the bar sleeve.	Tippe auf die Mitte der Hantelhülse.	Bar manşonunun merkezine dokun.	点击杠铃套筒中心。
+Estimated face: {{v0}} × {{v1}} cm	Geschätzte Scheibe: {{v0}} × {{v1}} cm	Tahmini plaka: {{v0}} × {{v1}} cm	估计片面：{{v0}} × {{v1}} 厘米
+Undo point	Punkt entfernen	Noktayı geri al	撤销点
+Close outline	Umriss schließen	Çevreyi kapat	闭合轮廓
+Edit outline	Umriss bearbeiten	Çevreyi düzenle	编辑轮廓
+Finish scan	Scan abschließen	Taramayı bitir	结束扫描
+Fresh scan	Neu scannen	Yeniden tara	重新扫描
+Start capture	Aufnahme starten	Kaydı başlat	开始采集
+✓ Save take & complete set	✓ Aufnahme speichern und Satz abschließen	✓ Kaydı sakla ve seti tamamla	✓ 保存录像并完成此组
+Save take only	Nur Aufnahme speichern	Yalnızca kaydı sakla	仅保存录像
+Saving…	Wird gespeichert…	Kaydediliyor…	正在保存…
+● Recording	● Aufnahme läuft	● Kaydediliyor	● 正在录像
+Retry saving take	Speichern erneut versuchen	Kaydetmeyi yeniden dene	重试保存
+Download unsaved take metrics	Ungespeicherte Messdaten herunterladen	Kaydedilmemiş ölçümleri indir	下载尚未保存的数据
+You can capture the next set here while the camera stays open. Movement, backgrounding, or closing the camera requires a fresh scan.	Bei geöffneter Kamera kannst du den nächsten Satz aufnehmen. Nach Bewegung, Hintergrundwechsel oder Schließen ist ein neuer Scan nötig.	Kamera açıkken sonraki seti kaydedebilirsin. Hareket, arka plana geçiş veya kapanma sonrası yeniden tarama gerekir.	相机保持打开时可拍摄下一组。移动手机、切到后台或关闭相机后需要重新扫描。
+◎ Measure velocity / record video	◎ Geschwindigkeit messen / Video	◎ Hız ölç / video kaydet	◎ 测速度／录制视频
+◎ Record video	◎ Video aufnehmen	◎ Video kaydet	◎ 录制视频
+01 / PERSONAL EDITION	01 / PERSÖNLICHE EDITION	01 / KİŞİSEL SÜRÜM	01／个人版
+1× REAR CAMERA	1× RÜCKKAMERA	1× ARKA KAMERA	1× 后置相机
+A clearer view of bar speed. Scan your plate, set down your phone, and lift.	Mehr Einblick in die Hantelgeschwindigkeit. Scanne die Scheibe, stelle das Gerät ab und hebe.	Bar hızını daha net gör. Plakayı tara, telefonu sabitle ve kaldır.	更清楚地了解杠铃速度。扫描杠铃片、固定手机，然后开始训练。
+A feel for the flow.	Ein Gefühl für den Ablauf.	Akışı tanı.	感受训练流程。
+A fixed, mostly side-on view. Keep the bar’s motion in the visible plate plane.	Feste Ansicht von der Seite. Die Hantelbewegung muss in der sichtbaren Scheibenebene bleiben.	Sabit, yandan bir görüntü. Bar hareketini görünen plaka düzleminde tut.	固定侧面视角，让杠铃在可见片面平面内运动。
+A little effort. A useful signal.	Etwas Aufwand. Nützliches Feedback.	Biraz çaba, yararlı geri bildirim.	一点投入，有用的反馈。
+A personal experiment in better feedback.	Ein persönliches Experiment für besseres Feedback.	Daha iyi geri bildirim için kişisel bir deney.	探索更好反馈的个人实验。
+A record of your work.	Deine Arbeit dokumentiert.	Emeğinin kaydı.	记录你的努力。
+Allow camera and motion access. Hold your phone upright.	Erlaube Kamera und Bewegungssensoren. Halte das Gerät hochkant.	Kamera ve hareket erişimine izin ver. Telefonu dik tut.	允许相机和运动传感器访问，并竖直握持手机。
+An example of the results you can explore.	Ein Beispiel der möglichen Ergebnisse.	İnceleyebileceğin sonuçlara bir örnek.	可查看结果的示例。
+Automatic scale is experimental. Use the calibration lab to check it; the accuracy target is 10% for rep means, not a guarantee.	Automatische Skalierung ist experimentell. Prüfe sie im Kalibrierlabor. Angestrebt sind 10% Fehler bei Wiederholungsmittelwerten; keine Garantie.	Otomatik ölçek deneysel. Kalibrasyon laboratuvarında kontrol et. Tekrar ortalaması için %10 hata hedeflenir, garanti edilmez.	自动尺度估计仍属实验功能，请用校准工具验证。平均重复速度的误差目标为 10%，并非保证。
+BEST REP	BESTE WIEDERHOLUNG	EN İYİ TEKRAR	最佳重复
+Bench press	Bankdrücken	Bench press	卧推
+Deadlift	Kreuzheben	Deadlift	硬拉
+Squat	Kniebeuge	Squat	深蹲
+CAMERA + MOTION	KAMERA + BEWEGUNG	KAMERA + HAREKET	相机＋运动
+CAMERA VIEW	KAMERABILD	KAMERA GÖRÜNTÜSÜ	相机画面
+COMPLETED REPS	ABGESCHLOSSENE WIEDERHOLUNGEN	TAMAMLANAN TEKRAR	完成次数
+CONCENTRIC	KONZENTRISCH	KONSANTRİK	向心阶段
+Calibrated. Ready to lift.	Kalibriert. Bereit zum Heben.	Kalibre edildi. Kaldırmaya hazır.	已校准，可以开始训练。
+Calibration lab	Kalibrierlabor	Kalibrasyon laboratuvarı	校准工具
+Calibration stability	Kalibrierstabilität	Kalibrasyon kararlılığı	校准稳定性
+Camera and plate selection	Kamera- und Scheibenauswahl	Kamera ve plaka seçimi	相机与杠铃片选择
+Camera frames stay on your phone	Kamerabilder bleiben auf deinem Gerät	Kamera görüntüleri telefonunda kalır	相机画面保留在手机上
+Camera model	Kameramodell	Kamera modeli	相机型号
+Capture in progress	Aufnahme läuft	Kayıt sürüyor	采集中
+Check automatic sizing against a real measurement before trusting the numbers.	Prüfe die automatische Größe durch eine echte Messung.	Sayılara güvenmeden önce boyutu gerçek bir ölçümle kontrol et.	使用结果前，请用实际测量验证自动尺寸。
+Check vision engines ↗	Bildverarbeitung prüfen ↗	Görüntü motorlarını kontrol et ↗	检查视觉引擎 ↗
+Checking…	Wird geprüft…	Kontrol ediliyor…	正在检查…
+Choose your actual model. Safari cannot distinguish every iPhone from its screen size.	Wähle dein Modell. Safari erkennt nicht jedes iPhone an der Bildschirmgröße.	Gerçek modelini seç. Safari her iPhone’u ekran boyutundan tanıyamaz.	请选择实际型号，Safari 无法仅凭屏幕尺寸识别所有 iPhone。
+Close outline →	Umriss schließen →	Çevreyi kapat →	闭合轮廓 →
+Collecting enough frames for a velocity estimate…	Bilder für die Geschwindigkeitsschätzung sammeln…	Hız tahmini için kareler toplanıyor…	正在采集足够帧数以估计速度…
+Compare →	Vergleichen →	Karşılaştır →	比较 →
+Complete a scan first, or open a saved camera session.	Scanne zuerst oder öffne eine gespeicherte Aufnahme.	Önce tara veya kayıtlı kamera oturumu aç.	请先完成扫描，或打开已保存的相机记录。
+Completed sets are saved automatically. No account, no uploads.	Abgeschlossene Sätze werden automatisch lokal gespeichert. Ohne Konto oder Upload.	Tamamlanan setler otomatik kaydedilir. Hesap veya yükleme yok.	完成的组会自动保存，无需账户，也不上传。
+DURATION	DAUER	SÜRE	时长
+Delete {{v0}} session from {{v1}}	{{v0}}-Aufnahme vom {{v1}} löschen	{{v1}} tarihli {{v0}} kaydını sil	删除 {{v1}} 的 {{v0}} 记录
+ECCENTRIC	EXZENTRISCH	EKSANTRİK	离心阶段
+ERROR	FEHLER	HATA	错误
+EST.	GESCHÄTZT	TAHMİN	估计
+Every rep tells a story.	Jede Wiederholung erzählt eine Geschichte.	Her tekrar bir hikâye anlatır.	每一次重复都有意义。
+Explore a sample	Beispiel ansehen	Örneği incele	查看示例
+Export CSV ↗	CSV exportieren ↗	CSV dışa aktar ↗	导出 CSV ↗
+Export ↗	Exportieren ↗	Dışa aktar ↗	导出 ↗
+FIRST MILESTONE · SCALE VALIDATION	ERSTER SCHRITT · SKALENPRÜFUNG	İLK ADIM · ÖLÇEK DOĞRULAMA	第一步 · 尺度验证
+Finding metric scale	Metrische Skalierung ermitteln	Metrik ölçek bulunuyor	正在确定实际尺度
+Finish scan →	Scan abschließen →	Taramayı bitir →	结束扫描 →
+For development, measure the horizontal width of the same plate face you outlined. Compare it with the reconstructed width. The app never uses this measurement to set scale.	Miss die horizontale Breite der markierten Scheibe und vergleiche sie mit der Rekonstruktion. Die Messung wird nie zur Skalierung verwendet.	İşaretlediğin plakanın yatay genişliğini ölç ve yeniden oluşturulan genişlikle karşılaştır. Bu ölçüm ölçeği belirlemek için kullanılmaz.	测量已勾勒杠铃片的水平宽度，再与重建宽度比较。应用不会用该测量值设置尺度。
+Geometry is stable	Geometrie stabil	Geometri kararlı	几何结构稳定
+Go to measure →	Zur Messung →	Ölçüme git →	前往测量 →
+Good work. Keep the data.	Gut gemacht. Behalte die Daten.	İyi iş. Verileri sakla.	做得好，保留数据。
+HRSHED & CONTRIBUTORS	HRSHED UND MITWIRKENDE	HRSHED VE KATKIDA BULUNANLAR	HRSHED 及贡献者
+How close is your scan?	Wie genau ist dein Scan?	Taraman ne kadar doğru?	扫描有多准确？
+Inferred from workout name if blank	Leer lassen, wenn keine Gruppe definiert ist	Grup tanımlı değilse boş bırak	未定义分组时留空
+Training focus (Push, Pull, Legs, Arms…)	Einheitengruppe (optional)	Antrenman grubu (isteğe bağlı)	训练分组（可选）
+Install on iPhone: Safari → Share → Add to Home Screen. Load once online so vision assets are cached.	iPhone: Safari → Teilen → Zum Home-Bildschirm. Einmal online laden, um die Bildverarbeitung zu speichern.	iPhone: Safari → Paylaş → Ana Ekrana Ekle. Görüntü dosyaları için bir kez çevrimiçi aç.	iPhone 安装：Safari → 分享 → 添加到主屏幕。请先联网打开一次以缓存视觉资源。
+Keep the phone fixed and the plate visible. Start when ready.	Halte das Gerät fest und die Scheibe sichtbar. Starte, wenn du bereit bist.	Telefonu sabit, plakayı görünür tut. Hazır olunca başla.	固定手机并保持杠铃片可见，准备好后开始。
+Keep the plate stationary. Start with a still hold, then sweep the phone sideways about half a metre with gentle changes of view. Scale is accepted only after a stable plate plane is found.	Halte die Scheibe still. Halte zuerst das Gerät ruhig und bewege es dann etwa einen halben Meter seitlich. Die Skalierung wird erst bei stabiler Ebene akzeptiert.	Plakayı sabit tut. Önce telefonu hareketsiz tut, sonra yaklaşık yarım metre yana kaydır. Ölçek yalnızca kararlı bir plaka düzlemi bulununca kabul edilir.	保持杠铃片静止。先稳定手机，再轻微变换视角并横移约半米。找到稳定片面后才接受尺度估计。
+LAST REP MEAN	MITTEL DER LETZTEN WIEDERHOLUNG	SON TEKRAR ORTALAMASI	最后一次平均值
+LATEST ESTIMATED WIDTH	ZULETZT GESCHÄTZTE BREITE	SON TAHMİNİ GENİŞLİK	最近估计宽度
+LIVE	LIVE	CANLI	实时
+LOCAL PROCESSING	LOKALE VERARBEITUNG	YEREL İŞLEME	本地处理
+Live speed appears once you start a calibrated set.	Livegeschwindigkeit erscheint nach Start eines kalibrierten Satzes.	Kalibre edilmiş seti başlatınca canlı hız görünür.	开始已校准的训练组后显示实时速度。
+Loading vision engines…	Bildverarbeitung wird geladen…	Görüntü motorları yükleniyor…	正在加载视觉引擎…
+MEAN ↑	MITTEL ↑	ORTALAMA ↑	平均 ↑
+Mark the centre where the bar passes through the plate.	Markiere die Mitte der Hantelhülse in der Scheibe.	Barın plakadan geçtiği merkezi işaretle.	标记杠铃穿过杠铃片的中心。
+Mean upward speed across completed reps.	Mittlere Aufwärtsgeschwindigkeit der abgeschlossenen Wiederholungen.	Tamamlanan tekrarların ortalama yukarı hızı.	已完成重复的平均上升速度。
+Measure	Messen	Ölç	测量
+Measure a new set	Neuen Satz messen	Yeni set ölç	测量新的一组
+Measure a set ↗	Satz messen ↗	Set ölç ↗	测量一组 ↗
+Measure the measurement.	Die Messung prüfen.	Ölçümü doğrula.	验证测量。
+Measured horizontal width (cm)	Gemessene horizontale Breite (cm)	Ölçülen yatay genişlik (cm)	实测水平宽度（厘米）
+Motion samples	Bewegungsdaten	Hareket örnekleri	运动样本
+Move in the plate plane. Keep the phone fixed.	Bewege dich in der Scheibenebene. Gerät festhalten.	Plaka düzleminde hareket et. Telefonu sabit tut.	在片面平面内运动，保持手机固定。
+Movement	Bewegung	Hareket	动作
+NO STANDARD PLATE SIZE REQUIRED	KEINE STANDARD-SCHEIBENGRÖSSE NÖTIG	STANDART PLAKA BOYUTU GEREKMEZ	无需标准杠铃片尺寸
+Noncommercial · attribution required	Nichtkommerziell · Namensnennung erforderlich	Ticari olmayan · atıf gerekli	非商业使用 · 须署名
+On your device	Auf deinem Gerät	Cihazında	在本机上
+Other device · detected profile	Anderes Gerät · erkanntes Profil	Diğer cihaz · algılanan profil	其他设备 · 已检测配置
+Outline the plate face	Scheibenumriss markieren	Plaka yüzeyini çevrele	勾勒杠铃片轮廓
+PEAK ↑	SPITZE ↑	EN YÜKSEK ↑	峰值 ↑
+Plane residual	Ebenenabweichung	Düzlem sapması	平面残差
+Positive is up. Live estimate uses a 100 ms filter.	Positive Werte zeigen nach oben. Livewerte nutzen einen 100-ms-Filter.	Pozitif değer yukarıdır. Canlı tahmin 100 ms filtre kullanır.	向上为正，实时估计使用 100 毫秒滤波。
+Processing	Verarbeitung	İşleniyor	处理中
+READY OFFLINE	OFFLINE BEREIT	ÇEVRİMDIŞI HAZIR	离线就绪
+REAL	ECHT	GERÇEK	实测
+REP	WDH.	TEKRAR	次数
+RESULT	ERGEBNIS	SONUÇ	结果
+Ready when you are.	Bereit, wenn du es bist.	Sen hazır olduğunda hazır.	随时可以开始。
+Rear camera preview	Vorschau der Rückkamera	Arka kamera önizlemesi	后置相机预览
+Rescan	Neu scannen	Yeniden tara	重新扫描
+Review your velocity curve and export the frame data below.	Prüfe deine Geschwindigkeitskurve und exportiere unten die Bilddaten.	Hız eğrisini incele ve aşağıdan kare verilerini dışa aktar.	查看速度曲线，并在下方导出逐帧数据。
+SAMPLE	BEISPIEL	ÖRNEK	示例
+SAMPLE SESSION	BEISPIELAUFNAHME	ÖRNEK OTURUM	示例记录
+SCAN	SCAN	TARAMA	扫描
+SESSION COMPLETE	AUFNAHME ABGESCHLOSSEN	KAYIT TAMAMLANDI	记录完成
+SET COMPLETE · EXPORT A COPY	SATZ ABGESCHLOSSEN · KOPIE EXPORTIEREN	SET TAMAMLANDI · KOPYA DIŞA AKTAR	此组完成 · 导出副本
+SET MEAN CONCENTRIC	MITTLERE KONZENTRISCHE GESCHWINDIGKEIT	SET ORTALAMA KONSANTRİK HIZI	此组平均向心速度
+SET {{v0}} · {{v1}}{{v2}}	SATZ {{v0}} · {{v1}}{{v2}}	{{v0}}. SET · {{v1}}{{v2}}	第 {{v0}} 组 · {{v1}}{{v2}}
+STANDBY	BEREIT	BEKLEMEDE	待机
+SYNTHETIC EXAMPLE · 4 REPS	SYNTHETISCHES BEISPIEL · 4 WDH.	YAPAY ÖRNEK · 4 TEKRAR	模拟示例 · 4 次
+Saved sessions	Gespeicherte Aufnahmen	Kayıtlı oturumlar	已保存记录
+Scan comparisons will appear here.	Scanvergleiche erscheinen hier.	Tarama karşılaştırmaları burada görünecek.	扫描比较将显示在这里。
+Scan three different plate sizes three times each. Aim for scale error within 5%, then verify rep mean velocity against marked travel and independently timed upward phases. Target the larger of 10% or 0.05 m/s error.	Scanne drei Scheibengrößen jeweils dreimal. Ziel: höchstens 5% Skalierungsfehler. Prüfe danach die mittlere Geschwindigkeit mit gemessenem Weg und Zeit; Ziel ist der größere Wert aus 10% oder 0,05 m/s.	Üç farklı plaka boyutunu üçer kez tara. Ölçek hatası hedefi %5’tir. Sonra ölçülen mesafe ve bağımsız süreyle ortalama hızı kontrol et; hata hedefi %10 veya 0,05 m/s’den büyük olanıdır.	三种片径各扫描三次，尺度误差目标不超过 5%。再用标记行程和独立计时验证平均速度，误差目标为 10% 或 0.05 米/秒中的较大值。
+Scan, then set the phone down	Scannen, dann Gerät abstellen	Tara, sonra telefonu sabitle	扫描后固定手机
+Session JSON ↗	Aufnahme als JSON ↗	Oturum JSON ↗	记录 JSON ↗
+Sessions	Einheiten	Antrenmanlar	训练次数
+Set in progress.	Satz läuft.	Set sürüyor.	训练组进行中。
+Setup & device details	Einrichtung und Gerät	Kurulum ve cihaz bilgileri	设置与设备信息
+Start camera	Kamera starten	Kamerayı başlat	启动相机
+Start set →	Satz starten →	Sete başla →	开始此组 →
+Start with your phone supported, facing a clear, textured plate. Keep the entire bar path in view.	Stütze das Gerät ab und richte es auf eine gut sichtbare, strukturierte Scheibe. Der gesamte Hantelweg muss sichtbar sein.	Telefonu sabitle ve dokulu, net bir plakaya çevir. Barın tüm hareketi görünür olsun.	固定手机并朝向纹理清楚的杠铃片，确保整个杠铃行程都在画面中。
+THE MOVEMENT	DIE BEWEGUNG	HAREKET	动作
+THE SHAPE OF YOUR SET	DEIN SATZVERLAUF	SETİNİN ŞEKLİ	训练组的轨迹
+TRACK THE CENTRE. SEE THE SPEED.	MITTE VERFOLGEN. GESCHWINDIGKEIT SEHEN.	MERKEZİ İZLE. HIZI GÖR.	追踪中心，观察速度。
+TRAVEL	WEG	MESAFE	行程
+Tap 6–12 points around the face, in order. Keep the phone still.	Tippe der Reihe nach 6–12 Punkte am Scheibenrand an. Gerät ruhig halten.	Plaka çevresine sırayla 6–12 nokta dokun. Telefonu sabit tut.	沿杠铃片边缘按顺序点选 6–12 个点，保持手机静止。
+Tap around the plate face, then mark the sleeve centre	Scheibenrand markieren, dann Hülsenmitte wählen	Plaka çevresini ve ardından manşon merkezini işaretle	先勾勒杠铃片，再标记套筒中心
+Tap the sleeve centre	Hülsenmitte markieren	Manşon merkezine dokun	点击套筒中心
+The first acceptance check	Die erste Prüfung	İlk doğrulama	首次验证
+This is a synthetic example, not a camera measurement.	Dies ist ein synthetisches Beispiel, keine Kameramessung.	Bu yapay bir örnektir, kamera ölçümü değildir.	这是模拟示例，并非相机测量结果。
+This set ended early: {{v0}}	Dieser Satz wurde unterbrochen: {{v0}}	Bu set erken bitti: {{v0}}	此组提前结束：{{v0}}
+Undo	Rückgängig	Geri al	撤销
+Use the rear 1× camera in portrait. Avoid edge-on plates, blank shiny faces, poor light, and moving backgrounds. Scan with the bar stationary, then leave the phone fixed throughout the set. Each camera reposition needs a fresh scan.	Nutze die hintere 1×-Kamera hochkant. Vermeide Kantenansichten, glatte glänzende Flächen, schlechtes Licht und bewegte Hintergründe. Scanne die ruhende Hantel und halte das Gerät im Satz fest. Nach jeder Neupositionierung neu scannen.	Dikey 1× arka kamerayı kullan. Kenardan görünen plakalar, parlak yüzeyler, kötü ışık ve hareketli arka plandan kaçın. Bar sabitken tara, set boyunca telefonu oynatma. Her konum değişikliğinde yeniden tara.	竖屏使用后置 1× 相机。避免片缘视角、光滑反光表面、弱光和移动背景。杠铃静止时扫描，整组保持手机固定。每次移动相机后均需重新扫描。
+VELOCITY LAB	GESCHWINDIGKEITSLABOR	HIZ LABORATUVARI	速度工具
+VERTICAL VELOCITY	VERTIKALE GESCHWINDIGKEIT	DİKEY HIZ	垂直速度
+Validation log	Prüfprotokoll	Doğrulama günlüğü	验证日志
+Velocity over time	Geschwindigkeit im Zeitverlauf	Zamana göre hız	速度随时间变化
+Vertical velocity over time	Vertikale Geschwindigkeit im Zeitverlauf	Zamana göre dikey hız	垂直速度随时间变化
+Vision	Bildverarbeitung	Görüntü	视觉
+YOUR NEXT SET	DEIN NÄCHSTER SATZ	SIRADAKİ SETİN	下一组
+YOUR PERSONAL TRAINING INSTRUMENT	DEIN PERSÖNLICHES TRAININGSWERKZEUG	KİŞİSEL ANTRENMAN ARACIN	你的个人训练工具
+Your first set starts here.	Hier beginnt dein erster Satz.	İlk setin burada başlar.	第一组从这里开始。
+Your sets stay right here, on this device.	Deine Sätze bleiben auf diesem Gerät.	Setlerin bu cihazda kalır.	训练数据保留在本机上。
+Your velocity curve will appear here during the set.	Hier erscheint im Satz deine Geschwindigkeitskurve.	Set sırasında hız eğrin burada görünür.	训练时速度曲线会显示在这里。
+iPhone 17 Pro / Pro Max · main 24 mm	iPhone 17 Pro / Pro Max · Hauptkamera 24 mm	iPhone 17 Pro / Pro Max · ana 24 mm	iPhone 17 Pro / Pro Max · 24 毫米主摄
+iPhone 17 Pro main camera (24 mm)	iPhone 17 Pro Hauptkamera (24 mm)	iPhone 17 Pro ana kamera (24 mm)	iPhone 17 Pro 主摄（24 毫米）
+iPhone 17 main camera (26 mm)	iPhone 17 Hauptkamera (26 mm)	iPhone 17 ana kamera (26 mm)	iPhone 17 主摄（26 毫米）
+iPhone 17 · main 26 mm	iPhone 17 · Hauptkamera 26 mm	iPhone 17 · ana 26 mm	iPhone 17 · 26 毫米主摄
+take	Aufnahme	kayıt	录像
+takes	Aufnahmen	kayıt	录像
+{{v0}} m scan span · {{v1}} plate landmarks	{{v0}} m Scanbreite · {{v1}} Scheibenpunkte	{{v0}} m tarama aralığı · {{v1}} plaka noktası	扫描跨度 {{v0}} 米 · {{v1}} 个特征点
+{{v0}} m/s mean	{{v0}} m/s im Mittel	Ortalama {{v0}} m/s	平均 {{v0}} 米/秒
+{{v0}} m/s · {{v1}} reps	{{v0}} m/s · {{v1}} Wdh.	{{v0}} m/s · {{v1}} tekrar	{{v0}} 米/秒 · {{v1}} 次
+{{v0}} over time	{{v0}} im Zeitverlauf	Zamana göre {{v0}}	{{v0}} 随时间变化
+{{v0}} processed fps · {{v1}} ms est. delay	{{v0}} verarbeitete fps · ca. {{v1}} ms Verzögerung	{{v0}} işlenen fps · tahmini {{v1}} ms gecikme	处理 {{v0}} 帧/秒 · 估计延迟 {{v1}} 毫秒
+{{v0}} · {{v1}} sets	{{v0}} · {{v1}} Sätze	{{v0}} · {{v1}} set	{{v0}} · {{v1}} 组
+{{v0}} × {{v1}} cm estimated face	Geschätzte Scheibe {{v0}} × {{v1}} cm	Tahmini plaka {{v0}} × {{v1}} cm	估计片面 {{v0}} × {{v1}} 厘米
+■ Stop set	■ Satz beenden	■ Seti durdur	■ 停止此组
+TIME / s	ZEIT / s	ZAMAN / sn	时间／秒
+VERTICAL VELOCITY / m/s	VERTIKALE GESCHWINDIGKEIT / m/s	DİKEY HIZ / m/s	垂直速度／米每秒
+Choose a supported language.	Wähle eine unterstützte Sprache.	Desteklenen bir dil seç.	请选择支持的语言。
+Enter the actual rep count before completing this set.	Trage vor dem Abschluss die tatsächlichen Wiederholungen ein.	Seti tamamlamadan önce gerçek tekrar sayısını gir.	完成此组前请填写实际次数。
+Enter the actual total external weight before completing this set.	Trage vor dem Abschluss die tatsächliche externe Gesamtlast ein.	Seti tamamlamadan önce toplam dış ağırlığı gir.	完成此组前请填写实际外部总负重。
+Reported RPE must be 1–10 in half-point steps.	Die gemeldete RPE muss zwischen 1 und 10 in Halbschritten liegen.	RPE, yarım puanlık adımlarla 1–10 arasında olmalı.	自评 RPE 须为 1–10，步长为 0.5。
+Rest must be 0–3600 seconds.	Die Pause muss 0–3600 Sekunden betragen.	Dinlenme 0–3600 saniye olmalı.	休息时间须为 0–3600 秒。
+Workout is no longer active.	Dieses Training läuft nicht mehr.	Bu antrenman artık etkin değil.	此训练已不在进行中。
+Set not found.	Satz nicht gefunden.	Set bulunamadı.	未找到训练组。
+Workout not found.	Training nicht gefunden.	Antrenman bulunamadı.	未找到训练。
+Enter the tested weight.	Trage das Testgewicht ein.	Test ağırlığını gir.	请填写测试重量。
+Enter a positive weight and a valid test date that is not in the future.	Gib eine positive Last und ein gültiges, nicht zukünftiges Datum ein.	Pozitif ağırlık ve gelecekte olmayan geçerli bir tarih gir.	请输入正重量及非未来的有效测试日期。
+Resume, finish, or cancel your active workout first.	Setze dein laufendes Training zuerst fort, beende oder verwirf es.	Önce devam eden antrenmanı sürdür, bitir veya iptal et.	请先继续、结束或取消当前训练。
+Resume an active workout first.	Öffne zuerst ein laufendes Training.	Önce etkin bir antrenmana dön.	请先恢复进行中的训练。
+Only the active workout can be cancelled.	Nur laufende Trainings können verworfen werden.	Yalnızca etkin antrenman iptal edilebilir.	只能取消正在进行的训练。
+Enter a workout name.	Gib einen Trainingsnamen ein.	Antrenman adı gir.	请输入训练名称。
+Enter a name and a unique exercise ID.	Gib einen Namen und eine eindeutige Übungs-ID ein.	Bir ad ve benzersiz hareket kimliği gir.	请输入名称和唯一动作 ID。
+Use a positive weight increment and a rest duration from 0 to 3600 seconds.	Nutze eine positive Gewichtsstufe und 0–3600 Sekunden Pause.	Pozitif ağırlık artışı ve 0–3600 saniye dinlenme kullan.	请使用正数重量步长及 0–3600 秒休息。
+A successful 1RM test must be a single with a positive logged load. Correct the set or clear its 1RM confirmation before finishing.	Ein erfolgreicher 1RM-Test benötigt eine Wiederholung und eine positive Last. Korrigiere den Satz oder entferne die 1RM-Markierung.	Başarılı 1RM testi tek tekrar ve pozitif ağırlık gerektirir. Seti düzelt veya 1RM onayını kaldır.	成功的 1RM 测试须为一次重复且记录正重量。请修正该组或取消 1RM 确认。
+Motion access was denied. Allow Motion & Orientation Access in Safari site settings, then try again.	Bewegungszugriff verweigert. Erlaube Bewegung und Ausrichtung in den Safari-Einstellungen und versuche es erneut.	Hareket erişimi reddedildi. Safari site ayarlarından Hareket ve Yön erişimine izin verip tekrar dene.	运动访问被拒绝。请在 Safari 网站设置中允许运动与方向访问后重试。
+Open this app over HTTPS to use the camera and motion sensors.	Öffne die App über HTTPS für Kamera und Bewegungssensoren.	Kamera ve hareket sensörleri için uygulamayı HTTPS ile aç.	请通过 HTTPS 打开应用以使用相机和运动传感器。
+Hold your phone upright in portrait, then start again.	Halte das Gerät hochkant und starte erneut.	Telefonu dikey tutup yeniden başlat.	请竖直握持手机后重试。
+Complete a fresh calibration scan first.	Führe zuerst eine neue Kalibrierung durch.	Önce yeni bir kalibrasyon taraması yap.	请先完成一次新的校准扫描。
+Programs must be smaller than 1 MB.	Pläne müssen kleiner als 1 MB sein.	Program 1 MB’den küçük olmalı.	计划文件须小于 1 MB。
+barbell	Langhantel	barbell	杠铃
+dumbbell	Kurzhantel	dambıl	哑铃
+body only	Körpergewicht	vücut ağırlığı	自重
+cable	Kabelzug	kablo	绳索
+machine	Maschine	makine	器械
+kettlebells	Kettlebells	kettlebell	壶铃
+bands	Widerstandsbänder	direnç bandı	弹力带
+medicine ball	Medizinball	sağlık topu	药球
+exercise ball	Gymnastikball	egzersiz topu	健身球
+foam roll	Faszienrolle	köpük rulo	泡沫轴
+other	Sonstige	diğer	其他
+Barbell back squat	Kniebeuge (Langhantel)	Barbell squat	杠铃背蹲
+Barbell bench press	Bankdrücken (Langhantel)	Barbell bench press	杠铃卧推
+Barbell deadlift	Kreuzheben (Langhantel)	Barbell deadlift	杠铃硬拉
+Barbell overhead press	Schulterdrücken (Langhantel)	Barbell omuz press	杠铃推举
+Dumbbell Bench Press	Kurzhantel-Bankdrücken	Dambıl bench press	哑铃卧推
+Dumbbell Bicep Curl	Kurzhantel-Bizepscurl	Dambıl biseps curl	哑铃弯举
+Pullups	Klimmzüge	Barfiks	引体向上
+Pushups	Liegestütze	Şınav	俯卧撑
+Bent Over Barbell Row	Vorgebeugtes Langhantelrudern	Öne eğilerek barbell row	杠铃俯身划船
+Lat Pulldown	Latzug	Lat pulldown	高位下拉
+Leg Press	Beinpresse	Leg press	腿举
+Romanian Deadlift	Rumänisches Kreuzheben	Romen deadlift	罗马尼亚硬拉
+Barbell Hip Thrust	Langhantel-Hüftheben	Barbell hip thrust	杠铃臀推
+Seated Cable Rows	Sitzendes Kabelrudern	Oturarak kablo row	坐姿绳索划船
+
+WORK	ARBEIT	ÇALIŞMA	正式组
+TEST	TEST	TEST	测试
+WARMUP	AUFWÄRMEN	ISINMA	热身组
+FINISHED	ABGESCHLOSSEN	TAMAMLANDI	已完成
+ACTIVE	AKTIV	AKTİF	进行中
+REST · {{label}}	PAUSE · {{label}}	DİNLENME · {{label}}	休息 · {{label}}
+minutes	Minuten	dakika	分钟
+Select plate	Scheibe wählen	Plakayı seç	选择杠铃片
+Scan & settle	Scannen und fixieren	Tara ve sabitle	扫描并固定
+Lift	Heben	Kaldır	举起
+Choose the visible face	Sichtbare Fläche wählen	Görünen yüzeyi seç	选择可见面
+Find its real-world scale	Reale Größe ermitteln	Gerçek boyutu belirle	确定实际尺寸
+See your velocity	Geschwindigkeit ansehen	Hızını gör	查看速度
+Not started	Nicht gestartet	Başlatılmadı	尚未开始
+Ready to begin	Bereit zum Start	Başlamaya hazır	准备就绪
+Processing below 30 fps; review timing before trusting results.	Verarbeitung unter 30 fps; prüfe das Timing vor der Auswertung.	İşlem hızı 30 fps altında; sonuçları kullanmadan önce zamanlamayı kontrol et.	处理速度低于 30 帧/秒，请先检查时间精度再使用结果。
+Interrupted take saved. Reopen the camera for a fresh scan.	Unterbrochene Aufnahme gespeichert. Kamera für einen neuen Scan erneut öffnen.	Kesilen kayıt kaydedildi. Yeni tarama için kamerayı yeniden aç.	中断的采集已保存。请重新打开相机进行扫描。
+Take saved and set completed.	Aufnahme gespeichert, Satz abgeschlossen.	Kayıt kaydedildi ve set tamamlandı.	采集已保存，组已完成。
+Take saved. Mark the set complete when ready.	Aufnahme gespeichert. Satz bei Bedarf abhaken.	Kayıt kaydedildi. Hazır olduğunda seti tamamlandı olarak işaretle.	采集已保存。准备好后将该组标记为完成。
+Hold still briefly, then sweep sideways around the stationary plate.	Kurz stillhalten, dann seitlich um die ruhende Scheibe schwenken.	Kısa süre sabit tut, ardından sabit plakanın çevresinde yana doğru tara.	短暂保持静止，然后围绕固定的杠铃片向侧面移动扫描。
+Scan restarted. Keep the plate stationary and begin a fresh sideways sweep.	Scan neu gestartet. Scheibe ruhig halten und seitlich neu scannen.	Tarama yeniden başladı. Plakayı sabit tut ve yana doğru yeniden tara.	扫描已重启。保持杠铃片静止，重新向侧面移动扫描。
+Finding scene features. Hold still, then move sideways slowly.	Bildmerkmale werden gesucht. Stillhalten, dann langsam seitlich bewegen.	Görüntü özellikleri aranıyor. Sabit tut, ardından yavaşça yana hareket et.	正在寻找场景特征。先保持静止，然后缓慢向侧面移动。
+Need more well-spread landmarks on the plate face. Move closer or include lettering.	Mehr verteilte Merkmale auf der Scheibe nötig. Näher herangehen oder Beschriftung einbeziehen.	Plaka yüzeyinde daha yaygın özellikler gerekli. Yaklaş veya yazıları kadraja al.	杠铃片表面需要更多分布均匀的特征点。请靠近或将文字纳入画面。
+Plate geometry is inconsistent. Try a slower, wider sweep.	Scheibengeometrie uneinheitlich. Langsamer und weiter seitlich scannen.	Plaka geometrisi tutarsız. Daha yavaş ve geniş bir tarama yap.	杠铃片几何形状不一致。请尝试更慢、范围更大的扫描。
+Move the phone sideways farther; rotation alone cannot establish scale.	Handy weiter seitlich bewegen; Drehen allein bestimmt keine Größe.	Telefonu yana daha fazla hareket ettir; yalnızca döndürmek ölçeği belirleyemez.	请将手机向侧面移动更远；仅旋转无法确定尺寸。
+Keep scanning slowly until the plate dimensions stabilize.	Langsam weiterscannen, bis die Scheibenmaße stabil sind.	Plaka boyutları sabitlenene kadar yavaşça taramaya devam et.	继续缓慢扫描，直到杠铃片尺寸稳定。
+Geometry stable. Set the phone on its support, then finish the scan.	Geometrie stabil. Handy abstellen und Scan abschließen.	Geometri sabit. Telefonu desteğine yerleştir, ardından taramayı bitir.	几何形状已稳定。将手机放在支架上，然后结束扫描。
+Add exercises	Übungen hinzufügen	Egzersiz ekle	添加动作

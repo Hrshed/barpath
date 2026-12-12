@@ -1,6 +1,6 @@
+import { tr } from "../i18n/index";
 import { useEffect, useRef, type ReactNode } from "react";
 import { useWorkout } from "../workout/context";
-
 /** Native modal provides focus trapping, inert background, and Escape handling. */
 export function Dialog({
   title,
@@ -38,7 +38,7 @@ export function Dialog({
         <h2>{title}</h2>
         <button
           className="icon-button"
-          aria-label="Close dialog"
+          aria-label={tr("Close dialog")}
           disabled={locked}
           onClick={onClose}
         >
@@ -47,9 +47,9 @@ export function Dialog({
       </div>
       {error && (
         <div className="form-error" role="alert">
-          <p>{error}</p>
+          <p>{tr(error)}</p>
           <button className="text-button" onClick={() => setError("")}>
-            Dismiss error
+            {tr("Dismiss error")}
           </button>
         </div>
       )}

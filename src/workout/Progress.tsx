@@ -1,3 +1,4 @@
+import { exerciseLabel, tr } from "../i18n/index";
 import { useEffect, useRef, useState } from "react";
 import { Chart, CategoryScale, Legend } from "chart.js";
 import { useWorkout } from "./context";
@@ -135,7 +136,7 @@ export function Progress() {
       : metric === "loss"
         ? "%"
         : metric === "duration"
-          ? "minutes"
+          ? tr("minutes")
           : "";
   useEffect(() => {
     if (!canvas.current || !hasData) return;
@@ -147,12 +148,12 @@ export function Progress() {
           {
             label:
               metric === "rpe"
-                ? "Reported RPE"
+                ? tr("Reported RPE")
                 : metric === "velocity"
-                  ? "Mean concentric"
+                  ? tr("Mean concentric")
                   : metric === "e1rm"
-                    ? "Calculated e1RM"
-                    : metricNames[metric],
+                    ? tr("Calculated e1RM")
+                    : tr(metricNames[metric]),
             data: combined.map((p) => p.primary),
             borderColor: "#567439",
             backgroundColor: "#567439",
@@ -165,10 +166,10 @@ export function Progress() {
                 {
                   label:
                     metric === "rpe"
-                      ? "Estimated RPE · low confidence"
+                      ? tr("Estimated RPE · low confidence")
                       : metric === "velocity"
-                        ? "Peak velocity"
-                        : "Successful tested 1RM",
+                        ? tr("Peak velocity")
+                        : tr("Successful tested 1RM"),
                   data: combined.map((p) => p.secondary),
                   borderColor: "#b58b46",
                   backgroundColor: "#b58b46",
@@ -208,25 +209,25 @@ export function Progress() {
       },
     });
     return () => chart.destroy();
-  }, [JSON.stringify(combined), metric, suffix, hasData]);
+  }, [JSON.stringify(combined), metric, suffix, hasData, tr("Progress")]);
   return (
     <>
       <div className="page-heading">
         <div>
-          <p className="eyebrow">THE LONG VIEW</p>
-          <h1>Progress</h1>
-          <p>Finished workouts. Measured over time.</p>
+          <p className="eyebrow">{tr("THE LONG VIEW")}</p>
+          <h1>{tr("Progress")}</h1>
+          <p>{tr("Finished workouts. Measured over time.")}</p>
         </div>
       </div>
       <section className="card">
         <div className="form-grid">
           <label>
-            Exercise
+            {tr("Exercise") + " "}
             <select
               value={exercise}
               onChange={(e) => setExercise(e.target.value)}
             >
-              <option value="all">All exercises</option>
+              <option value="all">{tr("All exercises")}</option>
               {ctx.exercises
                 .filter(
                   (e) =>
@@ -238,31 +239,31 @@ export function Progress() {
                 )
                 .map((e) => (
                   <option key={e.id} value={e.id}>
-                    {e.name}
+                    {exerciseLabel(e)}
                   </option>
                 ))}
             </select>
           </label>
           <label>
-            Metric
+            {tr("Metric") + " "}
             <select
               value={metric}
               onChange={(e) => setMetric(e.target.value as Metric)}
             >
               {Object.entries(metricNames).map(([key, name]) => (
                 <option key={key} value={key}>
-                  {name}
+                  {tr(name)}
                 </option>
               ))}
             </select>
           </label>
           <label>
-            Period
+            {tr("Period") + " "}
             <select value={range} onChange={(e) => setRange(e.target.value)}>
-              <option value="7">7 days</option>
-              <option value="30">30 days</option>
-              <option value="90">90 days</option>
-              <option value="all">All time</option>
+              <option value="7">{tr("7 days")}</option>
+              <option value="30">{tr("30 days")}</option>
+              <option value="90">{tr("90 days")}</option>
+              <option value="all">{tr("All time")}</option>
             </select>
           </label>
         </div>
@@ -272,7 +273,7 @@ export function Progress() {
             checked={warmups}
             onChange={(e) => setWarmups(e.target.checked)}
           />{" "}
-          Include warm-up sets
+          {tr("Include warm-up sets") + " "}
         </label>
         {hasData ? (
           <>
@@ -280,21 +281,26 @@ export function Progress() {
               <canvas
                 ref={canvas}
                 role="img"
-                aria-label={`${metricNames[metric]} over time`}
+                aria-label={tr("{{v0}} over time", {
+                  v0: tr(metricNames[metric]),
+                })}
               />
             </div>
             <details>
-              <summary>View graph data</summary>
+              <summary>{tr("View graph data")}</summary>
               <div className="table-scroll">
                 <table>
                   <thead>
                     <tr>
-                      <th>Date</th>
-                      <th>Workout / test</th>
+                      <th>{tr("Date")}</th>
+                      <th>{tr("Workout / test")}</th>
                       <th>
-                        {metricNames[metric]} {suffix}
+                        {tr("{{v0}} {{v1}}", {
+                          v0: tr(metricNames[metric]),
+                          v1: suffix,
+                        })}
                       </th>
-                      <th>Secondary series</th>
+                      <th>{tr("Secondary series")}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -313,16 +319,16 @@ export function Progress() {
           </>
         ) : (
           <div className="empty-state">
-            <h2>No data for this view yet.</h2>
-            <p>Complete sets and finish a workout to see your progress.</p>
+            <h2>{tr("No data for this view yet.")}</h2>
+            <p>
+              {tr("Complete sets and finish a workout to see your progress.")}
+            </p>
           </div>
         )}
         <p className="muted small-copy">
-          Volume is total external load × reps. Bodyweight is excluded unless
-          added load is logged. Calculated e1RM uses Epley for 1–10 reps
-          (singles use the actual load). It never sets your percentage targets.
-          Estimated RPE uses an unvalidated velocity-loss heuristic. Duration
-          covers elapsed time from Start to Finish, including breaks.
+          {tr(
+            "Volume is total external load \u00D7 reps. Bodyweight is excluded unless added load is logged. Calculated e1RM uses Epley for 1\u201310 reps (singles use the actual load). It never sets your percentage targets. Estimated RPE uses an unvalidated velocity-loss heuristic. Duration covers elapsed time from Start to Finish, including breaks.",
+          )}
         </p>
       </section>
     </>
@@ -359,29 +365,33 @@ export function OneRmLedger() {
               className={exercise === id ? "selected" : ""}
               onClick={() => setExercise(id)}
             >
-              <strong>{e.name.replace("Barbell ", "")}</strong>
+              <strong>{exerciseLabel(e).replace("Barbell ", "")}</strong>
               <span>
-                {rm ? `${numberText(fromKg(rm.weightKg, unit))} ${unit}` : "＋"}
+                {rm
+                  ? tr("{{v0}} {{v1}}", {
+                      v0: numberText(fromKg(rm.weightKg, unit)),
+                      v1: unit,
+                    })
+                  : "\uFF0B"}
               </span>
             </button>
           );
         })}
         <button className="other-rm" onClick={() => setPicking(true)}>
-          ＋ Other exercise
+          {tr("\uFF0B Other exercise")}
         </button>
       </div>
       <details className="rm-guidance">
-        <summary>How to establish a 1RM</summary>
+        <summary>{tr("How to establish a 1RM")}</summary>
         <p>
-          A 1RM is the heaviest load you complete once with controlled
-          technique. If you already know yours, enter the load and date below.
+          {tr(
+            "A 1RM is the heaviest load you complete once with controlled technique. If you already know yours, enter the load and date below.",
+          )}
         </p>
         <p>
-          Warm up with light movement and progressively heavier practice sets.
-          If you are experienced with the lift, use a spotter or rack safeties
-          for heavy attempts and rest fully between attempts. Stop if technique
-          breaks down or you feel pain. A maximal attempt is optional; you can
-          keep training without one.
+          {tr(
+            "Warm up with light movement and progressively heavier practice sets. If you are experienced with the lift, use a spotter or rack safeties for heavy attempts and rest fully between attempts. Stop if technique breaks down or you feel pain. A maximal attempt is optional; you can keep training without one.",
+          )}
         </p>
         <a
           className="inline-link"
@@ -389,12 +399,12 @@ export function OneRmLedger() {
           target="_blank"
           rel="noopener noreferrer"
         >
-          Weight training technique guidance ↗
+          {tr("Weight training technique guidance \u2197")}
         </a>
       </details>
       {picking && (
         <ExercisePicker
-          title="Choose a 1RM exercise"
+          title={tr("Choose a 1RM exercise")}
           onClose={() => setPicking(false)}
           onChoose={(e) => {
             setExercise(e.id);
@@ -402,15 +412,16 @@ export function OneRmLedger() {
           }}
         />
       )}
-      <p className="eyebrow">EXPLICIT TESTS ONLY</p>
-      <h2>Tested 1RM history</h2>
+      <p className="eyebrow">{tr("EXPLICIT TESTS ONLY")}</p>
+      <h2>{tr("Tested 1RM history")}</h2>
       <p>
-        Percentage targets use the latest successful test for that exercise,
-        even if it is lower than an earlier result.
+        {tr(
+          "Percentage targets use the latest successful test for that exercise, even if it is lower than an earlier result.",
+        )}
       </p>
       <div className="form-grid">
         <label>
-          Test exercise
+          {tr("Test exercise") + " "}
           <select
             value={exercise}
             onChange={(e) => setExercise(e.target.value)}
@@ -419,13 +430,13 @@ export function OneRmLedger() {
               .filter((e) => bigFour.includes(e.id) || e.id === exercise)
               .map((e) => (
                 <option key={e.id} value={e.id}>
-                  {e.name}
+                  {exerciseLabel(e)}
                 </option>
               ))}
           </select>
         </label>
         <label>
-          Test date
+          {tr("Test date") + " "}
           <input
             type="date"
             max={dateKey()}
@@ -434,7 +445,8 @@ export function OneRmLedger() {
           />
         </label>
         <label>
-          Test weight ({unit})
+          {tr("Test weight (")}
+          {unit})
           <input
             inputMode="decimal"
             type="number"
@@ -445,13 +457,13 @@ export function OneRmLedger() {
           />
         </label>
         <label>
-          Test result
+          {tr("Test result") + " "}
           <select
             value={successful ? "success" : "failed"}
             onChange={(e) => setSuccessful(e.target.value === "success")}
           >
-            <option value="success">Successful single</option>
-            <option value="failed">Failed attempt</option>
+            <option value="success">{tr("Successful single")}</option>
+            <option value="failed">{tr("Failed attempt")}</option>
           </select>
         </label>
       </div>
@@ -474,14 +486,18 @@ export function OneRmLedger() {
           })
         }
       >
-        Save explicit 1RM test
+        {tr("Save explicit 1RM test")}
       </button>
       <p className="current-1rm">
-        Current tested 1RM:{" "}
+        {tr("Current tested 1RM:")}{" "}
         <strong>
           {latest
-            ? `${numberText(fromKg(latest.weightKg, unit))} ${unit} · ${latest.performedDate}`
-            : "not recorded"}
+            ? tr("{{v0}} {{v1}} \u00B7 {{v2}}", {
+                v0: numberText(fromKg(latest.weightKg, unit)),
+                v1: unit,
+                v2: latest.performedDate,
+              })
+            : tr("not recorded")}
         </strong>
       </p>
       <a
@@ -490,37 +506,48 @@ export function OneRmLedger() {
         target="_blank"
         rel="noopener noreferrer"
       >
-        Compare on Strength Level ↗
+        {tr("Compare on Strength Level \u2197")}
       </a>
       <p className="muted small-copy">
-        Open their standards to compare by bodyweight, age and sex. Your data is
-        not sent automatically.
+        {tr(
+          "Open their standards to compare by bodyweight, age and sex. Your data is not sent automatically.",
+        )}
       </p>
       {records.map((r) => (
         <div className="schedule-row" key={r.id}>
           <div>
             <strong>
-              {numberText(fromKg(r.weightKg, unit))} {unit}
+              {tr("{{v0}} {{v1}}", {
+                v0: numberText(fromKg(r.weightKg, unit)),
+                v1: unit,
+              })}
             </strong>
             <p className="muted">
-              {r.performedDate} · {r.successful ? "successful" : "failed"}
-              {latest?.id === r.id ? " · current baseline" : ""}
-              {r.sourceWorkoutId ? " · recorded in workout" : ""}
+              {tr("{{v0}} \u00B7 {{v1}}{{v2}}{{v3}}", {
+                v0: r.performedDate,
+                v1: r.successful ? tr("successful") : tr("failed"),
+                v2: latest?.id === r.id ? tr(" \u00B7 current baseline") : "",
+                v3: r.sourceWorkoutId ? tr(" \u00B7 recorded in workout") : "",
+              })}
             </p>
           </div>
           <button
             className="text-button danger-text"
             onClick={() => setRemove(r.id)}
           >
-            Delete test
+            {tr("Delete test")}
           </button>
         </div>
       ))}
       {remove && (
-        <Dialog title="Delete tested 1RM?" onClose={() => setRemove(null)}>
+        <Dialog
+          title={tr("Delete tested 1RM?")}
+          onClose={() => setRemove(null)}
+        >
           <p>
-            Future percentage targets will use the remaining latest successful
-            test. Workouts already started keep their saved target weights.
+            {tr(
+              "Future percentage targets will use the remaining latest successful test. Workouts already started keep their saved target weights.",
+            )}
           </p>
           <div className="action-row">
             <button
@@ -533,10 +560,10 @@ export function OneRmLedger() {
                 })
               }
             >
-              Delete test
+              {tr("Delete test")}
             </button>
             <button className="text-button" onClick={() => setRemove(null)}>
-              Keep test
+              {tr("Keep test")}
             </button>
           </div>
         </Dialog>

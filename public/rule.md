@@ -15,13 +15,31 @@ The program is a prescription, not training history. Never put recordings, actua
 - Ask for essential ambiguous information (units, exercise identity, the meaning of a percentage or a day sequence). If the source omits an optional load, RPE, or rest, use the explicit unspecified/null forms below. Put unresolved nonessential details in notes prefixed `REVIEW:`. Do not pretend unsupported concepts are represented exactly.
 - Tempo, pauses, equipment, unilateral instructions, progression rules, deload conditions, drop sets, circuits beyond ordinary supersets, distance/time targets, and other unsupported concepts belong in the closest relevant `notes`, with `REVIEW:` when manual interpretation is needed. The app does not execute conditional progression or time/distance prescriptions. Ask before inventing a rep target when none exists.
 
-## Flexible training weeks and focus quotas
+## Program structure, session groups, and emphasis
 
-A week is a training rotation, not fixed weekdays. Today shows only the selected program week as compact session cards, in suggested order. Users can start any unfinished session, take extra rest, and choose their current program week without moving calendar appointments. Calendar dates record when they trained; they do not expire prescriptions.
+Preserve the source program's structure. Do not infer a split, muscle category, or weekly quota from exercise selection or keywords in a session title. A session called “Lower emphasis” can still be full body; a “Pull” exercise does not make its session a pull day. If the source only says Day 1/2/3 or A/B/C, preserve those names and leave grouping unspecified.
 
-Give every training day an optional `focus` such as `Push`, `Pull`, `Legs`, `Arms`, or `Full body`. Keep session variants in `name` (e.g. `Push A`, `Push B`) and use the same focus for their weekly quota. If omitted, the app infers common focus names from the day name; explicit focus is best for translated programs. Day numbers describe suggested order, including suggested rest gaps, not required weekdays.
+- Optional top-level `trainingStyle` records an explicitly stated structure, in the source's language (for example full body, upper/lower, PPL, mixed strength and conditioning, or a skill rotation). It is descriptive, not an instruction to relabel sessions.
+- Each day may have optional `focus`, meaning an explicitly defined **session group**, and optional `emphasis`, meaning that session's particular priority. These are independent. Keep the original session title in `name`. Do not create `focus` just because a title mentions a muscle.
+- If grouping is not explicitly stated, omit `focus` and `quota`. The app then shows session completion for the week, without inventing categories. A program does not need muscle-based groups.
+- If the source explicitly groups sessions, use the same `focus` for variants in that group, preserving their different names and prescriptions. Optional weekly `quota` must match all declared session slots and groups exactly; it is not a substitute for the actual sessions.
 
-A week may specify `quota: [{"focus":"Push","sessions":2},{"focus":"Pull","sessions":2},{"focus":"Legs","sessions":2}]` and `restDays: 1`. Expand the six actual sessions in `days` with their own prescriptions and matching focus labels. Quotas must match those session slots; do not discard variants or create targets with no corresponding workouts. Without explicit quota, counts are inferred from training day focuses. Without `restDays`, suggested rest is seven minus the number of training sessions. Rest balance is an informational signed day count; it does not rewrite the program.
+Examples illustrate alternatives, not defaults:
+
+| Source structure | Session names | Group (`focus`) | Session priority (`emphasis`) |
+| --- | --- | --- | --- |
+| Full body, three sessions with changing priorities | Original A/B/C names | Full body for all three, **only if the source defines this group** | Lower body / chest / back, as stated |
+| Upper/lower split | Upper A, Lower A, Upper B, Lower B | Upper / Lower | Optional source priorities |
+| Push/pull/legs split | Original variants, e.g. Push A and Push B | Push / Pull / Legs | Optional source priorities |
+| Unclassified A/B/C or mixed sessions | Original titles | Omit unless explicitly grouped | Preserve stated priorities as emphasis or notes |
+
+For a declared full-body group, a weekly quota could be `[{"focus":"Full body","sessions":3}]`; never split that into lower/chest/back quotas merely because the emphasis changes. For explicitly declared PPL groups, separate Push/Pull/Legs quotas may be appropriate. Neither pattern should be imposed on another program. If scope is unclear, ask or preserve it in review notes rather than guessing.
+
+A week is a flexible training rotation, not fixed weekdays. `day` numbers express the source's suggested order and rest gaps. Users can choose any unfinished session, take rest on different days, and select their current program week. Missing calendar dates do not expire or rewrite prescriptions. Optional `restDays` is the accepted rest allowance in seven days; otherwise the app uses seven minus the number of training sessions. Calendar chains join completed logged training across rest gaps only within this rolling allowance. Rest cells are distinct from completed training and never invent workouts.
+
+## Language and data preservation
+
+Keep machine keys, exercise IDs, units (`kg`/`lb`), enum values and numeric prescriptions unchanged. Preserve user-authored titles, groups, emphasis and notes in their source language unless translation was explicitly requested. The app interface follows German, Turkish, English or Chinese device language, with English fallback and an optional manual override. Interface localization must not change program identity or invent training categories.
 
 ## Object structure
 
@@ -37,10 +55,10 @@ Top level, required:
 }
 ```
 
-Optional top-level strings: `notes`, `source` (a source title or URL, not a directive). Exercise definitions may also have `notes`.
+Optional top-level strings: `trainingStyle`, `notes`, `source` (a source title or URL, not a directive). Exercise definitions may also have `notes`.
 
 - `weeks`: 1–104 entries. `week` is a unique integer 1–104. Gaps remain gaps; the app does not compact week numbers. Expand repeated weeks explicitly, preserving changes and deloads.
-- Each week has `days` (1–7 entries); each `day` is a unique integer 1–7 within that week, with `name`, `blocks`, and optional `notes`. Day numbers express suggested session/rest order. They are not mandatory calendar dates. Do not invent dates. Empty `blocks` or an omitted day means rest. An explicit rest day is valid.
+- Each week has `days` (1–7 entries); each `day` is a unique integer 1–7 within that week, with `name`, `blocks`, and optional `focus`, `emphasis`, `notes`. Day numbers express suggested session/rest order. They are not mandatory calendar dates. Do not invent dates. Empty `blocks` or an omitted day means rest. An explicit rest day is valid.
 - Blocks execute in array order. A straight block has `kind: "straight"`, exactly one exercise entry, optional `name` and `notes`. A superset has `kind: "superset"`, at least two exercise entries, optional `name`, `notes`, and `roundRestSeconds` (integer 0–3600 or null). Supersets alternate first sets of each exercise, then second sets, etc. Rest starts after every exercise present in that round is completed. Unequal set counts are supported; preserve them deliberately. Within a superset, `roundRestSeconds` governs rest, not the individual set's rest field.
 - Each block exercise entry is `{ "exerciseId": "declared-id", "sets": [...], "notes": "optional" }`. `sets` must contain 1–100 prescriptions. The same exercise may appear in different blocks. Do not collapse set-specific loads or rep changes.
 

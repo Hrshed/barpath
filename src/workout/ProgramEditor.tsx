@@ -1,3 +1,4 @@
+import { exerciseLabel, tr } from "../i18n/index";
 import { ExercisePicker } from "./ExercisePicker";
 import { useState } from "react";
 import {
@@ -19,7 +20,6 @@ import { fromKg, toKg } from "./logic";
 import type { Program } from "./types";
 import { useWorkout } from "./context";
 import { putProgram } from "./repository";
-
 type Form = UseFormReturn<ProgramDocument>;
 function SetEditor({
   form,
@@ -34,8 +34,12 @@ function SetEditor({
 }) {
   const { watch } = form;
   // RHF's path recursion stops before these deeply nested set fields.
-  const register = (name: string, options?: { valueAsNumber?: boolean }) =>
-    form.register(name as FieldPath<ProgramDocument>, options);
+  const register = (
+    name: string,
+    options?: {
+      valueAsNumber?: boolean;
+    },
+  ) => form.register(name as FieldPath<ProgramDocument>, options);
   const setValue = (name: string, value: unknown) =>
     form.setValue(name as FieldPath<ProgramDocument>, value as never);
   // Paths are assembled from validated array positions; the schema validates the submitted document.
@@ -45,26 +49,26 @@ function SetEditor({
   return (
     <div className="prescription-editor">
       <div className="row-between">
-        <strong>Set {index + 1}</strong>
+        <strong>{tr("Set {{v0}}", { v0: index + 1 })}</strong>
         <button
           type="button"
           className="text-button danger-text"
           onClick={onRemove}
         >
-          Remove set
+          {tr("Remove set")}
         </button>
       </div>
       <div className="form-grid">
         <label>
-          Set type
+          {tr("Set type") + " "}
           <select {...register(`${p}.kind`)}>
-            <option value="work">Work</option>
-            <option value="warmup">Warm-up</option>
-            <option value="test">1RM test</option>
+            <option value="work">{tr("Work")}</option>
+            <option value="warmup">{tr("Warm-up")}</option>
+            <option value="test">{tr("1RM test")}</option>
           </select>
         </label>
         <label>
-          Rep target
+          {tr("Rep target") + " "}
           <select
             value={s.reps.kind}
             onChange={(e) =>
@@ -78,14 +82,14 @@ function SetEditor({
               )
             }
           >
-            <option value="fixed">Fixed</option>
-            <option value="range">Range</option>
-            <option value="amrap">AMRAP</option>
+            <option value="fixed">{tr("Fixed")}</option>
+            <option value="range">{tr("Range")}</option>
+            <option value="amrap">{tr("AMRAP")}</option>
           </select>
         </label>
         {s.reps.kind === "fixed" && (
           <label>
-            Reps
+            {tr("Reps") + " "}
             <input
               type="number"
               min="1"
@@ -97,7 +101,7 @@ function SetEditor({
         {s.reps.kind === "range" && (
           <>
             <label>
-              Minimum reps
+              {tr("Minimum reps") + " "}
               <input
                 type="number"
                 min="1"
@@ -105,7 +109,7 @@ function SetEditor({
               />
             </label>
             <label>
-              Maximum reps
+              {tr("Maximum reps") + " "}
               <input
                 type="number"
                 min="1"
@@ -116,7 +120,7 @@ function SetEditor({
         )}
         {s.reps.kind === "amrap" && (
           <label>
-            AMRAP cap (optional)
+            {tr("AMRAP cap (optional)") + " "}
             <input
               type="number"
               min="1"
@@ -131,7 +135,7 @@ function SetEditor({
           </label>
         )}
         <label>
-          Load target
+          {tr("Load target") + " "}
           <select
             value={s.load.kind}
             onChange={(e) =>
@@ -147,15 +151,16 @@ function SetEditor({
               )
             }
           >
-            <option value="unspecified">Enter during workout</option>
-            <option value="fixed">Fixed weight</option>
-            <option value="percent1rm">% of tested 1RM</option>
-            <option value="bodyweight">Bodyweight</option>
+            <option value="unspecified">{tr("Enter during workout")}</option>
+            <option value="fixed">{tr("Fixed weight")}</option>
+            <option value="percent1rm">{tr("% of tested 1RM")}</option>
+            <option value="bodyweight">{tr("Bodyweight")}</option>
           </select>
         </label>
         {s.load.kind === "fixed" && (
           <label>
-            Total external weight ({watch("units")})
+            {tr("Total external weight (")}
+            {watch("units")})
             <input
               type="number"
               min="0"
@@ -167,7 +172,7 @@ function SetEditor({
         {s.load.kind === "percent1rm" && (
           <>
             <label>
-              Percent of 1RM
+              {tr("Percent of 1RM") + " "}
               <input
                 type="number"
                 min="0.1"
@@ -177,23 +182,25 @@ function SetEditor({
               />
             </label>
             <label>
-              1RM reference
+              {tr("1RM reference") + " "}
               <select
                 value={s.load.referenceExerciseId ?? ""}
                 onChange={(e) =>
                   setValue(`${p}.load`, {
                     ...(s.load as Extract<
                       Prescription["load"],
-                      { kind: "percent1rm" }
+                      {
+                        kind: "percent1rm";
+                      }
                     >),
                     referenceExerciseId: e.target.value || undefined,
                   })
                 }
               >
-                <option value="">This exercise</option>
+                <option value="">{tr("This exercise")}</option>
                 {watch("exercises").map((e) => (
                   <option key={e.id} value={e.id}>
-                    {e.name}
+                    {exerciseLabel(e)}
                   </option>
                 ))}
               </select>
@@ -201,7 +208,7 @@ function SetEditor({
           </>
         )}
         <label>
-          RPE target
+          {tr("RPE target") + " "}
           <select
             value={s.rpe ? "yes" : "no"}
             onChange={(e) =>
@@ -211,14 +218,14 @@ function SetEditor({
               )
             }
           >
-            <option value="no">None</option>
-            <option value="yes">Set a target</option>
+            <option value="no">{tr("None")}</option>
+            <option value="yes">{tr("Set a target")}</option>
           </select>
         </label>
         {s.rpe && (
           <>
             <label>
-              RPE minimum
+              {tr("RPE minimum") + " "}
               <input
                 type="number"
                 min="1"
@@ -228,7 +235,7 @@ function SetEditor({
               />
             </label>
             <label>
-              RPE maximum
+              {tr("RPE maximum") + " "}
               <input
                 type="number"
                 min="1"
@@ -240,7 +247,7 @@ function SetEditor({
           </>
         )}
         <label>
-          Rest seconds (blank = default)
+          {tr("Rest seconds (blank = default)") + " "}
           <input
             type="number"
             min="0"
@@ -256,7 +263,7 @@ function SetEditor({
         </label>
       </div>
       <label>
-        Set notes
+        {tr("Set notes") + " "}
         <input {...register(`${p}.notes`)} />
       </label>
     </div>
@@ -277,35 +284,39 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
   return (
     <section className="editor-day">
       <label>
-        Training focus (Push, Pull, Legs, Arms…)
+        {tr("Emphasis (optional)")}
+        <input {...register(`${p}.emphasis`)} />
+      </label>
+      <label>
+        {tr("Session group (optional)") + " "}
         <input
           {...register(`${p}.focus`)}
-          placeholder="Inferred from workout name if blank"
+          placeholder={tr("No automatic grouping")}
         />
       </label>
       <div className="form-grid">
         <label>
-          Program day
+          {tr("Program day") + " "}
           <select {...register(`${p}.day`, { valueAsNumber: true })}>
             {[1, 2, 3, 4, 5, 6, 7].map((n) => (
               <option key={n} value={n}>
-                Day {n}
+                {tr("Day {{v0}}", { v0: n })}
               </option>
             ))}
           </select>
         </label>
         <label>
-          Workout name
+          {tr("Workout name") + " "}
           <input {...register(`${p}.name`)} />
         </label>
       </div>
       <label>
-        Day notes
+        {tr("Day notes") + " "}
         <input {...register(`${p}.notes`)} />
       </label>
       {!d.blocks.length && (
         <p className="muted">
-          Rest day. Add an exercise to make this a training day.
+          {tr("Rest day. Add an exercise to make this a training day.")}
         </p>
       )}
       {d.blocks.map((b, bi) => {
@@ -314,7 +325,10 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
           <div className="editor-block" key={bi}>
             <div className="row-between">
               <h3>
-                {b.kind === "superset" ? "Superset" : "Exercise"} {bi + 1}
+                {tr("{{v0}} {{v1}}", {
+                  v0: b.kind === "superset" ? tr("Superset") : tr("Exercise"),
+                  v1: bi + 1,
+                })}
               </h3>
               <div className="action-row">
                 <button
@@ -340,18 +354,18 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
                     changeBlocks(d.blocks.filter((_, i) => i !== bi))
                   }
                 >
-                  Remove block
+                  {tr("Remove block")}
                 </button>
               </div>
             </div>
             {b.kind === "superset" && (
               <>
                 <label>
-                  Superset name
+                  {tr("Superset name") + " "}
                   <input {...register(`${bp}.name`)} />
                 </label>
                 <label>
-                  Rest after each round (seconds)
+                  {tr("Rest after each round (seconds)") + " "}
                   <input
                     type="number"
                     min="0"
@@ -366,8 +380,9 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
                   />
                 </label>
                 <p className="muted">
-                  Sets alternate between exercises. Rest starts when the round
-                  is complete.
+                  {tr(
+                    "Sets alternate between exercises. Rest starts when the round is complete.",
+                  )}
                 </p>
               </>
             )}
@@ -376,17 +391,17 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
               return (
                 <div className="editor-exercise" key={ei}>
                   <label>
-                    Exercise
+                    {tr("Exercise") + " "}
                     <select {...register(`${ep}.exerciseId`)}>
                       {catalog.map((x) => (
                         <option key={x.id} value={x.id}>
-                          {x.name}
+                          {exerciseLabel(x)}
                         </option>
                       ))}
                     </select>
                   </label>
                   <label>
-                    Exercise notes
+                    {tr("Exercise notes") + " "}
                     <input {...register(`${ep}.notes`)} />
                   </label>
                   {e.sets.map((_, si) => (
@@ -414,7 +429,7 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
                         ])
                       }
                     >
-                      + Set
+                      {tr("+ Set")}
                     </button>
                     {b.kind === "superset" && b.exercises.length > 2 && (
                       <button
@@ -427,7 +442,7 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
                           )
                         }
                       >
-                        Remove exercise
+                        {tr("Remove exercise")}
                       </button>
                     )}
                   </div>
@@ -445,11 +460,11 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
                   ])
                 }
               >
-                + Exercise in superset
+                {tr("+ Exercise in superset")}
               </button>
             )}
             <label>
-              Block notes
+              {tr("Block notes") + " "}
               <input {...register(`${bp}.notes`)} />
             </label>
           </div>
@@ -471,7 +486,7 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
             ])
           }
         >
-          + Exercise
+          {tr("+ Exercise")}
         </button>
         <button
           type="button"
@@ -493,7 +508,7 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
             ])
           }
         >
-          + Superset
+          {tr("+ Superset")}
         </button>
       </div>
     </section>
@@ -559,7 +574,12 @@ export function ProgramEditor({
           w.quota = Array.from(
             new Set(w.days.filter((d) => d.blocks.length).map(focusName)),
           ).map((focus) => ({
-            focus,
+            focus:
+              w.days
+                .find((d) => d.blocks.length && focusName(d) === focus)
+                ?.focus?.trim() ||
+              w.days.find((d) => d.blocks.length && focusName(d) === focus)!
+                .name,
             sessions: w.days.filter(
               (d) => d.blocks.length && focusName(d) === focus,
             ).length,
@@ -577,11 +597,11 @@ export function ProgramEditor({
     <form className="program-editor" onSubmit={form.handleSubmit(save)}>
       <div className="form-grid">
         <label>
-          Program name
+          {tr("Program name") + " "}
           <input {...register("name")} required maxLength={160} />
         </label>
         <label>
-          Program units
+          {tr("Program units") + " "}
           <select
             value={watch("units")}
             onChange={(e) => {
@@ -601,23 +621,27 @@ export function ProgramEditor({
               setValue("units", unit);
             }}
           >
-            <option value="kg">kg</option>
-            <option value="lb">lb</option>
+            <option value="kg">{tr("kg")}</option>
+            <option value="lb">{tr("lb")}</option>
           </select>
         </label>
       </div>
       <label>
-        Program notes
+        {tr("Program structure (optional)")}
+        <input {...register("trainingStyle")} />
+      </label>
+      <label>
+        {tr("Program notes") + " "}
         <textarea {...register("notes")} />
       </label>
       <details className="card">
-        <summary>Exercise catalog · add a variant</summary>
+        <summary>{tr("Exercise catalog \u00B7 add a variant")}</summary>
         <button
           type="button"
           className="button small"
           onClick={() => setPicking(true)}
         >
-          Browse exercise library
+          {tr("Browse exercise library")}
         </button>
         {picking && (
           <ExercisePicker
@@ -630,42 +654,46 @@ export function ProgramEditor({
           />
         )}
         <p className="muted">
-          Keep separate IDs for each movement variant. Additional exercises use
-          manual logging or video only.
+          {tr(
+            "Keep separate IDs for each movement variant. Additional exercises use manual logging or video only.",
+          )}
         </p>
         <div className="form-grid">
           <label>
-            Exercise name
+            {tr("Exercise name") + " "}
             <input value={custom} onChange={(e) => setCustom(e.target.value)} />
           </label>
           <label>
-            Stable ID (optional)
+            {tr("Stable ID (optional)") + " "}
             <input
               value={variant}
               onChange={(e) => setVariant(e.target.value)}
-              placeholder="e.g. paused-back-squat"
+              placeholder={tr("e.g. paused-back-squat")}
             />
           </label>
         </div>
         <button type="button" className="button small" onClick={addExercise}>
-          Add to catalog
+          {tr("Add to catalog")}
         </button>
       </details>
       <p className="muted">
-        Day 1 is your program start date, not necessarily Monday. Empty or
-        omitted days are rest days. Fixed weights are total external load. Rest
-        is in seconds.
+        {tr(
+          "Day 1 is your program start date, not necessarily Monday. Empty or omitted days are rest days. Fixed weights are total external load. Rest is in seconds.",
+        )}
       </p>
       {fields.map((field, wi) => {
         const w = watch(`weeks.${wi}`);
         return (
           <details className="card editor-week" key={field.id} open={wi === 0}>
             <summary>
-              Week {w.week} · {w.days.length} planned days
+              {tr("Week {{v0}} \u00B7 {{v1}} planned days", {
+                v0: w.week,
+                v1: w.days.length,
+              })}
             </summary>
             <div className="action-row">
               <label>
-                Week number
+                {tr("Week number") + " "}
                 <input
                   type="number"
                   min="1"
@@ -683,7 +711,7 @@ export function ProgramEditor({
                   })
                 }
               >
-                Duplicate week
+                {tr("Duplicate week")}
               </button>
               <button
                 type="button"
@@ -691,13 +719,16 @@ export function ProgramEditor({
                 disabled={fields.length === 1}
                 onClick={() => remove(wi)}
               >
-                Remove week
+                {tr("Remove week")}
               </button>
             </div>
             {w.days.map((_, di) => (
               <details key={di} className="day-detail" open={di === 0}>
                 <summary>
-                  Day {w.days[di].day} · {w.days[di].name}
+                  {tr("Day {{v0}} \u00B7 {{v1}}", {
+                    v0: w.days[di].day,
+                    v1: w.days[di].name,
+                  })}
                 </summary>
                 <DayEditor form={form} wi={wi} di={di} />
                 <button
@@ -710,7 +741,7 @@ export function ProgramEditor({
                     )
                   }
                 >
-                  Remove day
+                  {tr("Remove day")}
                 </button>
               </details>
             ))}
@@ -729,10 +760,10 @@ export function ProgramEditor({
                   ]);
               }}
             >
-              + Day
+              {tr("+ Day")}
             </button>
             <label>
-              Week notes
+              {tr("Week notes") + " "}
               <input {...register(`weeks.${wi}.notes`)} />
             </label>
           </details>
@@ -748,19 +779,19 @@ export function ProgramEditor({
           })
         }
       >
-        + Week
+        {tr("+ Week")}
       </button>
       {error && (
         <p className="form-error" role="alert">
-          {error}
+          {tr(error)}
         </p>
       )}
       <div className="editor-save action-row">
         <button className="button primary" disabled={saving} type="submit">
-          {saving ? "Saving…" : "Save program"}
+          {saving ? tr("Saving\u2026") : tr("Save program")}
         </button>
         <button className="text-button" type="button" onClick={onDone}>
-          Close editor
+          {tr("Close editor")}
         </button>
       </div>
     </form>

@@ -63,6 +63,7 @@ export function exerciseSearch(
   exercises: Exercise[],
   query: string,
   equipment = "all",
+  label: (exercise: Exercise) => string = (e) => e.name,
 ) {
   const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const extra: Record<string, string> = {
@@ -78,7 +79,7 @@ export function exerciseSearch(
         (info?.equipment ?? (bigFour.includes(e.id) ? "barbell" : null)) ===
           equipment) &&
       terms.every((t) =>
-        `${e.name} ${extra[e.id] ?? ""} ${info?.equipment ?? ""} ${info?.muscles.join(" ") ?? ""}`
+        `${e.name} ${label(e)} ${extra[e.id] ?? ""} ${info?.equipment ?? ""} ${info?.muscles.join(" ") ?? ""}`
           .toLowerCase()
           .includes(t),
       )

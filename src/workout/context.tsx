@@ -1,3 +1,4 @@
+import { applyLanguage, tr } from "../i18n/index";
 import {
   createContext,
   useContext,
@@ -11,7 +12,6 @@ import { useIsolation } from "../capture/useIsolation";
 import { builtInExercises } from "./schema";
 import { readCompanion, recoverRecordings } from "./repository";
 import { defaultSettings } from "./types";
-
 type Data = Awaited<ReturnType<typeof readCompanion>>;
 const empty: Data = {
   programs: [],
@@ -51,12 +51,18 @@ export function WorkoutProvider({ children }: { children: ReactNode }) {
       setError(`Offline files could not be prepared: ${String(error)}`);
     },
   });
+  useEffect(() => {
+    const changed = () => applyLanguage(data.settings.language ?? "auto");
+    window.addEventListener("languagechange", changed);
+    return () => window.removeEventListener("languagechange", changed);
+  }, [data.settings.language]);
   const active = data.workouts.some((w) => w.status === "active");
   const canUpdate = !loading && !active && !captureBusy;
   useIsolation(canUpdate);
   async function refresh() {
     const n = ++sequence.current;
     const next = await readCompanion();
+    applyLanguage(next.settings.language ?? "auto");
     if (n === sequence.current) setData(next);
   }
   async function act<T>(task: () => Promise<T>): Promise<T | undefined> {

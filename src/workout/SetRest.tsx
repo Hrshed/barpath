@@ -1,3 +1,4 @@
+import { tr } from "../i18n/index";
 import { useEffect, useState, useRef } from "react";
 import { beepRest } from "../components/RestTimer";
 import { Dialog } from "../components/Dialog";
@@ -61,31 +62,35 @@ export function SetRest({
     <>
       <div
         className={`set-rest ${active ? "counting" : ""}`}
-        aria-label={`Rest after set ${index + 1}`}
+        aria-label={tr("Rest after set {{v0}}", { v0: index + 1 })}
       >
         <div className="rest-line" />
         <div className="rest-actions">
           <button
             className="rest-adjust"
             style={{ visibility: active ? "visible" : "hidden" }}
-            aria-label={`Reduce rest after set ${index + 1} by 15 seconds`}
+            aria-label={tr("Reduce rest after set {{v0}} by 15 seconds", {
+              v0: index + 1,
+            })}
             onClick={() => adjust(-15)}
           >
             −15
           </button>
           <button
             className="rest-clock"
-            aria-label={`Edit rest after set ${index + 1}`}
+            aria-label={tr("Edit rest after set {{v0}}", { v0: index + 1 })}
             onClick={edit}
           >
             <span role={active ? "timer" : undefined}>
-              {active && seconds === 0 ? "✓" : restText(seconds)}
+              {active && seconds === 0 ? "\u2713" : restText(seconds)}
             </span>
           </button>
           <button
             className="rest-adjust"
             style={{ visibility: active ? "visible" : "hidden" }}
-            aria-label={`Increase rest after set ${index + 1} by 15 seconds`}
+            aria-label={tr("Increase rest after set {{v0}} by 15 seconds", {
+              v0: index + 1,
+            })}
             onClick={() => adjust(15)}
           >
             +15
@@ -95,7 +100,7 @@ export function SetRest({
         {active && (
           <button
             className="rest-skip"
-            aria-label={seconds ? "Skip rest" : "Dismiss rest"}
+            aria-label={seconds ? tr("Skip rest") : tr("Dismiss rest")}
             onClick={() =>
               void ctx.act(() =>
                 mutateWorkout(workout.id, (w) => ({
@@ -111,7 +116,7 @@ export function SetRest({
       </div>
       {editing && (
         <Dialog
-          title={active ? "Rest remaining" : "Rest duration"}
+          title={active ? tr("Rest remaining") : tr("Rest duration")}
           onClose={() => setEditing(false)}
         >
           <form
@@ -125,7 +130,7 @@ export function SetRest({
             }}
           >
             <label>
-              Seconds
+              {tr("Seconds") + " "}
               <input
                 autoFocus
                 inputMode="numeric"
@@ -162,10 +167,10 @@ export function SetRest({
                   )
                 }
               />{" "}
-              Sound
+              {tr("Sound") + " "}
             </label>
             <button className="button primary" type="submit">
-              Save rest
+              {tr("Save rest")}
             </button>
           </form>
         </Dialog>

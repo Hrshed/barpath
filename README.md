@@ -6,6 +6,14 @@ A personal, offline workout planner and training journal with a barbell velocity
 
 The companion supports multiweek plans, set logging, optional videos, history, graphs, and an explicit tested-1RM ledger. **Physical iPhone velocity accuracy and sustained frame rate have not been validated here.** The first hardware milestone is the calibration protocol below; a stable scan is a consistency check, not proof of absolute accuracy.
 
+## Languages and calendar continuity
+
+The interface supports German, Turkish, English and Simplified Chinese, offline. The primary device/browser language is used by default; unsupported primary languages fall back to English. Settings provides a persistent language override or Device default. Dates and weekdays use the chosen locale; stored IDs, numeric prescriptions, unit values and user-authored program text are not rewritten.
+
+Session groups and session emphasis are independent optional fields. The app no longer guesses a split from words in titles. Without explicit groups, Today shows weekly session completion. `trainingStyle` records the source's stated structure; `focus` is an explicitly defined session group and `emphasis` is a session priority. `rule.md` covers multiple structures without prescribing any one split.
+
+The month calendar joins completed logged training with a darker green chain, bridging rest days in a lighter shade only within the program's rolling seven-day rest allowance. No empty or active workout counts as completed training, and future sessions are never fabricated. A gap over the allowance breaks the chain.
+
 ## Flexible training hub
 
 Today shows only your current training week as a two-column grid. Push/Pull/Legs and other focuses have session quotas; variants stay separate (Push A, Push B). Follow the next suggested card or choose any unfinished session. Pick your current week with the program selector. Rest balance shows extra/fewer rest days against the suggested sequence without rescheduling workouts. The month calendar records completed training and lets you choose a training date. Existing program files remain supported; explicit `focus`, weekly `quota`, and `restDays` are optional additions to schema version 1.

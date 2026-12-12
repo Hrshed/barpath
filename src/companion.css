@@ -559,6 +559,11 @@ summary {
 .progress-chart {
   height: 330px;
   margin: 30px 0;
+  min-width: 0;
+  position: relative;
+}
+.progress-chart canvas {
+  max-width: 100%;
 }
 .table-scroll {
   overflow-x: auto;
@@ -1753,4 +1758,245 @@ summary {
 .previous-set {
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* Locale-safe intrinsic sizing, including Safari's native date controls. */
+.companion-shell,
+.companion-main,
+.companion-dialog,
+.card,
+.page-heading > div,
+.hub-toolbar > * {
+  min-inline-size: 0;
+}
+.companion-shell input,
+.companion-shell select,
+.companion-shell textarea,
+.companion-dialog input,
+.companion-dialog select,
+.companion-dialog textarea {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+input[type="date"] {
+  display: block;
+  inline-size: 100%;
+  min-width: 0;
+  max-width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  text-align: start;
+  min-height: 44px;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: start;
+  min-height: 1.3em;
+}
+input[type="date"]::-webkit-datetime-edit {
+  padding: 0;
+  min-width: 0;
+}
+.hub-toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  align-items: end;
+  gap: 12px;
+}
+.hub-toolbar label {
+  width: 100%;
+  margin-bottom: 0;
+}
+.hub-toolbar > button {
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.training-date-field {
+  width: 100%;
+  min-width: 0;
+}
+.month-calendar {
+  max-width: 100%;
+  padding: 20px;
+}
+.month-calendar .row-between {
+  min-width: 0;
+  gap: 8px;
+}
+.month-calendar h2 {
+  flex: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.month-calendar .row-between button {
+  min-width: 40px;
+}
+.calendar-grid {
+  gap: 4px 0;
+}
+.calendar-grid > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 10px;
+}
+.calendar-grid button {
+  min-width: 0;
+  width: 100%;
+  border-radius: 9px;
+  isolation: isolate;
+}
+.calendar-grid button.training-day {
+  background: #b2c992;
+  color: #284321;
+}
+.calendar-grid button.chain-training {
+  background: #648448;
+  color: #fffef4;
+  font-weight: 650;
+}
+.calendar-grid button.chain-rest {
+  background: #dce8ce;
+  color: #56733c;
+}
+.calendar-grid button.chain-before {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.calendar-grid button.chain-after {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.calendar-grid button:nth-child(7n + 1) {
+  border-top-left-radius: 9px;
+  border-bottom-left-radius: 9px;
+}
+.calendar-grid button:nth-child(7n) {
+  border-top-right-radius: 9px;
+  border-bottom-right-radius: 9px;
+}
+.calendar-grid button.selected {
+  box-shadow: inset 0 0 0 2px #a6c66d;
+}
+.calendar-grid button.chain-training.selected {
+  box-shadow: inset 0 0 0 2px #d5f778;
+}
+.calendar-grid button.outside {
+  opacity: 0.45;
+}
+.calendar-grid button i {
+  background: currentColor;
+}
+.chain-legend {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  font-size: 11px;
+  color: #798a65;
+  margin: 14px 0;
+}
+.chain-legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.chain-legend span:before {
+  content: "";
+  width: 12px;
+  height: 8px;
+  border-radius: 3px;
+  background: #648448;
+}
+.chain-legend .legend-rest:before {
+  background: #dce8ce;
+}
+.session-emphasis {
+  color: #7b896b;
+  font-size: 11px !important;
+}
+.session-tile,
+.session-tile h2,
+.one-rm-lifts strong,
+.exercise-results strong {
+  overflow-wrap: anywhere;
+}
+.exercise-capture-actions {
+  flex-shrink: 0;
+}
+.exercise-capture-actions button {
+  max-width: 70px;
+}
+.exercise-capture-actions button span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.companion-nav a {
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.action-row > * {
+  max-width: 100%;
+}
+.workout-topbar {
+  gap: 12px;
+}
+.workout-topbar .button {
+  max-width: 65%;
+}
+.routine-title {
+  min-width: 0;
+}
+.routine-title h1 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.routine-title button {
+  flex-shrink: 0;
+}
+@media (max-width: 380px) {
+  .companion-shell {
+    padding: 0 14px;
+  }
+  .companion-header {
+    gap: 7px;
+  }
+  .companion-header .wordmark {
+    font-size: 21px;
+  }
+  .local-state {
+    font-size: 8px;
+  }
+  .month-calendar {
+    padding: 14px;
+  }
+  .hub-toolbar {
+    gap: 8px;
+  }
+  .hub-toolbar label {
+    font-size: 11px;
+  }
+  .exercise-capture-actions button {
+    min-width: 36px;
+    width: 36px;
+  }
+  .exercise-capture-actions button span {
+    font-size: 7px;
+  }
+  .exercise-bubble > summary > span:last-child {
+    font-size: 9px;
+  }
+  .session-tile h2 {
+    font-size: 15px;
+  }
+  .set-input-row,
+  .set-table-header {
+    grid-template-columns:
+      18px minmax(44px, 1fr) minmax(0, 1fr) minmax(0, 0.8fr)
+      33px 18px;
+    gap: 3px;
+  }
 }
