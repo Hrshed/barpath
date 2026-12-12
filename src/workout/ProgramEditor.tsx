@@ -13,6 +13,7 @@ import {
   type Prescription,
   type Unit,
 } from "./schema";
+import { focusName } from "./rotation";
 import { fromKg, toKg } from "./logic";
 import type { Program } from "./types";
 import { useWorkout } from "./context";
@@ -274,6 +275,13 @@ function DayEditor({ form, wi, di }: { form: Form; wi: number; di: number }) {
   };
   return (
     <section className="editor-day">
+      <label>
+        Training focus (Push, Pull, Legs, Arms…)
+        <input
+          {...register(`${p}.focus`)}
+          placeholder="Inferred from workout name if blank"
+        />
+      </label>
       <div className="form-grid">
         <label>
           Program day
@@ -543,7 +551,18 @@ export function ProgramEditor({
     setError("");
     setSaving(true);
     try {
-      const parsed = parseProgram(value);
+      const normalized = structuredClone(value);
+      for (const w of normalized.weeks)
+        if (w.quota)
+          w.quota = Array.from(
+            new Set(w.days.filter((d) => d.blocks.length).map(focusName)),
+          ).map((focus) => ({
+            focus,
+            sessions: w.days.filter(
+              (d) => d.blocks.length && focusName(d) === focus,
+            ).length,
+          }));
+      const parsed = parseProgram(normalized);
       const saved = await act(() => putProgram(parsed, program));
       if (saved) onDone();
     } catch (e) {

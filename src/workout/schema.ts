@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { focusName } from "./rotation.ts";
 
 const note = z.string().max(8000).optional();
 const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
@@ -69,6 +70,7 @@ export const blockSchema = z.strictObject({
   notes: note,
 });
 export const daySchema = z.strictObject({
+  focus: z.string().trim().max(80).optional(),
   day: z.number().int().min(1).max(7),
   name: z.string().trim().min(1).max(160),
   blocks: z.array(blockSchema).max(40),
@@ -83,6 +85,16 @@ export const programSchema = z.strictObject({
     .array(
       z.strictObject({
         week: z.number().int().min(1).max(104),
+        quota: z
+          .array(
+            z.strictObject({
+              focus: z.string().trim().min(1).max(80),
+              sessions: z.number().int().min(1).max(7),
+            }),
+          )
+          .max(7)
+          .optional(),
+        restDays: z.number().int().min(0).max(7).optional(),
         days: z.array(daySchema).min(1).max(7),
         notes: note,
       }),
@@ -127,6 +139,22 @@ export function parseProgram(value: unknown): ProgramDocument {
     if (weeks.has(w.week))
       errors.push(`weeks.${wi}.week: duplicate week ${w.week}`);
     weeks.add(w.week);
+    if (w.quota) {
+      const counts = new Map<string, number>();
+      for (const day of w.days.filter((d) => d.blocks.length))
+        counts.set(focusName(day), (counts.get(focusName(day)) ?? 0) + 1);
+      const seen = new Set<string>();
+      for (const q of w.quota) {
+        const key = q.focus.trim().toLowerCase();
+        if (seen.has(key) || counts.get(key) !== q.sessions)
+          errors.push(
+            `weeks.${wi}.quota: each focus quota must match its training session slots`,
+          );
+        seen.add(key);
+      }
+      if (Array.from(counts.keys()).some((key) => !seen.has(key)))
+        errors.push(`weeks.${wi}.quota: include every training focus`);
+    }
     const days = new Set<number>();
     w.days.forEach((d, di) => {
       const prefix = `weeks.${wi}.days.${di}`;

@@ -74,6 +74,11 @@ test("graphical planner creates and edits multiweek supersets and exports a vali
     page.getByRole("heading", { name: "My gym block" }),
   ).toBeVisible();
   await page.getByRole("button", { name: "View targets" }).click();
+  await page
+    .getByRole("dialog")
+    .locator(".preview-week summary")
+    .first()
+    .click();
   await expect(page.getByRole("dialog")).toContainText("SUPERSET");
   await expect(page.getByRole("dialog")).toContainText("Week 2");
   await page.getByRole("button", { name: "Close dialog" }).click();
@@ -390,4 +395,110 @@ test("saves a native encoded video locally, replays after reload, and deletes vi
       .nth(1)
       .getByRole("button", { name: "Undo completion of set 2" }),
   ).toBeVisible();
+});
+
+test("compact focus quotas, free session order, calendar and grouped sets", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 402, height: 874 });
+  await open(page);
+  const p = blankProgram();
+  const template = structuredClone(p.weeks[0].days[0]);
+  p.weeks[0].days = [
+    "Push A",
+    "Pull A",
+    "Legs A",
+    "Push B",
+    "Pull B",
+    "Legs B",
+  ].map((name, i) => ({
+    ...structuredClone(template),
+    day: i + 1,
+    name,
+    focus: name.split(" ")[0],
+    blocks: template.blocks.map((b) => ({
+      ...structuredClone(b),
+      exercises: b.exercises.map((e) => ({
+        ...e,
+        sets: e.sets.map((s) => ({
+          ...s,
+          load: { kind: "fixed" as const, weight: 40 },
+        })),
+      })),
+    })),
+  }));
+  p.weeks[0].quota = [
+    { focus: "Push", sessions: 2 },
+    { focus: "Pull", sessions: 2 },
+    { focus: "Legs", sessions: 2 },
+  ];
+  p.weeks.push({ ...structuredClone(p.weeks[0]), week: 2 });
+  await importProgram(page, p);
+  await page.getByRole("button", { name: "Activate", exact: true }).click();
+  await page
+    .getByRole("button", { name: /Activate My training block/ })
+    .click();
+  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await expect(page.locator(".session-tile")).toHaveCount(6);
+  await expect(page.locator(".quota-strip")).toContainText("Push 0/2");
+  expect(
+    await page
+      .locator(".week-hub")
+      .evaluate(
+        (el) => getComputedStyle(el).gridTemplateColumns.split(" ").length,
+      ),
+  ).toBe(2);
+  await page.screenshot({
+    path: "test-results/week-hub-mobile.png",
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: /Calendar ·/ }).click();
+  await expect(
+    page.getByRole("region", { name: "Training calendar" }),
+  ).toBeVisible();
+  await expect(page.locator(".calendar-grid button")).toHaveCount(42);
+  await page
+    .locator(".session-tile")
+    .filter({ hasText: "Pull B" })
+    .getByRole("button", { name: "Start workout →" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Pull B", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator(".exercise-bubble")).toHaveCount(1);
+  await expect(page.locator(".exercise-bubble .set-tick")).toHaveCount(3);
+  await page
+    .getByRole("button", { name: "Complete set 1", exact: true })
+    .click();
+  await expect(
+    page.locator(".exercise-bubble").getByRole("timer"),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Velocity", exact: true }).click();
+  await expect(
+    page.getByRole("link", { name: "Today", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Pull B", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Finish workout", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Save & finish" }).click();
+  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await expect(page.locator(".quota-strip")).toContainText("Pull 1/2");
+  await expect(
+    page.locator(".session-tile").filter({ hasText: "Push A" }),
+  ).toContainText("UP NEXT");
+  await page.getByRole("combobox", { name: "Program week" }).selectOption("2");
+  await expect(page.locator(".quota-strip")).toContainText("Pull 0/2");
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    )
+    .toBe(true);
+  await page.screenshot({
+    path: "test-results/flexible-today-mobile.png",
+    fullPage: true,
+  });
 });

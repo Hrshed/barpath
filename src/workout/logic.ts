@@ -271,6 +271,7 @@ export function tickSet(
       (x) => x.block === s.block && x.round === s.round,
     );
     if (!s.superset || round.every((x) => x.status === "completed")) {
+      w.restSetId = s.id;
       w.restStartedAt = now;
       w.restDeadline = now + s.restSeconds * 1000;
       w.restLabel = s.superset ? "Superset round" : s.exercise.name;

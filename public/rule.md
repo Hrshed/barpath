@@ -15,6 +15,14 @@ The program is a prescription, not training history. Never put recordings, actua
 - Ask for essential ambiguous information (units, exercise identity, the meaning of a percentage or a day sequence). If the source omits an optional load, RPE, or rest, use the explicit unspecified/null forms below. Put unresolved nonessential details in notes prefixed `REVIEW:`. Do not pretend unsupported concepts are represented exactly.
 - Tempo, pauses, equipment, unilateral instructions, progression rules, deload conditions, drop sets, circuits beyond ordinary supersets, distance/time targets, and other unsupported concepts belong in the closest relevant `notes`, with `REVIEW:` when manual interpretation is needed. The app does not execute conditional progression or time/distance prescriptions. Ask before inventing a rep target when none exists.
 
+## Flexible training weeks and focus quotas
+
+A week is a training rotation, not fixed weekdays. Today shows only the selected program week as compact session cards, in suggested order. Users can start any unfinished session, take extra rest, and choose their current program week without moving calendar appointments. Calendar dates record when they trained; they do not expire prescriptions.
+
+Give every training day an optional `focus` such as `Push`, `Pull`, `Legs`, `Arms`, or `Full body`. Keep session variants in `name` (e.g. `Push A`, `Push B`) and use the same focus for their weekly quota. If omitted, the app infers common focus names from the day name; explicit focus is best for translated programs. Day numbers describe suggested order, including suggested rest gaps, not required weekdays.
+
+A week may specify `quota: [{"focus":"Push","sessions":2},{"focus":"Pull","sessions":2},{"focus":"Legs","sessions":2}]` and `restDays: 1`. Expand the six actual sessions in `days` with their own prescriptions and matching focus labels. Quotas must match those session slots; do not discard variants or create targets with no corresponding workouts. Without explicit quota, counts are inferred from training day focuses. Without `restDays`, suggested rest is seven minus the number of training sessions. Rest balance is an informational signed day count; it does not rewrite the program.
+
 ## Object structure
 
 Top level, required:
@@ -32,7 +40,7 @@ Top level, required:
 Optional top-level strings: `notes`, `source` (a source title or URL, not a directive). Exercise definitions may also have `notes`.
 
 - `weeks`: 1–104 entries. `week` is a unique integer 1–104. Gaps remain gaps; the app does not compact week numbers. Expand repeated weeks explicitly, preserving changes and deloads.
-- Each week has `days` (1–7 entries); each `day` is a unique integer 1–7 within that week, with `name`, `blocks`, and optional `notes`. Day numbers are offsets from the activation date: day 1 is the program start day, not automatically Monday. If weekday alignment matters, document the intended start weekday in notes and tell the user when activating. Do not invent dates. Empty `blocks` or an omitted day means rest. An explicit rest day is valid.
+- Each week has `days` (1–7 entries); each `day` is a unique integer 1–7 within that week, with `name`, `blocks`, and optional `notes`. Day numbers express suggested session/rest order. They are not mandatory calendar dates. Do not invent dates. Empty `blocks` or an omitted day means rest. An explicit rest day is valid.
 - Blocks execute in array order. A straight block has `kind: "straight"`, exactly one exercise entry, optional `name` and `notes`. A superset has `kind: "superset"`, at least two exercise entries, optional `name`, `notes`, and `roundRestSeconds` (integer 0–3600 or null). Supersets alternate first sets of each exercise, then second sets, etc. Rest starts after every exercise present in that round is completed. Unequal set counts are supported; preserve them deliberately. Within a superset, `roundRestSeconds` governs rest, not the individual set's rest field.
 - Each block exercise entry is `{ "exerciseId": "declared-id", "sets": [...], "notes": "optional" }`. `sets` must contain 1–100 prescriptions. The same exercise may appear in different blocks. Do not collapse set-specific loads or rep changes.
 

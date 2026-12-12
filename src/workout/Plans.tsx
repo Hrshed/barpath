@@ -288,7 +288,11 @@ function ProgramPreview({ document: p }: { document: ProgramDocument }) {
       {p.notes && <p className="preserve-lines">{p.notes}</p>}
       {p.source && <p className="muted">Source: {p.source}</p>}
       {p.weeks.map((w) => (
-        <section key={w.week}>
+        <details key={w.week} className="preview-week">
+          <summary>
+            Week {w.week} · {w.days.filter((d) => d.blocks.length).length}{" "}
+            sessions
+          </summary>
           <h3>Week {w.week}</h3>
           {w.notes && <p>{w.notes}</p>}
           {w.days.map((d) => (
@@ -345,7 +349,7 @@ function ProgramPreview({ document: p }: { document: ProgramDocument }) {
               ))}
             </div>
           ))}
-        </section>
+        </details>
       ))}
     </div>
   );

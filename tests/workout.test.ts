@@ -475,3 +475,14 @@ describe("durable workout lifecycle", () => {
     await expect(putProgram(conflicting)).rejects.toThrow("distinct ID");
   });
 });
+
+it("recognizes focus quotas and rejects targets without corresponding sessions", () => {
+  const p = blankProgram();
+  const day = p.weeks[0].days[0];
+  day.name = "Push A";
+  day.focus = "Push";
+  p.weeks[0].quota = [{ focus: "push", sessions: 1 }];
+  expect(parseProgram(p).weeks[0].quota?.[0].sessions).toBe(1);
+  p.weeks[0].quota[0].sessions = 2;
+  expect(() => parseProgram(p)).toThrow("session slots");
+});

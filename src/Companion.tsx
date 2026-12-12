@@ -16,6 +16,25 @@ import App from "./App";
 import { appUrl } from "./urls";
 import "./styles.css";
 import "./companion.css";
+function Navigation() {
+  return (
+    <nav className="companion-nav" aria-label="Main navigation">
+      {[
+        ["/", "Today", "◷"],
+        ["/plans", "Plans", "▤"],
+        ["/history", "History", "↺"],
+        ["/progress", "Progress", "↗"],
+        ["/settings", "Settings", "⚙"],
+        ["/measure", "Velocity", "◎"],
+      ].map(([path, label, icon]) => (
+        <NavLink key={path} to={path} end={path === "/"}>
+          <span aria-hidden="true">{icon}</span>
+          {label}
+        </NavLink>
+      ))}
+    </nav>
+  );
+}
 function Shell() {
   const ctx = useWorkout(),
     location = useLocation(),
@@ -25,17 +44,10 @@ function Shell() {
       {measure ? (
         <>
           <div className="lab-back">
-            <Link
-              to="/"
-              onClick={(e) => {
-                if (ctx.captureBusy) e.preventDefault();
-              }}
-              aria-disabled={ctx.captureBusy}
-            >
-              ← Workout companion
-            </Link>
+            <Link to="/">← Workout companion</Link>
           </div>
           <App />
+          <Navigation />
         </>
       ) : (
         <div className="companion-shell">
@@ -49,20 +61,7 @@ function Shell() {
               {ctx.offlineReady ? "Ready offline" : "Preparing offline files…"}
             </span>
           </header>
-          <nav className="companion-nav" aria-label="Main navigation">
-            {[
-              ["/", "Today", "◷"],
-              ["/plans", "Plans", "▤"],
-              ["/history", "History", "↺"],
-              ["/progress", "Progress", "↗"],
-              ["/settings", "Settings", "⚙"],
-            ].map(([path, label, icon]) => (
-              <NavLink key={path} to={path} end={path === "/"}>
-                <span aria-hidden="true">{icon}</span>
-                {label}
-              </NavLink>
-            ))}
-          </nav>
+          <Navigation />
           <main className="companion-main">
             {location.pathname !== "/" &&
               ctx.workouts.some((w) => w.status === "active") && (

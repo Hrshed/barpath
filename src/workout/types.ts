@@ -25,6 +25,8 @@ export interface Program {
   startDate: string | null;
   active: boolean;
   moves: Record<string, string>;
+  currentWeek?: number;
+  weekStartedAt?: string;
 }
 export interface OneRmAttempt {
   id: string;
@@ -85,6 +87,7 @@ export interface Workout {
   week: number;
   day: number;
   scheduledDate: string;
+  trainingDate?: string;
   startedAt: string;
   finishedAt: string | null;
   status: "active" | "finished";
@@ -93,6 +96,7 @@ export interface Workout {
   restDeadline: number | null;
   restStartedAt: number | null;
   restLabel: string;
+  restSetId?: string;
   notes: string;
 }
 export interface Recording {

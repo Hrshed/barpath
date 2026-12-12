@@ -2,14 +2,11 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useWorkout } from "./context";
 import {
-  addDays,
   createWorkout,
-  dateKey,
   fromKg,
   numberText,
   repTarget,
   rpeTarget,
-  schedule,
   toKg,
   workoutTotals,
 } from "./logic";
@@ -21,12 +18,13 @@ import {
   mutateWorkout,
   patchSet,
   putSettings,
-  rescheduleDay,
 } from "./repository";
 import type { ScheduleDay, SetLog, Workout } from "./types";
 import { Dialog } from "../components/Dialog";
 import { RestTimer, primeRestAudio } from "../components/RestTimer";
 import { CapturePanel } from "./CapturePanel";
+import { database } from "../storage";
+import { TrainingHub } from "./TrainingHub";
 import { SetCaptures } from "./WorkoutDetail";
 
 export function Today() {
@@ -34,23 +32,17 @@ export function Today() {
     navigate = useNavigate(),
     [cancel, setCancel] = useState(false),
     [finishing, setFinishing] = useState(false),
-    [capture, setCapture] = useState<string | null>(null),
-    [move, setMove] = useState<ScheduleDay | null>(null),
-    [moveDate, setMoveDate] = useState(dateKey()),
-    [selectedDate, setSelectedDate] = useState(dateKey());
+    [capture, setCapture] = useState<string | null>(null);
   const active = ctx.workouts.find((w) => w.status === "active"),
-    program = ctx.programs.find((p) => p.active),
-    calendar = program ? schedule(program) : [],
-    today = dateKey(),
     totals = active ? workoutTotals(active) : null;
   async function start(d: ScheduleDay) {
     const day = d.program.document.weeks
       .find((w) => w.week === d.week)!
       .days.find((x) => x.day === d.day);
     if (!day) return;
-    await ctx.act(() =>
-      beginWorkout(
-        createWorkout(
+    await ctx.act(async () => {
+      const saved = await beginWorkout({
+        ...createWorkout(
           d.program,
           d.week,
           day,
@@ -58,8 +50,18 @@ export function Today() {
           ctx.settings,
           d.date,
         ),
-      ),
-    );
+        trainingDate: d.date,
+      });
+      const db = await database();
+      const fresh = await db.get("programs", d.program.id);
+      if (fresh && fresh.currentWeek !== d.week)
+        await db.put("programs", {
+          ...fresh,
+          currentWeek: d.week,
+          weekStartedAt: d.date,
+        });
+      return saved;
+    });
   }
   if (active)
     return (
@@ -76,37 +78,79 @@ export function Today() {
             {totals!.sets} completed work sets
           </span>
         </div>
-        <RestTimer
-          workout={active}
-          sound={ctx.settings.restSound}
-          onChange={(deadline) =>
-            void ctx.act(() =>
-              mutateWorkout(active.id, (w) => ({
-                ...w,
-                restDeadline: deadline,
-              })),
-            )
-          }
-          onToggleSound={() =>
-            void ctx.act(() =>
-              putSettings({
-                ...ctx.settings,
-                restSound: !ctx.settings.restSound,
-              }),
-            )
-          }
-        />
-        {active.notes && <p className="card preserve-lines">{active.notes}</p>}
-        <div className="set-list">
-          {active.sets.map((s, i) => (
-            <SetCard
-              key={s.id}
-              workout={active}
-              set={s}
-              index={i}
-              onCapture={() => setCapture(s.id)}
-            />
-          ))}
+        {active.notes && (
+          <details className="card">
+            <summary>Workout instructions</summary>
+            <p className="preserve-lines">{active.notes}</p>
+          </details>
+        )}
+        <div className="set-list grouped-sets">
+          {Array.from(new Set(active.sets.map((s) => s.block))).map((block) => {
+            const rows = active.sets.filter((s) => s.block === block);
+            const next = active.sets.find((s) => s.status === "pending");
+            const names = Array.from(
+              new Set(rows.map((s) => s.exercise.name)),
+            ).join(" + ");
+            return (
+              <details
+                className="card exercise-bubble"
+                key={block}
+                open={
+                  next?.block === block ||
+                  (!!active.restDeadline &&
+                    rows.some((s) => s.id === active.restSetId))
+                }
+              >
+                <summary>
+                  <strong>{names}</strong>
+                  <span>
+                    {rows.filter((s) => s.status === "completed").length}/
+                    {rows.length} ✓
+                  </span>
+                </summary>
+                {rows.map((s) => (
+                  <div key={s.id}>
+                    <SetCard
+                      compact
+                      workout={active}
+                      set={s}
+                      index={active.sets.indexOf(s)}
+                      onCapture={() => setCapture(s.id)}
+                    />
+                    {active.restDeadline && active.restSetId === s.id ? (
+                      <RestTimer
+                        workout={active}
+                        sound={ctx.settings.restSound}
+                        onChange={(deadline) =>
+                          void ctx.act(() =>
+                            mutateWorkout(active.id, (w) => ({
+                              ...w,
+                              restDeadline: deadline,
+                            })),
+                          )
+                        }
+                        onToggleSound={() =>
+                          void ctx.act(() =>
+                            putSettings({
+                              ...ctx.settings,
+                              restSound: !ctx.settings.restSound,
+                            }),
+                          )
+                        }
+                      />
+                    ) : (
+                      <div className="rest-divider">
+                        <span>
+                          {s.superset ? "Round rest" : "Rest"} · {s.restSeconds}
+                          s
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </details>
+            );
+          })}
         </div>
         <label className="card">
           Workout notes
@@ -214,259 +258,23 @@ export function Today() {
         )}
       </>
     );
-  const shown = calendar.filter((d) => d.date === selectedDate),
-    missed = calendar.filter(
-      (d) =>
-        !d.rest &&
-        d.date < today &&
-        !ctx.workouts.some(
-          (w) =>
-            w.programId === d.program.id &&
-            w.week === d.week &&
-            w.day === d.day &&
-            w.scheduledDate === d.date &&
-            w.status === "finished",
-        ),
-    );
-  return (
-    <>
-      <div className="page-heading">
-        <div>
-          <p className="eyebrow">
-            {new Date()
-              .toLocaleDateString(undefined, {
-                weekday: "long",
-                month: "long",
-                day: "numeric",
-              })
-              .toUpperCase()}
-          </p>
-          <h1>Today’s training</h1>
-          <p>
-            {program
-              ? program.document.name
-              : "A little structure. A lot of progress."}
-          </p>
-        </div>
-        <Link className="button small" to="/measure">
-          Velocity tool ↗
-        </Link>
-      </div>
-      {!program ? (
-        <div className="empty-state">
-          <h2>Give your training a home.</h2>
-          <p>
-            Create a program, then activate it to put your sessions on the
-            calendar.
-          </p>
-          <Link className="button primary" to="/plans">
-            Build your plan →
-          </Link>
-        </div>
-      ) : (
-        <>
-          <div className="calendar-controls">
-            <button
-              className="text-button"
-              aria-label="Previous day"
-              onClick={() => setSelectedDate(addDays(selectedDate, -1))}
-            >
-              ←
-            </button>
-            <label>
-              Training date
-              <input
-                type="date"
-                value={selectedDate}
-                onChange={(e) => setSelectedDate(e.target.value)}
-              />
-            </label>
-            <button
-              className="text-button"
-              aria-label="Next day"
-              onClick={() => setSelectedDate(addDays(selectedDate, 1))}
-            >
-              →
-            </button>
-            <button
-              className="text-button"
-              onClick={() => setSelectedDate(today)}
-            >
-              Today
-            </button>
-          </div>
-          {!shown.length && (
-            <div className="card">
-              <h2>No training scheduled</h2>
-              <p>Choose another date or update your program.</p>
-            </div>
-          )}
-          {shown.map((d) => {
-            const done = ctx.workouts.find(
-              (w) =>
-                w.status === "finished" &&
-                w.programId === d.program.id &&
-                w.week === d.week &&
-                w.day === d.day &&
-                w.scheduledDate === d.date,
-            );
-            return (
-              <article
-                className="card scheduled-workout"
-                key={`${d.week}:${d.day}`}
-              >
-                <p className="eyebrow">
-                  WEEK {d.week} · DAY {d.day}
-                </p>
-                <h2>{d.name}</h2>
-                {d.rest ? (
-                  <p>Time to recover.</p>
-                ) : (
-                  <>
-                    <p>
-                      {d.program.document.weeks
-                        .find((w) => w.week === d.week)!
-                        .days.find((x) => x.day === d.day)!
-                        .blocks.map((b) =>
-                          b.exercises
-                            .map(
-                              (e) =>
-                                d.program.document.exercises.find(
-                                  (x) => x.id === e.exerciseId,
-                                )!.name,
-                            )
-                            .join(" + "),
-                        )
-                        .join(" · ")}
-                    </p>
-                    <div className="action-row">
-                      {done ? (
-                        <Link
-                          className="button small"
-                          to={`/history/${done.id}`}
-                        >
-                          View completed workout ✓
-                        </Link>
-                      ) : (
-                        <button
-                          className="button primary"
-                          onClick={() => void start(d)}
-                        >
-                          Start workout →
-                        </button>
-                      )}
-                      <button
-                        className="text-button"
-                        onClick={() => {
-                          setMove(d);
-                          setMoveDate(d.date);
-                        }}
-                      >
-                        Reschedule
-                      </button>
-                    </div>
-                  </>
-                )}
-              </article>
-            );
-          })}
-          {missed.length > 0 && (
-            <details className="card">
-              <summary>Earlier unfinished workouts ({missed.length})</summary>
-              {missed.map((d) => (
-                <div className="schedule-row" key={`${d.week}:${d.day}`}>
-                  <div>
-                    <strong>{d.name}</strong>
-                    <p className="muted">
-                      {d.date} · W{d.week} D{d.day}
-                    </p>
-                  </div>
-                  <div className="action-row">
-                    <button
-                      className="button small"
-                      onClick={() => void start(d)}
-                    >
-                      Start
-                    </button>
-                    <button
-                      className="text-button"
-                      onClick={() => {
-                        setMove(d);
-                        setMoveDate(today);
-                      }}
-                    >
-                      Move
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </details>
-          )}
-          <details className="card">
-            <summary>Full program calendar</summary>
-            {calendar.map((d) => (
-              <button
-                className="calendar-day"
-                key={`${d.week}:${d.day}`}
-                onClick={() => setSelectedDate(d.date)}
-              >
-                <span>
-                  {d.date} · W{d.week} D{d.day}
-                </span>
-                <strong>{d.name}</strong>
-              </button>
-            ))}
-          </details>
-        </>
-      )}
-      {move && (
-        <Dialog title="Reschedule workout" onClose={() => setMove(null)}>
-          <p>
-            {move.name} · Week {move.week}, day {move.day}
-          </p>
-          <label>
-            New date
-            <input
-              type="date"
-              value={moveDate}
-              onChange={(e) => setMoveDate(e.target.value)}
-            />
-          </label>
-          <button
-            className="button primary"
-            onClick={() =>
-              void ctx.act(async () => {
-                await rescheduleDay(
-                  move.program.id,
-                  move.week,
-                  move.day,
-                  moveDate,
-                );
-                setSelectedDate(moveDate);
-                setMove(null);
-                return true;
-              })
-            }
-          >
-            Move workout
-          </button>
-        </Dialog>
-      )}
-    </>
-  );
+  return <TrainingHub onStart={start} />;
 }
+
 export function SetCard({
   workout,
   set: s,
   index,
   onCapture,
   readOnly = false,
+  compact = false,
 }: {
   workout: Workout;
   set: SetLog;
   index: number;
   onCapture?: () => void;
   readOnly?: boolean;
+  compact?: boolean;
 }) {
   const ctx = useWorkout(),
     [saving, setSaving] = useState(false),
@@ -530,7 +338,7 @@ export function SetCard({
   const estimated = s.stats.estimatedRpe;
   return (
     <article
-      className={`card set-card ${s.status === "completed" ? "completed" : ""}`}
+      className={`${compact ? "compact-set" : "card"} set-card ${s.status === "completed" ? "completed" : ""}`}
     >
       <div className="row-between">
         <div>
@@ -541,7 +349,7 @@ export function SetCard({
             · {s.prescription.kind.toUpperCase()}
             {s.status === "skipped" ? " · SKIPPED" : ""}
           </p>
-          <h2>{s.exercise.name}</h2>
+          {(!compact || s.superset) && <h2>{s.exercise.name}</h2>}
         </div>
         {!readOnly && (
           <button

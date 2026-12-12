@@ -136,6 +136,8 @@ export default function App() {
     }
     return () => {
       disposed = true;
+      if (engine.current?.phase === "lifting")
+        engine.current.stopSet("Returned to the workout menu.");
       engine.current?.close();
       void wakeLock.current?.release();
     };

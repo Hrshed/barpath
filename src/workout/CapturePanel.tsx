@@ -56,8 +56,9 @@ export function CapturePanel({
     closing = useRef(false),
     starting = useRef(false),
     mounted = useRef(true);
+  const [videoOnly, setVideoOnly] = useState(false);
   const selected = workout.sets.find((s) => s.id === setId)!,
-    velocity = !!selected.exercise.velocityLift;
+    velocity = !!selected.exercise.velocityLift && !videoOnly;
   const [aspect, setAspect] = useState("3 / 4");
   const [failedCapture, setFailedCapture] = useState<{
     session: Session;
@@ -446,31 +447,69 @@ export function CapturePanel({
           ? "Use the main rear camera in portrait. Trace the plate face, tap its sleeve centre, then scan it with a small sideways movement. Settle the phone before lifting."
           : "Video only for this exercise. Enter reps and load in the set log."}
       </p>
-      <div className="workout-viewfinder" style={{ aspectRatio: aspect }}>
-        <video
-          ref={video}
-          onLoadedMetadata={(e) => {
-            const v = e.currentTarget;
-            if (v.videoWidth && v.videoHeight)
-              setAspect(`${v.videoWidth} / ${v.videoHeight}`);
-          }}
-          playsInline
-          muted
-          autoPlay
-          aria-label="Live camera"
-        />
-        <canvas
-          ref={canvas}
-          onPointerDown={point}
-          aria-label="Plate selection"
-        />
-        {phase === "lifting" && (
-          <div className="capture-readout">
-            {velocity
-              ? `${numberText(speed, 2)} m/s · ${reps} reps`
-              : "● Recording"}
-          </div>
+      <div
+        className={`camera-layout ${selected.exercise.velocityLift ? "with-tools" : ""}`}
+      >
+        {selected.exercise.velocityLift && (
+          <aside className="capture-mode-tools" aria-label="Camera tools">
+            <button
+              className={`button small ${!videoOnly ? "primary" : ""}`}
+              aria-pressed={!videoOnly}
+              disabled={inFlight || phase === "starting"}
+              onClick={() => {
+                engine.current?.close();
+                engine.current = null;
+                stream.current?.getTracks().forEach((t) => t.stop());
+                stream.current = null;
+                setVideoOnly(false);
+                setPhase("idle");
+              }}
+            >
+              ◎ Velocity
+            </button>
+            <button
+              className={`button small ${videoOnly ? "primary" : ""}`}
+              aria-pressed={videoOnly}
+              disabled={inFlight || phase === "starting"}
+              onClick={() => {
+                engine.current?.close();
+                engine.current = null;
+                stream.current?.getTracks().forEach((t) => t.stop());
+                stream.current = null;
+                setVideoOnly(true);
+                setPhase("idle");
+              }}
+            >
+              ▻ Video only
+            </button>
+          </aside>
         )}
+        <div className="workout-viewfinder" style={{ aspectRatio: aspect }}>
+          <video
+            ref={video}
+            onLoadedMetadata={(e) => {
+              const v = e.currentTarget;
+              if (v.videoWidth && v.videoHeight)
+                setAspect(`${v.videoWidth} / ${v.videoHeight}`);
+            }}
+            playsInline
+            muted
+            autoPlay
+            aria-label="Live camera"
+          />
+          <canvas
+            ref={canvas}
+            onPointerDown={point}
+            aria-label="Plate selection"
+          />
+          {phase === "lifting" && (
+            <div className="capture-readout">
+              {velocity
+                ? `${numberText(speed, 2)} m/s · ${reps} reps`
+                : "● Recording"}
+            </div>
+          )}
+        </div>
       </div>
       <p className="capture-instructions">
         {phase === "outline"
