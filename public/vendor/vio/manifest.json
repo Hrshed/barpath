@@ -1,0 +1,76 @@
+{
+  "sourceRevision": "db298b37d7971f6b5627390a646efebaee155672",
+  "distribution": "https://rsasaki0109.github.io/visloc-rs/slam/",
+  "files": {
+    "worker.js": {
+      "sha256": "f591549970d50508d3ada320d0cc36372f2a6c0bcccdfd71b66194b04c2f0d6c",
+      "bytes": 10717,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/bindings/wasm/web/worker.js"
+    },
+    "profiles.js": {
+      "sha256": "93cea3dcfc361b9b628685cac59c9b676b98992a352d90edea1203f3dfaa6602",
+      "bytes": 9351,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/bindings/wasm/web/profiles.js"
+    },
+    "LICENSE-MIT": {
+      "sha256": "74d6f0f80f45933d9c56a494ee52210586245ff834bc33c22c75c22bbca91314",
+      "bytes": 1079,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/LICENSE-MIT"
+    },
+    "LICENSE-APACHE": {
+      "sha256": "82a818873ae0b8822b63bcb70120deb24a0ab0af6cab00b67e0005237ee05027",
+      "bytes": 9074,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/LICENSE-APACHE"
+    },
+    "NOTICE-basalt.txt": {
+      "sha256": "8a5fc2f9884fb4b39eaed719da407b772993a8e6ecc5ce77463b2200ed0cdbef",
+      "bytes": 10949,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/pipelines/basalt/NOTICE"
+    },
+    "LICENSE-basalt": {
+      "sha256": "8abbeeb535841bbf306a006b54b5829974156abd98a68f6398558db43a51dd0c",
+      "bytes": 1537,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/configs/basalt/tumvi/LICENSE.basalt"
+    },
+    "source/Cargo.lock": {
+      "sha256": "b6391c70a7a863904e87f18a83bfc78099fc4dfdabe2fc2b00654dd21f9e280d",
+      "bytes": 41023,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/bindings/wasm/Cargo.lock"
+    },
+    "source/README.md": {
+      "sha256": "989005b1283201d425bab625cbdacd157ae2a170fc720a5821b6166106105db4",
+      "bytes": 35315,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/bindings/wasm/README.md"
+    },
+    "source/app.js": {
+      "sha256": "98f96cf520f550175411d3a4067f7cd9bc79e27b54a96718679d3d5c32e57a5c",
+      "bytes": 76514,
+      "url": "https://raw.githubusercontent.com/rsasaki0109/visloc-rs/db298b37d7971f6b5627390a646efebaee155672/bindings/wasm/web/app.js"
+    },
+    "pkg/visloc_wasm.js": {
+      "sha256": "691c4a9dd226fc96129afa5cccef6d1a057fce080ba4290bcfa34ccb6b7b4c45",
+      "bytes": 51045,
+      "url": "https://rsasaki0109.github.io/visloc-rs/slam/pkg/visloc_wasm.js"
+    },
+    "pkg/visloc_wasm_bg.wasm": {
+      "sha256": "d52787ed354d61a14ab9e65a8e6d2d94aaaf508523e4d8954feb9ec3cf489ad5",
+      "bytes": 2624478,
+      "url": "https://rsasaki0109.github.io/visloc-rs/slam/pkg/visloc_wasm_bg.wasm"
+    },
+    "pkg-mt/visloc_wasm.js": {
+      "sha256": "f9dc228d6cb9f7420629b2c757c836e126f042e128ae8ece7f68a6e5272cf20f",
+      "bytes": 61916,
+      "url": "https://rsasaki0109.github.io/visloc-rs/slam/pkg-mt/visloc_wasm.js"
+    },
+    "pkg-mt/visloc_wasm_bg.wasm": {
+      "sha256": "61e3de276578a7fb19cba8334c93f23a42ec724b0fcf61b9bd017273f9dad646",
+      "bytes": 3016133,
+      "url": "https://rsasaki0109.github.io/visloc-rs/slam/pkg-mt/visloc_wasm_bg.wasm"
+    },
+    "pkg-mt/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.js": {
+      "sha256": "1f22075552e1ccfd3378db3c71eaa5b33f035f90dfd0c0de668490133c23c456",
+      "bytes": 4561,
+      "url": "https://rsasaki0109.github.io/visloc-rs/slam/pkg-mt/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.js"
+    }
+  }
+}

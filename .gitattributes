@@ -1,0 +1,2 @@
+# Preserve the exact bytes covered by upstream checksum pins.
+public/vendor/** -text

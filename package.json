@@ -1,0 +1,57 @@
+{
+  "name": "barpath",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "vendor:verify": "python3 scripts/vendor.py --verify",
+    "vendor:download": "python3 scripts/vendor.py",
+    "icons": "node scripts/icons.mjs",
+    "format": "prettier --write src tests vite.config.ts vitest.config.ts playwright.config.ts tsconfig.json package.json index.html",
+    "prebuild": "node scripts/legal.mjs",
+    "test:pages": "BASE_PATH=/barpath/ npm run build && PAGES_TEST=1 BASE_PATH=/barpath/ playwright test"
+  },
+  "dependencies": {
+    "@techstark/opencv-js": "^4.12.0-release.1",
+    "chart.js": "^4.5.1",
+    "idb": "^8.0.3",
+    "ml-matrix": "^6.12.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "workbox-core": "^7.4.1",
+    "workbox-precaching": "^7.4.1",
+    "workbox-routing": "^7.4.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.1",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.2.2",
+    "vite-plugin-pwa": "^1.2.0",
+    "vitest": "^4.0.15"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "workbox-build": {
+      "glob": "^15.0.3"
+    }
+  },
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hrshed/barpath.git"
+  },
+  "homepage": "https://hrshed.github.io/barpath/"
+}
