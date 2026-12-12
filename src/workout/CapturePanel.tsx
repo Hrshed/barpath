@@ -20,10 +20,12 @@ import { download } from "../storage";
 export function CapturePanel({
   workout,
   initialSet,
+  initialMode = "velocity",
   onClose,
 }: {
   workout: Workout;
   initialSet: string;
+  initialMode?: "video" | "velocity";
   onClose: () => void;
 }) {
   const ctx = useWorkout(),
@@ -56,7 +58,7 @@ export function CapturePanel({
     closing = useRef(false),
     starting = useRef(false),
     mounted = useRef(true);
-  const [videoOnly, setVideoOnly] = useState(false);
+  const [videoOnly, setVideoOnly] = useState(initialMode === "video");
   const selected = workout.sets.find((s) => s.id === setId)!,
     velocity = !!selected.exercise.velocityLift && !videoOnly;
   const [aspect, setAspect] = useState("3 / 4");

@@ -235,7 +235,7 @@ export function Settings() {
           <Link className="inline-link" to="/measure">
             Velocity & calibration lab ↗
           </Link>
-          <Link className="inline-link" to="/progress">
+          <Link className="inline-link" to="/progress/1rm">
             Tested 1RMs ↗
           </Link>
           <a className="inline-link" href={appUrl("rule.md")} download>

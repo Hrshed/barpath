@@ -1415,3 +1415,342 @@ summary {
 .set-input-row input::placeholder {
   font-size: 14px;
 }
+/* Reference-inspired training table, using Barpath's existing greens. */
+.workout-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.workout-clock {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  color: #849175;
+}
+.workout-topbar .button.primary {
+  background: #b9d97c;
+  color: #243029;
+  min-width: 110px;
+  font-size: 14px;
+}
+.training-sets .exercise-bubble {
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+.training-sets .exercise-bubble > summary {
+  gap: 8px;
+  align-items: center;
+}
+.exercise-capture-actions {
+  display: flex;
+  gap: 6px !important;
+}
+.exercise-capture-actions button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 48px;
+  min-height: 42px;
+  border-radius: 9px;
+  background: #e6eedb;
+  color: #5c793e;
+  font-size: 17px;
+}
+.exercise-capture-actions button span {
+  font-size: 8px;
+  font-weight: 500;
+}
+.training-sets .exercise-bubble > summary strong {
+  font-size: 15px;
+  color: #557c35;
+}
+.training-sets .exercise-bubble > summary > span:last-child {
+  font-size: 10px;
+}
+.set-input-row,
+.set-table-header {
+  display: grid;
+  grid-template-columns:
+    23px minmax(58px, 1.2fr) minmax(0, 1fr) minmax(0, 0.85fr)
+    40px 24px;
+  gap: 6px;
+  align-items: center;
+}
+.set-table-header {
+  font-size: 11px;
+  color: #6c7c5c;
+  padding: 9px 0;
+  border-bottom: 1px solid #d6dfc9;
+  text-align: center;
+}
+.set-table-header > span:first-child {
+  text-align: left;
+}
+.training-sets .set-input-row > label > span {
+  display: none;
+}
+.previous-set {
+  color: #9fac92;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.training-sets .set-input-row > label input {
+  border: 0;
+  background: #eef1e7;
+  border-radius: 7px;
+  font-size: 17px;
+  min-height: 40px;
+}
+.training-sets .row-done .set-input-row > label input {
+  background: transparent;
+}
+.training-sets .set-options {
+  align-self: center;
+}
+.training-sets .set-option-panel label {
+  display: flex;
+}
+.training-sets .set-option-panel input {
+  font-size: 16px;
+}
+.training-sets .row-current {
+  box-shadow: inset 3px 0 #779b45;
+}
+.add-set-button,
+.add-exercises-button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  border-radius: 9px;
+  min-height: 44px;
+  font-size: 14px;
+  margin: 10px 0;
+  background: #e9ede1;
+  color: #55694a;
+}
+.add-exercises-button {
+  background: #e2ecd4;
+  color: #56793a;
+  margin: 20px 0;
+}
+.header-tool {
+  margin-left: auto;
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 8px;
+  background: #e6eddb;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  color: #5f7d41;
+}
+.progress-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 5px;
+  background: #e9eddf;
+  border-radius: 10px;
+}
+.progress-tabs a {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  border-radius: 7px;
+  color: #6d7d5b;
+}
+.progress-tabs a.active {
+  background: #fffef8;
+  color: #4c6e30;
+  box-shadow: 0 1px 5px #2430290b;
+}
+.one-rm-lifts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.one-rm-lifts button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px;
+  background: #edf1e5;
+  color: #425b30;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  text-align: left;
+}
+.one-rm-lifts button.selected {
+  background: #e0edcb;
+  border-color: #acc38c;
+}
+.one-rm-lifts strong {
+  text-transform: capitalize;
+  font-size: 14px;
+}
+.one-rm-lifts span {
+  font-size: 23px;
+  font-weight: 550;
+}
+.one-rm-lifts .other-rm {
+  grid-column: 1/-1;
+  align-items: center;
+  padding: 12px;
+  font-size: 13px;
+}
+.rm-guidance {
+  margin: 18px 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+.rm-guidance summary {
+  font-size: 13px;
+}
+.picker-search {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+}
+.exercise-results {
+  max-height: 50dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.exercise-results button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  padding: 16px 10px;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: #3f5730;
+  min-height: 52px;
+}
+.exercise-results strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+.exercise-results button span {
+  font-size: 20px;
+  color: #839c65;
+}
+.compare-strength {
+  margin: 10px 0;
+}
+.quick-workout {
+  margin-bottom: 15px;
+}
+@media (max-width: 700px) {
+  .set-input-row,
+  .set-table-header {
+    grid-template-columns:
+      20px minmax(54px, 1.1fr) minmax(0, 1fr) minmax(0, 0.85fr)
+      36px 21px;
+    gap: 4px;
+  }
+  .previous-set {
+    font-size: 11px;
+  }
+  .training-sets .exercise-bubble > summary strong {
+    font-size: 14px;
+  }
+  .exercise-capture-actions button {
+    min-width: 42px;
+  }
+  .exercise-capture-actions button span {
+    font-size: 7px;
+  }
+  .one-rm-lifts button {
+    padding: 14px;
+  }
+  .picker-search {
+    grid-template-columns: 1fr;
+  }
+  .companion-nav a {
+    font-size: 10px;
+  }
+}
+.workout-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 14;
+  background: #f4f4edf5;
+  padding: 10px 0;
+  backdrop-filter: blur(8px);
+}
+.training-sets .tank-group {
+  scroll-margin-top: 80px;
+}
+.workout-actions {
+  display: block;
+  background: none;
+  padding: 0;
+}
+.workout-actions p {
+  text-align: center;
+  font-size: 11px;
+  color: #819173;
+}
+.workout-actions .action-row {
+  display: block;
+}
+.workout-actions .danger-text {
+  width: 100%;
+  min-height: 44px;
+  padding: 14px;
+  border-radius: 9px;
+  background: #f6e9e2;
+  color: #a35b44;
+}
+.training-sets .pinned-note {
+  padding: 12px;
+  margin: 0 -14px 8px;
+  background: #f1eed8;
+  color: #897b43;
+  font-size: 12px;
+  border-bottom: 1px solid #dbd09d;
+}
+.routine-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.companion-main:has(.workout-topbar) h1 {
+  font-family: inherit;
+  font-size: 30px;
+  font-weight: 750;
+  letter-spacing: -1px;
+}
+.routine-title button {
+  background: #e9ede1;
+  color: #71845d;
+  min-height: 36px;
+  min-width: 40px;
+  border-radius: 9px;
+  font-size: 24px;
+}
+.workout-notes {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-bottom: 24px;
+}
+.workout-notes summary {
+  font-size: 14px;
+  font-weight: 400;
+  color: #9da891;
+}
+.previous-set {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

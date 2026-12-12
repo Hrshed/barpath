@@ -42,6 +42,7 @@ async function activate(page: Page) {
 }
 async function tested(page: Page, weight: string, daysAgo: number) {
   await page.getByRole("link", { name: "Progress", exact: true }).click();
+  await page.getByRole("link", { name: "1RM", exact: true }).click();
   await page.getByLabel("Test exercise").selectOption("barbell-back-squat");
   await page.getByLabel("Test weight (kg)").fill(weight);
   const date = await page.evaluate((days) => {
@@ -109,9 +110,11 @@ test("percentage targets, draft resume, rest controls, partial finish, graphs an
   await expect(first.getByLabel("Actual load (kg)")).toHaveClass(
     /prescribed-value/,
   );
+  await first.locator('summary[aria-label="Set options"]').click();
   await expect(first.getByLabel("Your RPE")).toHaveValue("");
   await first.getByLabel("Actual reps").fill("5");
   await first.getByLabel("Your RPE").fill("8.5");
+  await first.locator('summary[aria-label="Set options"]').click();
   await first
     .getByRole("button", { name: "Complete set 1", exact: true })
     .click();
@@ -133,6 +136,11 @@ test("percentage targets, draft resume, rest controls, partial finish, graphs an
   await page.getByRole("button", { name: "Save rest", exact: true }).click();
   await page.reload();
   await expect(page.getByRole("timer")).toBeVisible();
+  await page
+    .locator(".set-card")
+    .first()
+    .locator('summary[aria-label="Set options"]')
+    .click();
   await expect(
     page.locator(".set-card").first().getByLabel("Your RPE"),
   ).toHaveValue("8.5");
@@ -164,7 +172,7 @@ test("percentage targets, draft resume, rest controls, partial finish, graphs an
     .selectOption("e1rm");
   await page.getByText("View graph data", { exact: true }).click();
   await expect(page.locator("table")).toContainText("157.5");
-  await expect(page.locator(".current-1rm")).toContainText("160 kg");
+
   await expect
     .poll(() =>
       page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
@@ -611,11 +619,13 @@ test("train a day without collapsing sections, repeated targets or scroll jumps"
   await expect(first.getByLabel("Actual load (kg)")).toHaveClass(
     /prescribed-value/,
   );
+  await first.locator('summary[aria-label="Set options"]').click();
   await expect(first.getByLabel("Your RPE")).toHaveValue("");
   await expect(first.getByLabel("Your RPE")).toHaveAttribute(
     "placeholder",
     "8",
   );
+  await first.locator('summary[aria-label="Set options"]').click();
   await first.getByLabel("Actual load (kg)").fill("55");
   await expect(first.getByLabel("Actual load (kg)")).not.toHaveClass(
     /prescribed-value/,
@@ -686,4 +696,125 @@ test("train a day without collapsing sections, repeated targets or scroll jumps"
   await expect(page.locator(".set-card").last()).toContainText(
     "10 reps × bodyweight · reported RPE —",
   );
+});
+
+test("reference table, quick sessions, on-the-fly library, and unified 1RM progress", async ({
+  page,
+  context,
+}) => {
+  await page.setViewportSize({ width: 402, height: 874 });
+  await open(page);
+  await expect(
+    page.getByRole("navigation", { name: "Main navigation" }).getByRole("link"),
+  ).toHaveCount(4);
+  await page
+    .getByRole("button", { name: "Quick workout", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Rename workout", exact: true })
+    .click();
+  await page.getByLabel("Workout name", { exact: true }).fill("Extra session");
+  await page.getByRole("button", { name: "Save name", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Add exercises", exact: false })
+    .click();
+  await page
+    .getByRole("searchbox", { name: "Search exercises" })
+    .fill("back squat");
+  await page.getByRole("button", { name: /^Barbell back squat/ }).click();
+  await page.getByLabel("Sets", { exact: true }).fill("2");
+  await page.getByLabel("Reps", { exact: true }).fill("5");
+  await page.getByLabel("Load (kg)", { exact: true }).fill("40");
+  await page.getByRole("button", { name: "Add exercise", exact: true }).click();
+  const group = page.locator(".exercise-bubble").first();
+  await expect(group.locator(".set-table-header")).toContainText("Previous");
+  await expect(group.locator(".previous-set").first()).toHaveText("—");
+  await group.getByRole("button", { name: "Record", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Video only", exact: false }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Close camera", exact: true }).click();
+  await group.getByRole("button", { name: "Velocity", exact: true }).click();
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("button", { name: "Velocity", exact: false }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Close camera", exact: true }).click();
+  await group
+    .getByRole("button", { name: "Complete set 1", exact: true })
+    .click();
+  await group.getByRole("button", { name: "Add Set", exact: false }).click();
+  await expect(group.locator(".set-card")).toHaveCount(3);
+  for (const n of [2, 3])
+    await group
+      .getByRole("button", { name: `Complete set ${n}`, exact: true })
+      .click();
+  await page
+    .getByRole("button", { name: "Finish workout", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Save & finish" }).click();
+  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Quick workout", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Add exercises", exact: false })
+    .click();
+  await page
+    .getByRole("searchbox", { name: "Search exercises" })
+    .fill("back squat");
+  await page.getByRole("button", { name: /^Barbell back squat/ }).click();
+  await page.getByLabel("Sets", { exact: true }).fill("2");
+  await page.getByLabel("Load (kg)", { exact: true }).fill("42.5");
+  await page.getByRole("button", { name: "Add exercise", exact: true }).click();
+  await expect(page.locator(".previous-set").first()).toHaveText("40 × 5");
+  await page.screenshot({
+    path: "test-results/reference-workout-mobile.png",
+    fullPage: true,
+  });
+  await expect(page.getByText("Ready offline", { exact: true })).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  await page
+    .getByRole("button", { name: "Add exercises", exact: false })
+    .click();
+  await page
+    .getByRole("searchbox", { name: "Search exercises" })
+    .fill("dumbbell bench");
+  await expect(
+    page.getByRole("button", { name: "Dumbbell Bench Press ＋", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Close dialog" }).click();
+  await context.setOffline(false);
+  await page.getByRole("link", { name: "Progress", exact: true }).click();
+  await page.getByRole("link", { name: "1RM", exact: true }).click();
+  await expect(page.locator(".one-rm-lifts>button")).toHaveCount(5);
+  await page.getByRole("button", { name: /Overhead press/i }).click();
+  await page.getByLabel("Test weight (kg)").fill("60");
+  await page.getByRole("button", { name: "Save explicit 1RM test" }).click();
+  await expect(page.locator(".current-1rm")).toContainText("60 kg");
+  await page
+    .getByRole("button", { name: "Other exercise", exact: false })
+    .click();
+  await page
+    .getByRole("searchbox", { name: "Search exercises" })
+    .fill("dumbbell bench");
+  await page
+    .getByRole("button", { name: "Dumbbell Bench Press ＋", exact: true })
+    .click();
+  await page.getByLabel("Test weight (kg)").fill("40");
+  await page.getByRole("button", { name: "Save explicit 1RM test" }).click();
+  await expect(page.locator(".current-1rm")).toContainText("40 kg");
+  await expect(
+    page.getByRole("link", { name: "Compare on Strength Level", exact: false }),
+  ).toHaveAttribute("target", "_blank");
+  await page.screenshot({
+    path: "test-results/one-rm-mobile.png",
+    fullPage: true,
+  });
+  await page.getByRole("link", { name: "History", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Extra session ↗", exact: true }),
+  ).toBeVisible();
 });

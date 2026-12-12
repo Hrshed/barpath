@@ -10,24 +10,33 @@ import { WorkoutProvider, useWorkout } from "./workout/context";
 import { Today } from "./workout/Today";
 import { Plans } from "./workout/Plans";
 import { History, WorkoutDetail } from "./workout/WorkoutDetail";
-import { Progress } from "./workout/Progress";
+import { ProgressHub } from "./workout/ProgressHub";
 import { Settings } from "./workout/Settings";
 import App from "./App";
 import { appUrl } from "./urls";
 import "./styles.css";
 import "./companion.css";
 function Navigation() {
+  const { pathname } = useLocation();
   return (
     <nav className="companion-nav" aria-label="Main navigation">
       {[
         ["/", "Today", "◷"],
         ["/plans", "Plans", "▤"],
-        ["/history", "History", "↺"],
         ["/progress", "Progress", "↗"],
         ["/settings", "Settings", "⚙"],
-        ["/measure", "Velocity", "◎"],
       ].map(([path, label, icon]) => (
-        <NavLink key={path} to={path} end={path === "/"}>
+        <NavLink
+          key={path}
+          to={path}
+          end={path === "/"}
+          className={({ isActive }) =>
+            isActive ||
+            (path === "/progress" && pathname.startsWith("/history"))
+              ? "active"
+              : undefined
+          }
+        >
           <span aria-hidden="true">{icon}</span>
           {label}
         </NavLink>
@@ -55,6 +64,14 @@ function Shell() {
             <Link className="wordmark" to="/">
               <img src={appUrl("icon.svg")} width="32" height="32" alt="" />
               barpath<span className="companion-tag">TRAINING JOURNAL</span>
+            </Link>
+            <Link
+              className="header-tool"
+              to="/measure"
+              aria-label="Velocity"
+              title="Velocity tool"
+            >
+              〰
             </Link>
             <span className="local-state">
               <i />
@@ -104,9 +121,16 @@ function Shell() {
               <Routes>
                 <Route path="/" element={<Today />} />
                 <Route path="/plans" element={<Plans />} />
-                <Route path="/history" element={<History />} />
+                <Route
+                  path="/history"
+                  element={<ProgressHub section="history" />}
+                />
                 <Route path="/history/:id" element={<WorkoutDetail />} />
-                <Route path="/progress" element={<Progress />} />
+                <Route path="/progress" element={<ProgressHub />} />
+                <Route
+                  path="/progress/1rm"
+                  element={<ProgressHub section="1rm" />}
+                />
                 <Route path="/settings" element={<Settings />} />
                 <Route path="*" element={<Today />} />
               </Routes>

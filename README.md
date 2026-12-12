@@ -12,6 +12,14 @@ Today shows only your current training week as a two-column grid. Push/Pull/Legs
 
 During training, warm-ups share one banner; working sets stay grouped by exercise or superset. Sections stay open until you close them. A green fill progresses down each group, with the next set marked at the left. Load, reps, and RPE share a single row with the tick. Prescribed values appear as muted defaults or hints inside those fields; an untouched RPE hint is never logged as your actual RPE. Rest lines open a duration editor before a set, and offer −15/+15 seconds, direct remaining-time editing, and skip during a countdown. Sound lives in the rest editor. The bottom navigation includes Velocity and remains available in the velocity lab; leaving an active lab capture saves an interrupted take. The workout camera offers Velocity and Video-only modes together.
 
+## Exercise library and quick sessions
+
+The reference-style workout table shows previous completed performance, load, reps, completion, and matching Record/Velocity controls. Add sets within an exercise, add exercises from the searchable offline library, or start an unplanned Quick workout. Ad-hoc additions affect this workout snapshot, not its saved program or weekly quotas. Each set retains RPE and notes in its options. The fourth 1RM shortcut is the overhead press; its velocity capture is not supported by the current estimator.
+
+Progress combines Graphs, a dedicated 1RM segment, and workout History. The 1RM segment has four lift shortcuts, an extra-exercise picker, optional testing guidance, direct test entry, and separate failed-test history. Saved tested 1RM and calculated workout e1RM remain separate.
+
+The offline library derives from 880 public-domain free-exercise-db entries plus Barpath's canonical lifts and user exercises, with canonical duplicate movements filtered. Equipment and muscle filters work offline. This is an independent library, not an exact copy of Strength Level's catalog. Strength Level's exercise data, numerical standards and ranking models require permission even for noncommercial apps; Barpath links out to their standards instead. No performance category or percentile is invented locally. Source revision and license are retained in the third-party notices.
+
 ## Plan and track training
 
 1. **Plans → New program:** set units, weeks, relative days, exercise order, straight sets or supersets, reps (fixed, ranges, AMRAP), target RPE, loads, rest seconds, and notes. Add custom movement variants with distinct stable IDs. Missing or empty days are rest days. Duplicate weeks and sets to avoid retyping.

@@ -1,3 +1,4 @@
+import { ExercisePicker } from "./ExercisePicker";
 import { useState } from "react";
 import {
   useFieldArray,
@@ -518,6 +519,7 @@ export function ProgramEditor({
   const [error, setError] = useState(""),
     [saving, setSaving] = useState(false),
     [custom, setCustom] = useState(""),
+    [picking, setPicking] = useState(false),
     [variant, setVariant] = useState("");
   function addExercise() {
     const name = custom.trim(),
@@ -610,6 +612,23 @@ export function ProgramEditor({
       </label>
       <details className="card">
         <summary>Exercise catalog · add a variant</summary>
+        <button
+          type="button"
+          className="button small"
+          onClick={() => setPicking(true)}
+        >
+          Browse exercise library
+        </button>
+        {picking && (
+          <ExercisePicker
+            onClose={() => setPicking(false)}
+            onChoose={(e) => {
+              if (!watch("exercises").some((x) => x.id === e.id))
+                setValue("exercises", [...watch("exercises"), e]);
+              setPicking(false);
+            }}
+          />
+        )}
         <p className="muted">
           Keep separate IDs for each movement variant. Additional exercises use
           manual logging or video only.

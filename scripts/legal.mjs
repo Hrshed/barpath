@@ -35,6 +35,10 @@ for (const path of [
     `\n${"=".repeat(72)}\nvisloc-rs — ${path}\n\n${await readFile(resolve(path), "utf8")}`,
   );
 }
+output.push(
+  "\nfree-exercise-db — Unlicense; source revision eeaaab2f1ce627b2f543fc0ca3f4d7b2c13548d9\n" +
+    (await readFile("public/exercise-catalog-license.txt", "utf8")),
+);
 await writeFile("public/third-party-licenses.txt", output.join("\n"));
 console.log(
   `Prepared project attribution and notices for ${packages.length} runtime packages`,

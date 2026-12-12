@@ -1,7 +1,9 @@
+import { exerciseCatalog } from "./catalog";
 import { database } from "../storage";
 import type { Session } from "../types";
 import {
   dateKey,
+  createWorkout,
   finishWorkout,
   programConflicts,
   setStats,
@@ -36,7 +38,7 @@ export async function readCompanion() {
       db.get("settings", "preferences"),
       db.getAll("recordings") as Promise<Recording[]>,
     ]);
-  const catalog = [...builtInExercises];
+  const catalog = [...exerciseCatalog];
   for (const e of exercises) {
     const index = catalog.findIndex((x) => x.id === e.id);
     if (index < 0) catalog.push(e);
@@ -84,7 +86,7 @@ export async function putProgram(
       };
   const db = await database();
   const conflicts = programConflicts(parsed.exercises, [
-    ...builtInExercises,
+    ...exerciseCatalog,
     ...((await db.getAll("exercises")) as Exercise[]),
   ]);
   if (conflicts.length) throw new Error(conflicts.join("\n"));
@@ -438,5 +440,140 @@ export async function setRest(
         if (s.id === setId || (set.superset && s.block === set.block))
           s.restSeconds = seconds;
     return w;
+  });
+}
+
+export async function appendSet(workoutId: string, sourceId: string) {
+  return mutateWorkout(workoutId, (w) => {
+    if (w.status !== "active") throw new Error("Workout is no longer active.");
+    const source = w.sets.find((s) => s.id === sourceId);
+    if (!source) throw new Error("Set not found.");
+    const block = w.sets.filter((s) => s.block === source.block);
+    const templates = source.superset
+      ? Array.from(new Set(block.map((s) => s.exercise.id))).map((id) =>
+          block.filter((s) => s.exercise.id === id).at(-1)!,
+        )
+      : [source];
+    const round = Math.max(...block.map((s) => s.round)) + 1;
+    const added = templates.map((s) => ({
+      ...structuredClone(s),
+      id: crypto.randomUUID(),
+      round,
+      status: "pending" as const,
+      completedAt: null,
+      notes: "",
+      reportedRpe: null,
+      captureIds: [],
+      activeCaptureId: null,
+      confirmOneRm: false,
+      testSuccessful: true,
+      stats: setStats({ actualWeightKg: null, actualReps: null }),
+    }));
+    const at = w.sets.map((s) => s.block).lastIndexOf(source.block) + 1;
+    w.sets.splice(at, 0, ...added);
+    return w;
+  });
+}
+export async function appendExercise(
+  workoutId: string,
+  exercise: Exercise,
+  count: number,
+  reps: number,
+  weight: number | null,
+  bodyweight: boolean,
+) {
+  if (
+    !Number.isInteger(count) ||
+    count < 1 ||
+    count > 30 ||
+    !Number.isInteger(reps) ||
+    reps < 1 ||
+    reps > 1000 ||
+    (weight !== null &&
+      (!Number.isFinite(weight) || weight < 0 || weight > 2000))
+  )
+    throw new Error("Enter 1–30 sets, 1–1000 reps, and a valid load.");
+  const prefs = (await readCompanion()).settings;
+  return mutateWorkout(workoutId, (w) => {
+    if (w.status !== "active") throw new Error("Workout is no longer active.");
+    const document: ProgramDocument = {
+      schemaVersion: 1,
+      name: w.name,
+      units: w.units,
+      exercises: [exercise],
+      weeks: [
+        {
+          week: 1,
+          days: [
+            {
+              day: 1,
+              name: w.name,
+              blocks: [
+                {
+                  kind: "straight",
+                  exercises: [
+                    {
+                      exerciseId: exercise.id,
+                      sets: Array.from({ length: count }, () => ({
+                        kind: "work",
+                        reps: { kind: "fixed", count: reps },
+                        rpe: null,
+                        load:
+                          weight !== null
+                            ? { kind: "fixed", weight }
+                            : bodyweight
+                              ? { kind: "bodyweight" }
+                              : { kind: "unspecified" },
+                        restSeconds: prefs.defaultRestSeconds,
+                      })),
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    };
+    const p: Program = {
+      id: w.programId,
+      document,
+      createdAt: w.startedAt,
+      updatedAt: w.startedAt,
+      startDate: null,
+      active: false,
+      moves: {},
+    };
+    const block = Math.max(-1, ...w.sets.map((s) => s.block)) + 1;
+    const added = createWorkout(
+      p,
+      1,
+      document.weeks[0].days[0],
+      [],
+      prefs,
+      w.scheduledDate,
+    ).sets.map((s) => ({ ...s, block }));
+    w.sets.push(...added);
+    return w;
+  });
+}
+export async function startQuickWorkout(name = "Workout") {
+  return beginWorkout({
+    id: crypto.randomUUID(),
+    name,
+    programId: "ad-hoc",
+    week: 1,
+    day: 1,
+    scheduledDate: dateKey(),
+    trainingDate: dateKey(),
+    startedAt: new Date().toISOString(),
+    finishedAt: null,
+    status: "active",
+    units: (await readCompanion()).settings.units,
+    sets: [],
+    restDeadline: null,
+    restStartedAt: null,
+    restLabel: "",
+    notes: "",
   });
 }

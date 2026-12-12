@@ -4,6 +4,8 @@ import { useWorkout } from "./context";
 import { addDays, dateKey, fromKg, latestOneRm, numberText } from "./logic";
 import { duration } from "./WorkoutDetail";
 import { deleteOneRm, putOneRm } from "./repository";
+import { ExercisePicker } from "./ExercisePicker";
+import { bigFour, standardsUrl } from "./catalog";
 import { Dialog } from "../components/Dialog";
 Chart.register(CategoryScale, Legend);
 type Metric =
@@ -225,11 +227,20 @@ export function Progress() {
               onChange={(e) => setExercise(e.target.value)}
             >
               <option value="all">All exercises</option>
-              {ctx.exercises.map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.name}
-                </option>
-              ))}
+              {ctx.exercises
+                .filter(
+                  (e) =>
+                    bigFour.includes(e.id) ||
+                    ctx.workouts.some((w) =>
+                      w.sets.some((s) => s.exercise.id === e.id),
+                    ) ||
+                    ctx.attempts.some((a) => a.exerciseId === e.id),
+                )
+                .map((e) => (
+                  <option key={e.id} value={e.id}>
+                    {e.name}
+                  </option>
+                ))}
             </select>
           </label>
           <label>
@@ -314,7 +325,6 @@ export function Progress() {
           covers elapsed time from Start to Finish, including breaks.
         </p>
       </section>
-      <OneRmLedger />
     </>
   );
 }
@@ -326,7 +336,8 @@ export function OneRmLedger() {
     [weight, setWeight] = useState(""),
     [performed, setPerformed] = useState(dateKey()),
     [successful, setSuccessful] = useState(true),
-    [remove, setRemove] = useState<string | null>(null);
+    [remove, setRemove] = useState<string | null>(null),
+    [picking, setPicking] = useState(false);
   const unit = ctx.settings.units,
     latest = latestOneRm(ctx.attempts, exercise),
     records = ctx.attempts
@@ -338,6 +349,59 @@ export function OneRmLedger() {
       );
   return (
     <section className="card">
+      <div className="one-rm-lifts">
+        {bigFour.map((id) => {
+          const e = ctx.exercises.find((e) => e.id === id)!;
+          const rm = latestOneRm(ctx.attempts, id);
+          return (
+            <button
+              key={id}
+              className={exercise === id ? "selected" : ""}
+              onClick={() => setExercise(id)}
+            >
+              <strong>{e.name.replace("Barbell ", "")}</strong>
+              <span>
+                {rm ? `${numberText(fromKg(rm.weightKg, unit))} ${unit}` : "＋"}
+              </span>
+            </button>
+          );
+        })}
+        <button className="other-rm" onClick={() => setPicking(true)}>
+          ＋ Other exercise
+        </button>
+      </div>
+      <details className="rm-guidance">
+        <summary>How to establish a 1RM</summary>
+        <p>
+          A 1RM is the heaviest load you complete once with controlled
+          technique. If you already know yours, enter the load and date below.
+        </p>
+        <p>
+          Warm up with light movement and progressively heavier practice sets.
+          If you are experienced with the lift, use a spotter or rack safeties
+          for heavy attempts and rest fully between attempts. Stop if technique
+          breaks down or you feel pain. A maximal attempt is optional; you can
+          keep training without one.
+        </p>
+        <a
+          className="inline-link"
+          href="https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/weight-training/art-20045842"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Weight training technique guidance ↗
+        </a>
+      </details>
+      {picking && (
+        <ExercisePicker
+          title="Choose a 1RM exercise"
+          onClose={() => setPicking(false)}
+          onChoose={(e) => {
+            setExercise(e.id);
+            setPicking(false);
+          }}
+        />
+      )}
       <p className="eyebrow">EXPLICIT TESTS ONLY</p>
       <h2>Tested 1RM history</h2>
       <p>
@@ -351,11 +415,13 @@ export function OneRmLedger() {
             value={exercise}
             onChange={(e) => setExercise(e.target.value)}
           >
-            {ctx.exercises.map((e) => (
-              <option key={e.id} value={e.id}>
-                {e.name}
-              </option>
-            ))}
+            {ctx.exercises
+              .filter((e) => bigFour.includes(e.id) || e.id === exercise)
+              .map((e) => (
+                <option key={e.id} value={e.id}>
+                  {e.name}
+                </option>
+              ))}
           </select>
         </label>
         <label>
@@ -417,6 +483,18 @@ export function OneRmLedger() {
             ? `${numberText(fromKg(latest.weightKg, unit))} ${unit} · ${latest.performedDate}`
             : "not recorded"}
         </strong>
+      </p>
+      <a
+        className="button small compare-strength"
+        href={standardsUrl(exercise)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Compare on Strength Level ↗
+      </a>
+      <p className="muted small-copy">
+        Open their standards to compare by bodyweight, age and sex. Your data is
+        not sent automatically.
       </p>
       {records.map((r) => (
         <div className="schedule-row" key={r.id}>

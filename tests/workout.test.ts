@@ -2,6 +2,7 @@ import "fake-indexeddb/auto";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { database, listSessions, listTrials } from "../src/storage";
 import {
+  previousSet,
   addDays,
   createWorkout,
   dayDifference,
@@ -22,6 +23,9 @@ import {
   ProgramError,
 } from "../src/workout/schema";
 import {
+  appendSet,
+  appendExercise,
+  startQuickWorkout,
   activateProgram,
   appendVideo,
   beginWorkout,
@@ -505,4 +509,82 @@ it("edits rest before starting and adjusts remaining rest without changing set r
   expect(saved.sets[0].restSeconds).toBe(75);
   expect(saved.sets[0].status).toBe("completed");
   await expect(setRest(w.id, w.sets[0].id, -1)).rejects.toThrow("0–3600");
+});
+
+it("keeps an offline searchable catalog with unique stable IDs and four canonical lifts", async () => {
+  const { exerciseCatalog, exerciseSearch, bigFour } =
+    await import("../src/workout/catalog");
+  expect(exerciseCatalog.length).toBeGreaterThan(870);
+  expect(new Set(exerciseCatalog.map((e) => e.id)).size).toBe(
+    exerciseCatalog.length,
+  );
+  expect(bigFour).toHaveLength(4);
+  expect(exerciseSearch(exerciseCatalog, "ohp")[0].id).toBe(
+    "barbell-overhead-press",
+  );
+  expect(
+    exerciseSearch(exerciseCatalog, "back squat", "barbell").some(
+      (e) => e.id === "barbell-back-squat",
+    ),
+  ).toBe(true);
+});
+it("adds exercises and sets to an active snapshot without changing the saved program or copying captures", async () => {
+  const p = await putProgram(blankProgram()),
+    w = workout();
+  await beginWorkout(w);
+  await patchSet(w.id, w.sets[0].id, { actualWeightKg: 50, reportedRpe: 8.5 });
+  await saveCapture(w.id, w.sets[0].id, capture("old"));
+  await completeSet(w.id, w.sets[0].id, true);
+  const exercise = { id: "test-row", name: "Test row", velocityLift: null };
+  await Promise.all([
+    appendSet(w.id, w.sets[0].id),
+    appendExercise(w.id, exercise, 2, 8, 20, false),
+  ]);
+  const saved = (await readCompanion()).workouts.find((x) => x.id === w.id)!;
+  expect(saved.sets).toHaveLength(6);
+  const added = saved.sets.find(
+    (s) =>
+      !w.sets.some((old) => old.id === s.id) &&
+      s.exercise.id === "barbell-back-squat",
+  )!;
+  expect(added).toMatchObject({
+    reportedRpe: null,
+    status: "pending",
+    captureIds: [],
+    activeCaptureId: null,
+    confirmOneRm: false,
+  });
+  expect(
+    saved.sets
+      .filter((s) => s.exercise.id === "test-row")
+      .every((s) => s.targetLoadKg === 20 && s.actualReps === 8),
+  ).toBe(true);
+  expect(
+    (await readCompanion()).programs.find((x) => x.id === p.id)?.document,
+  ).toEqual(p.document);
+  await finish(w.id);
+  await expect(appendSet(w.id, w.sets[0].id)).rejects.toThrow(
+    "no longer active",
+  );
+});
+it("quick workouts persist without a program and previous performance matches exercise, kind and ordinal", async () => {
+  const w = await startQuickWorkout();
+  expect(w.programId).toBe("ad-hoc");
+  expect(w.sets).toHaveLength(0);
+  expect((await readCompanion()).programs).toHaveLength(0);
+  const prior = workout();
+  prior.status = "finished";
+  prior.finishedAt = iso;
+  prior.startedAt = "2025-01-01T12:00:00Z";
+  prior.sets[0].status = "completed";
+  prior.sets[0].actualWeightKg = 50;
+  prior.sets[0].actualReps = 5;
+  prior.sets[1].status = "completed";
+  prior.sets[1].actualWeightKg = 55;
+  const current = workout();
+  expect(previousSet(current, current.sets[1], [prior])?.actualWeightKg).toBe(
+    55,
+  );
+  current.sets[1].prescription.kind = "warmup";
+  expect(previousSet(current, current.sets[1], [prior])).toBeNull();
 });

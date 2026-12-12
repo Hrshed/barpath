@@ -9,6 +9,7 @@ import {
   rpeTarget,
   toKg,
   workoutTotals,
+  previousSet,
 } from "./logic";
 import {
   beginWorkout,
@@ -25,6 +26,7 @@ import { primeRestAudio } from "../components/RestTimer";
 import { CapturePanel } from "./CapturePanel";
 import { database } from "../storage";
 import { TrainingHub } from "./TrainingHub";
+import { AddExercise } from "./AddExercise";
 import { WorkoutSets } from "./WorkoutSets";
 import { SetCaptures } from "./WorkoutDetail";
 
@@ -33,7 +35,13 @@ export function Today() {
     navigate = useNavigate(),
     [cancel, setCancel] = useState(false),
     [finishing, setFinishing] = useState(false),
-    [capture, setCapture] = useState<string | null>(null);
+    [capture, setCapture] = useState<{
+      id: string;
+      mode: "video" | "velocity";
+    } | null>(null),
+    [adding, setAdding] = useState(false),
+    [renaming, setRenaming] = useState(false),
+    [name, setName] = useState("");
   const active = ctx.workouts.find((w) => w.status === "active"),
     totals = active ? workoutTotals(active) : null;
   async function start(d: ScheduleDay) {
@@ -67,24 +75,32 @@ export function Today() {
   if (active)
     return (
       <>
+        <div className="workout-topbar">
+          <WorkoutClock startedAt={active.startedAt} />
+          <button
+            className="button primary"
+            disabled={ctx.captureBusy}
+            onClick={() => setFinishing(true)}
+          >
+            Finish workout
+          </button>
+        </div>
         <div className="page-heading">
           <div>
-            <h1>{active.name}</h1>
-            <p>
-              Week {active.week} · Day {active.day} · {active.scheduledDate}
-            </p>
+            <div className="routine-title">
+              <h1>{active.name}</h1>
+              <button
+                aria-label="Rename workout"
+                onClick={() => {
+                  setName(active.name);
+                  setRenaming(true);
+                }}
+              >
+                ⋯
+              </button>
+            </div>
           </div>
-          <span className="status-pill">
-            {totals!.sets} completed work sets
-          </span>
         </div>
-        {active.notes && (
-          <details className="card">
-            <summary>Workout instructions</summary>
-            <p className="preserve-lines">{active.notes}</p>
-          </details>
-        )}
-        <WorkoutSets key={active.id} workout={active} onCapture={setCapture} />
         <details className="card workout-notes">
           <summary>Notes</summary>
           <label>
@@ -102,6 +118,50 @@ export function Today() {
             />
           </label>
         </details>
+        {renaming && (
+          <Dialog title="Rename workout" onClose={() => setRenaming(false)}>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                void ctx.act(async () => {
+                  if (!name.trim()) throw new Error("Enter a workout name.");
+                  const saved = await mutateWorkout(active.id, (w) => ({
+                    ...w,
+                    name: name.trim(),
+                  }));
+                  setRenaming(false);
+                  return saved;
+                });
+              }}
+            >
+              <label>
+                Workout name
+                <input
+                  required
+                  maxLength={160}
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
+              </label>
+              <button className="button primary">Save name</button>
+            </form>
+          </Dialog>
+        )}
+        <WorkoutSets
+          key={active.id}
+          workout={active}
+          onCapture={(id, mode = "velocity") => setCapture({ id, mode })}
+        />
+        <button
+          className="add-exercises-button"
+          onClick={() => setAdding(true)}
+        >
+          ＋ Add exercises
+        </button>
+        {adding && (
+          <AddExercise workout={active} onClose={() => setAdding(false)} />
+        )}
+
         <div className="workout-actions">
           <p>
             {totals!.reps} reps ·{" "}
@@ -109,13 +169,6 @@ export function Today() {
             volume
           </p>
           <div className="action-row">
-            <button
-              className="button primary"
-              disabled={ctx.captureBusy}
-              onClick={() => setFinishing(true)}
-            >
-              Finish workout
-            </button>
             <button
               className="text-button danger-text"
               disabled={ctx.captureBusy}
@@ -188,7 +241,8 @@ export function Today() {
         {capture && (
           <CapturePanel
             workout={active}
-            initialSet={capture}
+            initialSet={capture.id}
+            initialMode={capture.mode}
             onClose={() => setCapture(null)}
           />
         )}
@@ -205,6 +259,7 @@ export function SetCard({
   readOnly = false,
   compact = false,
   showExercise = false,
+  hidePrescriptionNote = false,
 }: {
   workout: Workout;
   set: SetLog;
@@ -213,6 +268,7 @@ export function SetCard({
   readOnly?: boolean;
   compact?: boolean;
   showExercise?: boolean;
+  hidePrescriptionNote?: boolean;
 }) {
   const ctx = useWorkout(),
     [saving, setSaving] = useState(false),
@@ -276,6 +332,7 @@ export function SetCard({
           s.actualReps === s.prescription.reps.count
         : false);
   const est = s.stats.estimatedRpe;
+  const previous = previousSet(workout, s, ctx.workouts);
   return (
     <article
       className={`${compact ? "compact-set" : "card"} set-card ${s.status === "completed" ? "completed" : ""}`}
@@ -303,6 +360,11 @@ export function SetCard({
           <div className="set-input-row">
             <span className="set-number" aria-label={`Set ${s.round + 1}`}>
               {s.round + 1}
+            </span>
+            <span className="previous-set" aria-label="Previous set">
+              {previous
+                ? `${previous.actualWeightKg === null ? "BW" : numberText(fromKg(previous.actualWeightKg, workout.units))} × ${previous.actualReps ?? "—"}`
+                : "—"}
             </span>
             <label>
               <span>
@@ -348,25 +410,7 @@ export function SetCard({
                 }
               />
             </label>
-            <label>
-              <span>RPE</span>
-              <input
-                aria-label="Your RPE"
-                inputMode="decimal"
-                type="number"
-                min="1"
-                max="10"
-                step="0.5"
-                value={fields.rpe}
-                placeholder={
-                  s.prescription.rpe ? rpeTarget(s.prescription) : "—"
-                }
-                onChange={(e) => changeField("rpe", e.target.value)}
-                onBlur={() =>
-                  void ctx.act(() => patchSet(workout.id, s.id, patch()))
-                }
-              />
-            </label>
+
             <button
               className={`set-tick ${s.status === "completed" ? "checked" : ""}`}
               disabled={saving}
@@ -383,6 +427,25 @@ export function SetCard({
             <details className="set-options">
               <summary aria-label="Set options">⋯</summary>
               <div className="set-option-panel">
+                <label>
+                  <span>RPE</span>
+                  <input
+                    aria-label="Your RPE"
+                    inputMode="decimal"
+                    type="number"
+                    min="1"
+                    max="10"
+                    step="0.5"
+                    value={fields.rpe}
+                    placeholder={
+                      s.prescription.rpe ? rpeTarget(s.prescription) : "—"
+                    }
+                    onChange={(e) => changeField("rpe", e.target.value)}
+                    onBlur={() =>
+                      void ctx.act(() => patchSet(workout.id, s.id, patch()))
+                    }
+                  />
+                </label>
                 <button
                   className="text-button capture-button"
                   onClick={onCapture}
@@ -437,7 +500,7 @@ export function SetCard({
               </div>
             </details>
           </div>
-          {s.prescription.notes && (
+          {s.prescription.notes && !hidePrescriptionNote && (
             <p className="prescription-note">{s.prescription.notes}</p>
           )}
         </>
@@ -461,5 +524,19 @@ export function SetCard({
       )}
       {s.captureIds.length > 0 && <SetCaptures workout={workout} set={s} />}
     </article>
+  );
+}
+
+function WorkoutClock({ startedAt }: { startedAt: string }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  const seconds = Math.max(0, Math.floor((now - Date.parse(startedAt)) / 1000));
+  return (
+    <time className="workout-clock" aria-label="Workout duration">
+      ◷ {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+    </time>
   );
 }

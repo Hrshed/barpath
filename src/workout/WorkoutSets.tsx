@@ -1,6 +1,8 @@
 import { useState, type CSSProperties } from "react";
 import type { Workout, SetLog } from "./types";
 import { SetCard } from "./Today";
+import { useWorkout } from "./context";
+import { appendSet } from "./repository";
 import { SetRest } from "./SetRest";
 
 export function workoutGroups(workout: Workout) {
@@ -26,8 +28,9 @@ export function WorkoutSets({
   onCapture,
 }: {
   workout: Workout;
-  onCapture: (id: string) => void;
+  onCapture: (id: string, mode?: "video" | "velocity") => void;
 }) {
+  const ctx = useWorkout();
   const groups = workoutGroups(workout);
   const next = groups
     .flatMap((g) => g.rows)
@@ -51,13 +54,20 @@ export function WorkoutSets({
   return (
     <div className="set-list grouped-sets training-sets">
       {groups.map((g, gi) => {
+        const commonNote =
+          g.rows[0]?.prescription.notes &&
+          g.rows.every(
+            (s) => s.prescription.notes === g.rows[0].prescription.notes,
+          )
+            ? g.rows[0].prescription.notes
+            : null;
         const done = g.rows.filter((s) => s.status === "completed").length;
         return (
           <details
             id={`group-${g.id}`}
             className={`card exercise-bubble tank-group ${g.id === "warmups" ? "warmup-group" : ""}`}
             key={g.id}
-            open={expanded[g.id] ?? false}
+            open={expanded[g.id] ?? true}
             onToggle={(e) => {
               const open = e.currentTarget.open;
               setExpanded((v) =>
@@ -70,10 +80,48 @@ export function WorkoutSets({
           >
             <summary>
               <strong>{g.name}</strong>
+              <span className="exercise-capture-actions">
+                {(["video", "velocity"] as const).map((mode) => {
+                  const chosen =
+                    g.rows.find((s) => s.status === "pending") ??
+                    g.rows.at(-1)!;
+                  return (
+                    <button
+                      key={mode}
+                      disabled={
+                        mode === "velocity" && !chosen.exercise.velocityLift
+                      }
+                      title={
+                        mode === "velocity"
+                          ? "Measure bar velocity"
+                          : "Record set video"
+                      }
+                      aria-label={mode === "video" ? "Record" : "Velocity"}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        onCapture(chosen.id, mode);
+                      }}
+                    >
+                      {mode === "video" ? "◉" : "〰"}
+                      <span>{mode === "video" ? "Record" : "Velocity"}</span>
+                    </button>
+                  );
+                })}
+              </span>
               <span aria-label={`${done} of ${g.rows.length} sets completed`}>
                 {done}/{g.rows.length} ✓
               </span>
             </summary>
+            {commonNote && <p className="pinned-note">{commonNote}</p>}
+            <div className="set-table-header">
+              <span>Set</span>
+              <span>Previous</span>
+              <span>{workout.units}</span>
+              <span>Reps</span>
+              <span>✓</span>
+              <span />
+            </div>
             <div className="group-rows">
               {g.rows.map((s, ri) => (
                 <div
@@ -83,6 +131,7 @@ export function WorkoutSets({
                 >
                   <SetCard
                     compact
+                    hidePrescriptionNote={!!commonNote}
                     showExercise={
                       g.id === "warmups"
                         ? ri === 0 ||
@@ -102,6 +151,14 @@ export function WorkoutSets({
                 </div>
               ))}
             </div>
+            <button
+              className="add-set-button"
+              onClick={() =>
+                void ctx.act(() => appendSet(workout.id, g.rows.at(-1)!.id))
+              }
+            >
+              ＋ Add Set
+            </button>
             {done === g.rows.length && groups[gi + 1] && (
               <button
                 className="next-exercise"

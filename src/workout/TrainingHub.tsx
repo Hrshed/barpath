@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useWorkout } from "./context";
+import { startQuickWorkout } from "./repository";
 import { database } from "../storage";
 import { addDays, dateKey, dayDifference } from "./logic";
 
@@ -33,7 +34,13 @@ export function TrainingHub({
         </div>
         <div className="empty-state">
           <h2>Give your training a home.</h2>
-          <Link className="button primary" to="/plans">
+          <button
+            className="button primary"
+            onClick={() => void ctx.act(() => startQuickWorkout())}
+          >
+            Quick workout
+          </button>
+          <Link className="button small" to="/plans">
             Build your plan →
           </Link>
         </div>
@@ -117,6 +124,12 @@ export function TrainingHub({
           <p>Suggested order. Your pace.</p>
         </div>
       </div>
+      <button
+        className="button small quick-workout"
+        onClick={() => void ctx.act(() => startQuickWorkout())}
+      >
+        ＋ Quick workout
+      </button>
       <div className="hub-toolbar">
         <label>
           Program week

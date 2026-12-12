@@ -25,3 +25,7 @@ The shipped browser WASM distribution is independently hash-pinned. Its generate
 The exact reference `bindings/wasm/Cargo.lock` is retained under `public/vendor/vio/source`. `rust-third-party-licenses.txt` preserves the packaged license texts for that locked graph; `rust-license-inventory.json` records crate archive URLs, verified Cargo checksums, and included notice paths. The bundle deliberately includes optional and native-only locked packages for completeness; that does not mean those packages are compiled into the browser WASM. To refresh it, run `python3 scripts/vio-notices.py` after updating the reference lockfile. This uses network downloads only at maintenance time, never in the app or normal builds.
 
 No YOLO weights, proprietary models, or ADVIO demo recordings are bundled. The displayed sample curve is generated locally from an analytic motion profile.
+
+The offline exercise name/equipment/muscle catalog is derived from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), revision `eeaaab2f1ce627b2f543fc0ca3f4d7b2c13548d9`, under the Unlicense. The original dedication is included in `public/exercise-catalog-license.txt`. No exercise images are included.
+
+Strength Level is an independent external comparison resource. Its standards, models, numerical tables, and exercise database are not bundled or scraped. Outbound standards links are not an affiliation or a local performance rating. See https://strengthlevel.com/data-licensing.

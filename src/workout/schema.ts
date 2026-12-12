@@ -210,6 +210,11 @@ export const builtInExercises: Exercise[] = [
     name: "Barbell deadlift",
     velocityLift: "Deadlift",
   },
+  {
+    id: "barbell-overhead-press",
+    name: "Barbell overhead press",
+    velocityLift: null,
+  },
 ];
 export const defaultSet = (): Prescription => ({
   kind: "work",

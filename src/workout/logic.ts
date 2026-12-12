@@ -351,3 +351,31 @@ export function programConflicts(exercises: Exercise[], existing: Exercise[]) {
       : [];
   });
 }
+
+export function previousSet(workout: Workout, set: SetLog, history: Workout[]) {
+  const prior = history
+    .filter(
+      (w) =>
+        w.id !== workout.id &&
+        w.status === "finished" &&
+        w.startedAt < workout.startedAt,
+    )
+    .sort((a, b) => b.startedAt.localeCompare(a.startedAt));
+  const ordinal = workout.sets
+    .filter(
+      (s) =>
+        s.exercise.id === set.exercise.id &&
+        s.prescription.kind === set.prescription.kind,
+    )
+    .findIndex((s) => s.id === set.id);
+  for (const w of prior) {
+    const rows = w.sets.filter(
+      (s) =>
+        s.status === "completed" &&
+        s.exercise.id === set.exercise.id &&
+        s.prescription.kind === set.prescription.kind,
+    );
+    if (rows.length) return rows[ordinal] ?? null;
+  }
+  return null;
+}
