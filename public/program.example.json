@@ -1,0 +1,459 @@
+{
+  "schemaVersion": 1,
+  "name": "Example strength block",
+  "units": "kg",
+  "exercises": [
+    {
+      "id": "barbell-back-squat",
+      "name": "Barbell back squat",
+      "velocityLift": "Squat"
+    },
+    {
+      "id": "barbell-bench-press",
+      "name": "Barbell bench press",
+      "velocityLift": "Bench press"
+    },
+    {
+      "id": "barbell-deadlift",
+      "name": "Barbell deadlift",
+      "velocityLift": "Deadlift"
+    },
+    {
+      "id": "dumbbell-row",
+      "name": "Dumbbell row",
+      "velocityLift": null
+    },
+    {
+      "id": "push-up",
+      "name": "Push-up",
+      "velocityLift": null
+    }
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "days": [
+        {
+          "day": 1,
+          "name": "Lower strength",
+          "blocks": [
+            {
+              "kind": "straight",
+              "exercises": [
+                {
+                  "exerciseId": "barbell-back-squat",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "percent1rm",
+                        "percent": 75
+                      },
+                      "restSeconds": 120
+                    },
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "percent1rm",
+                        "percent": 75
+                      },
+                      "restSeconds": 120
+                    },
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "percent1rm",
+                        "percent": 75
+                      },
+                      "restSeconds": 120
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Upper strength",
+          "blocks": [
+            {
+              "kind": "straight",
+              "exercises": [
+                {
+                  "exerciseId": "barbell-bench-press",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "fixed",
+                        "weight": 40
+                      },
+                      "restSeconds": 120
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "superset",
+              "name": "Accessories",
+              "roundRestSeconds": 90,
+              "exercises": [
+                {
+                  "exerciseId": "dumbbell-row",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "range",
+                        "min": 8,
+                        "max": 12
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "fixed",
+                        "weight": 20
+                      },
+                      "restSeconds": 0
+                    },
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "range",
+                        "min": 8,
+                        "max": 12
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "fixed",
+                        "weight": 20
+                      },
+                      "restSeconds": 0
+                    }
+                  ]
+                },
+                {
+                  "exerciseId": "push-up",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "amrap"
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "bodyweight"
+                      },
+                      "restSeconds": 0
+                    },
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "amrap"
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "bodyweight"
+                      },
+                      "restSeconds": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "name": "Pull strength",
+          "blocks": [
+            {
+              "kind": "straight",
+              "exercises": [
+                {
+                  "exerciseId": "barbell-deadlift",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "percent1rm",
+                        "percent": 75
+                      },
+                      "restSeconds": 120
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "days": [
+        {
+          "day": 1,
+          "name": "Lower strength",
+          "blocks": [
+            {
+              "kind": "straight",
+              "exercises": [
+                {
+                  "exerciseId": "barbell-back-squat",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "percent1rm",
+                        "percent": 77.5
+                      },
+                      "restSeconds": 120
+                    },
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "percent1rm",
+                        "percent": 77.5
+                      },
+                      "restSeconds": 120
+                    },
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "percent1rm",
+                        "percent": 77.5
+                      },
+                      "restSeconds": 120
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "day": 3,
+          "name": "Upper strength",
+          "blocks": [
+            {
+              "kind": "straight",
+              "exercises": [
+                {
+                  "exerciseId": "barbell-bench-press",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "fixed",
+                        "weight": 40
+                      },
+                      "restSeconds": 120
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "superset",
+              "name": "Accessories",
+              "roundRestSeconds": 90,
+              "exercises": [
+                {
+                  "exerciseId": "dumbbell-row",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "range",
+                        "min": 8,
+                        "max": 12
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "fixed",
+                        "weight": 20
+                      },
+                      "restSeconds": 0
+                    },
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "range",
+                        "min": 8,
+                        "max": 12
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "fixed",
+                        "weight": 20
+                      },
+                      "restSeconds": 0
+                    }
+                  ]
+                },
+                {
+                  "exerciseId": "push-up",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "amrap"
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "bodyweight"
+                      },
+                      "restSeconds": 0
+                    },
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "amrap"
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "bodyweight"
+                      },
+                      "restSeconds": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "day": 5,
+          "name": "Pull strength",
+          "blocks": [
+            {
+              "kind": "straight",
+              "exercises": [
+                {
+                  "exerciseId": "barbell-deadlift",
+                  "sets": [
+                    {
+                      "kind": "work",
+                      "reps": {
+                        "kind": "fixed",
+                        "count": 5
+                      },
+                      "rpe": {
+                        "min": 8,
+                        "max": 8
+                      },
+                      "load": {
+                        "kind": "percent1rm",
+                        "percent": 75
+                      },
+                      "restSeconds": 120
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "source": "Illustrative import example, not a prescribed program"
+}

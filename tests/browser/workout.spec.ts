@@ -1,0 +1,393 @@
+import { test, expect, type Page } from "@playwright/test";
+import {
+  blankProgram,
+  defaultSet,
+  type ProgramDocument,
+} from "../../src/workout/schema";
+
+async function open(page: Page) {
+  await page.goto("./");
+  await expect(
+    page.getByRole("heading", { name: "Today’s training" }),
+  ).toBeVisible();
+  if (process.env.PAGES_TEST === "1")
+    await expect
+      .poll(() => page.evaluate(() => crossOriginIsolated).catch(() => false), {
+        timeout: 30000,
+      })
+      .toBe(true);
+}
+async function importProgram(page: Page, document: ProgramDocument) {
+  await page.getByRole("link", { name: "Plans", exact: true }).click();
+  await page.locator("input[type=file]").setInputFiles({
+    name: "program.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(document)),
+  });
+  await expect(
+    page.getByRole("dialog", { name: "Import preview" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Save new copy" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+}
+async function activate(page: Page) {
+  await page.getByRole("button", { name: "Activate", exact: true }).click();
+  await page
+    .getByRole("button", { name: /Activate My training block/ })
+    .click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await page.getByRole("button", { name: "Start workout →" }).click();
+  await expect(page.locator(".set-card")).toHaveCount(3);
+}
+async function tested(page: Page, weight: string, daysAgo: number) {
+  await page.getByRole("link", { name: "Progress", exact: true }).click();
+  await page.getByLabel("Test exercise").selectOption("barbell-back-squat");
+  await page.getByLabel("Test weight (kg)").fill(weight);
+  const date = await page.evaluate((days) => {
+    const d = new Date();
+    d.setDate(d.getDate() - days);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }, daysAgo);
+  await page.getByLabel("Test date").fill(date);
+  await page.getByRole("button", { name: "Save explicit 1RM test" }).click();
+  await expect(page.locator(".current-1rm")).toContainText(weight + " kg");
+}
+
+test("graphical planner creates and edits multiweek supersets and exports a valid program", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await open(page);
+  await page.getByRole("link", { name: "Plans", exact: true }).click();
+  await page.getByRole("button", { name: "+ New program" }).click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel("Program name").fill("My gym block");
+  await dialog.getByRole("button", { name: "+ Superset", exact: true }).click();
+  await dialog.getByRole("button", { name: "Duplicate week" }).click();
+  await dialog
+    .getByRole("button", { name: "Save program", exact: true })
+    .click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "My gym block" }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "View targets" }).click();
+  await expect(page.getByRole("dialog")).toContainText("SUPERSET");
+  await expect(page.getByRole("dialog")).toContainText("Week 2");
+  await page.getByRole("button", { name: "Close dialog" }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export JSON", exact: true }).click();
+  expect((await download).suggestedFilename()).toBe("barpath-program.json");
+  expect(errors).toEqual([]);
+});
+
+test("percentage targets, draft resume, rest controls, partial finish, graphs and offline navigation", async ({
+  page,
+  context,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize({ width: 402, height: 874 });
+  await open(page);
+  await tested(page, "200", 7);
+  await tested(page, "180", 1);
+  const p = blankProgram();
+  p.weeks[0].days[0].blocks[0].exercises[0].sets.forEach(
+    (s) => (s.load = { kind: "percent1rm", percent: 75 }),
+  );
+  await importProgram(page, p);
+  await activate(page);
+  const first = page.locator(".set-card").first();
+  await expect(first.getByText(/Target: 5 reps · 135 kg/)).toBeVisible();
+  await expect(first.getByLabel("Your RPE")).toHaveValue("");
+  await first.getByLabel("Actual reps").fill("5");
+  await first.getByLabel("Your RPE").fill("8.5");
+  await first
+    .getByRole("button", { name: "Complete set 1", exact: true })
+    .click();
+  await expect(
+    first.getByRole("button", { name: "Undo completion of set 1" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("timer")).toBeVisible();
+  await page.getByRole("button", { name: "+30 sec" }).click();
+  await page.getByRole("button", { name: "Mute", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Unmute", exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("timer")).toBeVisible();
+  await expect(
+    page.locator(".set-card").first().getByLabel("Your RPE"),
+  ).toHaveValue("8.5");
+  await tested(page, "160", 0);
+  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await expect(
+    page
+      .locator(".set-card")
+      .first()
+      .getByText(/Target: 5 reps · 135 kg/),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Finish workout", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Save & finish" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Strength A", exact: true }),
+  ).toBeVisible();
+  await expect(page.getByText(/SKIPPED/)).toHaveCount(2);
+  await expect(page.locator(".set-card").first()).toContainText(
+    "5 reps × 135 kg · reported RPE 8.5",
+  );
+  const csv = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Export CSV", exact: true }).click();
+  expect((await csv).suggestedFilename()).toMatch(/\.csv$/);
+  await page.getByRole("link", { name: "Progress", exact: true }).click();
+  await expect(
+    page.getByRole("img", { name: "Volume over time" }),
+  ).toBeVisible();
+  await page
+    .getByRole("combobox", { name: "Metric", exact: true })
+    .selectOption("e1rm");
+  await page.getByText("View graph data", { exact: true }).click();
+  await expect(page.locator("table")).toContainText("157.5");
+  await expect(page.locator(".current-1rm")).toContainText("160 kg");
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    )
+    .toBe(true);
+  await page.screenshot({
+    path: "test-results/companion-progress-mobile.png",
+    fullPage: true,
+  });
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect(page.getByText("Ready offline", { exact: true })).toBeVisible({
+    timeout: 30000,
+  });
+  await page.reload();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "Progress", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "History", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "Strength A ↗" }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(async () => {
+      const r = await fetch(new URL("rule.md", location.href));
+      return r.ok && (await r.text()).includes("schemaVersion 1");
+    }),
+  ).toBe(true);
+  await context.setOffline(false);
+  expect(errors).toEqual([]);
+});
+
+test("cancel confirms and deletes only the active draft; invalid imports do not replace plans", async ({
+  page,
+}) => {
+  await open(page);
+  await importProgram(page, blankProgram());
+  await activate(page);
+  const first = page.locator(".set-card").first();
+  await first.getByLabel("Actual load (kg)").fill("50");
+  await first.getByText("Notes & 1RM attempt", { exact: true }).click();
+  await first
+    .getByLabel("Explicitly record this as a tested 1RM attempt on Finish")
+    .click();
+  await expect(
+    first.getByLabel(
+      "Explicitly record this as a tested 1RM attempt on Finish",
+    ),
+  ).toBeChecked();
+  await first
+    .getByRole("button", { name: "Complete set 1", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Finish workout", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Save & finish" }).click();
+  await expect(page.getByRole("dialog").getByRole("alert")).toContainText(
+    "successful 1RM test must be a single",
+  );
+  await page.getByRole("button", { name: "Keep training" }).click();
+  await page
+    .getByRole("button", { name: "Cancel workout", exact: true })
+    .click();
+  await expect(page.getByRole("dialog")).toContainText(
+    "lose all set logs, captures, and video recordings",
+  );
+  await page.getByRole("button", { name: "Keep training" }).click();
+  await expect(page.locator(".set-card")).toHaveCount(3);
+  await page
+    .getByRole("button", { name: "Cancel workout", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Discard workout & recordings" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Today’s training" }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Start workout →" }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Plans", exact: true }).click();
+  await page.locator("input[type=file]").setInputFiles({
+    name: "bad.json",
+    mimeType: "application/json",
+    buffer: Buffer.from('{"name":"oops"}'),
+  });
+  await expect(page.getByRole("alert")).toContainText("schemaVersion");
+  await expect(
+    page.getByRole("heading", { name: "My training block" }),
+  ).toBeVisible();
+});
+
+test("saves a native encoded video locally, replays after reload, and deletes video while keeping metrics", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator.mediaDevices, "getUserMedia", {
+      configurable: true,
+      value: async () => {
+        const c = document.createElement("canvas");
+        c.width = 320;
+        c.height = 480;
+        const g = c.getContext("2d")!;
+        let i = 0;
+        const timer = setInterval(() => {
+          g.fillStyle = `hsl(${i++ % 360},50%,30%)`;
+          g.fillRect(0, 0, 320, 480);
+          g.fillStyle = "white";
+          g.fillText("Recorded locally " + i, 20, 40);
+        }, 50);
+        const stream = c.captureStream(20);
+        const track = stream.getVideoTracks()[0],
+          stop = track.stop.bind(track);
+        track.stop = () => {
+          clearInterval(timer);
+          stop();
+        };
+        return stream;
+      },
+    });
+  });
+  await open(page);
+  const p = blankProgram();
+  p.exercises.push({ id: "cable-row", name: "Cable row", velocityLift: null });
+  p.weeks[0].days[0].blocks[0].exercises[0] = {
+    exerciseId: "cable-row",
+    sets: [1, 2, 3].map(() => ({
+      ...defaultSet(),
+      load: { kind: "fixed", weight: 40 },
+    })),
+  };
+  await importProgram(page, p);
+  await activate(page);
+  await page
+    .locator(".set-card")
+    .first()
+    .getByRole("button", { name: "Record video", exact: false })
+    .click();
+  await page.getByRole("button", { name: "Open camera", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start capture", exact: true })
+    .click();
+  await expect(page.getByText("● Recording", { exact: true })).toBeVisible();
+  await expect
+    .poll(() =>
+      page.evaluate(async () => {
+        const db = await new Promise<IDBDatabase>((r) => {
+          const q = indexedDB.open("barpath");
+          q.onsuccess = () => r(q.result);
+        });
+        const result = await new Promise<number>((r) => {
+          const q = db
+            .transaction("videoChunks")
+            .objectStore("videoChunks")
+            .count();
+          q.onsuccess = () => r(q.result);
+        });
+        db.close();
+        return result;
+      }),
+    )
+    .toBeGreaterThan(0);
+  await page
+    .getByRole("button", { name: "Save take & complete set", exact: false })
+    .click();
+  await expect(page.getByRole("status")).toContainText("set completed");
+  await page.getByRole("button", { name: "Close camera", exact: true }).click();
+  await page.reload();
+  const card = page.locator(".set-card").first();
+  await card.getByText(/1 saved take/).click();
+  const player = card.locator('video[aria-label="Saved set video"]');
+  await expect(player).toBeVisible();
+  await expect
+    .poll(() => player.evaluate((v: HTMLVideoElement) => v.readyState))
+    .toBeGreaterThanOrEqual(1);
+  const download = page.waitForEvent("download");
+  await card.getByRole("link", { name: "Download video" }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.(mp4|webm)$/);
+  await card.getByRole("button", { name: "Delete video only" }).click();
+  await expect(card.locator("video")).toHaveCount(0);
+  await expect(
+    card.getByRole("button", { name: "Undo completion of set 1" }),
+  ).toBeVisible();
+  await expect(card).toContainText("Metrics only");
+  // A full video store must not stop set metrics and completion from saving.
+  await page.evaluate(() => {
+    const original = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (
+      value: unknown,
+      key?: IDBValidKey,
+    ) {
+      if (this.name === "videoChunks") {
+        (window as unknown as { quotaWrites: number }).quotaWrites =
+          ((window as unknown as { quotaWrites: number }).quotaWrites ?? 0) + 1;
+        throw new DOMException(
+          "Simulated video storage quota",
+          "QuotaExceededError",
+        );
+      }
+      return key === undefined
+        ? original.call(this, value)
+        : original.call(this, value, key);
+    };
+  });
+  const second = page.locator(".set-card").nth(1);
+  await second
+    .getByRole("button", { name: "Record video", exact: false })
+    .click();
+  await page.getByRole("button", { name: "Open camera", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Start capture", exact: true })
+    .click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => (window as unknown as { quotaWrites: number }).quotaWrites ?? 0,
+      ),
+    )
+    .toBeGreaterThan(0);
+  await page
+    .getByRole("button", { name: "Save take & complete set", exact: false })
+    .click();
+  await expect(page.getByRole("alert")).toContainText(
+    "Video could not be fully saved",
+  );
+  await page.getByRole("button", { name: "Close camera", exact: true }).click();
+  await expect(
+    second.getByRole("button", { name: "Undo completion of set 2" }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page
+      .locator(".set-card")
+      .nth(1)
+      .getByRole("button", { name: "Undo completion of set 2" }),
+  ).toBeVisible();
+});

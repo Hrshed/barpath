@@ -6,9 +6,12 @@ async function openApp(page: Page) {
   await page.goto("./");
   if (process.env.PAGES_TEST === "1") {
     await expect
-      .poll(() => page.evaluate(() => crossOriginIsolated), { timeout: 30000 })
+      .poll(() => page.evaluate(() => crossOriginIsolated).catch(() => false), {
+        timeout: 30000,
+      })
       .toBe(true);
   }
+  await page.goto("./#/measure");
 }
 
 test("sample session, export, empty history, and mobile layout", async ({
@@ -368,7 +371,7 @@ test("stores and removes real session records, and records independent scale val
   await openApp(page);
   await page.evaluate(async () => {
     const db = await new Promise<IDBDatabase>((resolve, reject) => {
-      const r = indexedDB.open("barpath", 1);
+      const r = indexedDB.open("barpath", 2);
       r.onsuccess = () => resolve(r.result);
       r.onerror = () => reject(r.error);
     });

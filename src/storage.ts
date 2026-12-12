@@ -2,11 +2,38 @@ import { openDB } from "idb";
 import type { Session, ValidationTrial } from "./types";
 
 let connection: ReturnType<typeof openDB> | null = null;
-const database = () =>
-  (connection ??= openDB("barpath", 1, {
-    upgrade(db) {
-      db.createObjectStore("sessions", { keyPath: "id" });
-      db.createObjectStore("validation", { keyPath: "id" });
+export const database = () =>
+  (connection ??= openDB("barpath", 2, {
+    upgrade(db, oldVersion, _new, tx) {
+      if (oldVersion < 1) {
+        db.createObjectStore("sessions", { keyPath: "id" });
+        db.createObjectStore("validation", { keyPath: "id" });
+      }
+      if (oldVersion < 2) {
+        tx.objectStore("sessions").createIndex("byWorkout", "workoutId");
+        db.createObjectStore("programs", { keyPath: "id" });
+        db.createObjectStore("exercises", { keyPath: "id" });
+        db.createObjectStore("oneRmAttempts", { keyPath: "id" });
+        const workouts = db.createObjectStore("workouts", { keyPath: "id" });
+        workouts.createIndex("byStatus", "status");
+        db.createObjectStore("settings", { keyPath: "key" });
+        const recordings = db.createObjectStore("recordings", {
+          keyPath: "id",
+        });
+        recordings.createIndex("byWorkout", "workoutId");
+        const chunks = db.createObjectStore("videoChunks", {
+          keyPath: ["recordingId", "sequence"],
+        });
+        chunks.createIndex("byRecording", "recordingId");
+      }
+    },
+    blocked() {
+      if (typeof window !== "undefined")
+        window.dispatchEvent(new Event("barpath-storage-blocked"));
+    },
+    blocking() {
+      void connection?.then((db) => db.close());
+      connection = null;
     },
     terminated() {
       connection = null;
@@ -21,9 +48,9 @@ export async function saveSession(session: Session) {
 }
 export async function listSessions(): Promise<Session[]> {
   const db = await database();
-  return (await db.getAll("sessions")).sort((a, b) =>
-    b.createdAt.localeCompare(a.createdAt),
-  );
+  return (await db.getAll("sessions"))
+    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+    .filter((s) => !s.workoutId);
 }
 export async function removeSession(id: string) {
   const db = await database();

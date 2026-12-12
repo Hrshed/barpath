@@ -57,12 +57,15 @@ export interface Rep {
 export interface Session {
   id: string;
   createdAt: string;
-  lift: Lift;
+  lift: string;
   calibration: Calibration | null;
   samples: VelocitySample[];
   reps: Rep[];
   demo: boolean;
   interrupted?: string;
+  workoutId?: string;
+  setId?: string;
+  recordingId?: string;
 }
 export interface ValidationTrial {
   id: string;

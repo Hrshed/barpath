@@ -22,11 +22,13 @@ export default defineConfig({
         "license.txt",
         "NOTICE.txt",
         "third-party-licenses.txt",
+        "rule.md",
       ],
       manifest: {
-        name: "Barpath · Velocity lab",
+        name: "Barpath · Training journal",
         short_name: "Barpath",
-        description: "Personal barbell velocity lab",
+        description:
+          "Offline workout planner, training journal, and barbell velocity tool",
         theme_color: "#151c19",
         background_color: "#f4f4ed",
         display: "standalone",

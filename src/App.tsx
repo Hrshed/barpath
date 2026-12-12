@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { useRegisterSW } from "virtual:pwa-register/react";
+import { useWorkout } from "./workout/context";
 import { CaptureEngine } from "./capture/engine";
 import { checkEngines } from "./capture/health";
-import { useIsolation } from "./capture/useIsolation";
 import { appUrl, repositoryUrl } from "./urls";
 import type { CameraPreset } from "./capture/sensors";
 import { contains, simplePolygon } from "./core/geometry";
@@ -84,11 +83,9 @@ export default function App() {
   const trace = useRef<VelocitySample[]>([]);
   const lastRender = useRef(0);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
-  const {
-    needRefresh: [needRefresh],
-    offlineReady: [offlineReady],
-    updateServiceWorker,
-  } = useRegisterSW();
+  const { needRefresh, offlineReady, updateApp, setCaptureBusy, canUpdate } =
+    useWorkout();
+  const updateServiceWorker = (_reload: boolean) => updateApp();
   const busy = [
     "starting",
     "outline",
@@ -97,7 +94,10 @@ export default function App() {
     "ready",
     "lifting",
   ].includes(phase);
-  useIsolation(phase === "idle" && !checking);
+  useEffect(() => {
+    setCaptureBusy(busy || checking);
+    return () => setCaptureBusy(false);
+  }, [busy, checking, setCaptureBusy]);
   const activeStage =
     phase === "scan" ? 1 : phase === "ready" || phase === "lifting" ? 2 : 0;
   const sampleMode = phase === "review" && !!session?.demo;
@@ -459,7 +459,7 @@ export default function App() {
             {storageError}
           </div>
         )}
-        {needRefresh && !busy && (
+        {needRefresh && !busy && canUpdate && (
           <div className="notice">
             A new version is ready.
             <button onClick={() => void updateServiceWorker(true)}>

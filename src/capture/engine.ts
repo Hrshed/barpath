@@ -98,6 +98,7 @@ export class CaptureEngine {
   constructor(
     private events: Events,
     private preset: CameraPreset = "iphone17",
+    private retainCalibration = false,
   ) {}
   private setPhase(phase: Phase) {
     this.phase = phase;
@@ -215,6 +216,9 @@ export class CaptureEngine {
   }
   get frameSize() {
     return { width: this.capture.width, height: this.capture.height };
+  }
+  get mediaStream() {
+    return this.stream;
   }
   get profile() {
     return this.sensors.device?.label ?? "Camera";
@@ -602,6 +606,7 @@ export class CaptureEngine {
     this.detector = new RepDetector();
     this.processed = [];
     this.setPhase("lifting");
+    return this.session.id;
   }
   stopSet(reason?: string) {
     if (this.session) {
@@ -611,8 +616,17 @@ export class CaptureEngine {
       this.events.session(this.session);
       this.session = null;
     }
-    this.close(false);
-    this.setPhase("review");
+    if (
+      this.retainCalibration &&
+      !reason &&
+      this.calibration &&
+      !this.invalid
+    ) {
+      this.setPhase("ready");
+    } else {
+      this.close(false);
+      this.setPhase("review");
+    }
   }
   rescan() {
     if (!this.stream) {

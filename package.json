@@ -1,7 +1,7 @@
 {
   "name": "barpath",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -13,8 +13,9 @@
     "vendor:download": "python3 scripts/vendor.py",
     "icons": "node scripts/icons.mjs",
     "format": "prettier --write src tests vite.config.ts vitest.config.ts playwright.config.ts tsconfig.json package.json index.html",
-    "prebuild": "node scripts/legal.mjs",
-    "test:pages": "BASE_PATH=/barpath/ npm run build && PAGES_TEST=1 BASE_PATH=/barpath/ playwright test"
+    "prebuild": "npm run program:generate && node scripts/legal.mjs",
+    "test:pages": "BASE_PATH=/barpath/ npm run build && PAGES_TEST=1 BASE_PATH=/barpath/ playwright test",
+    "program:generate": "node --experimental-strip-types scripts/program-artifacts.mjs"
   },
   "dependencies": {
     "@techstark/opencv-js": "^4.12.0-release.1",
@@ -23,9 +24,12 @@
     "ml-matrix": "^6.12.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-hook-form": "^7.93.0",
+    "react-router-dom": "^7.18.7",
     "workbox-core": "^7.4.1",
     "workbox-precaching": "^7.4.1",
-    "workbox-routing": "^7.4.1"
+    "workbox-routing": "^7.4.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
@@ -34,6 +38,7 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.1.1",
+    "fake-indexeddb": "^6.2.9",
     "prettier": "^3.10.2",
     "typescript": "^5.9.3",
     "vite": "^7.2.2",

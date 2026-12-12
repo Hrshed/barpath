@@ -10,6 +10,9 @@ This application uses existing libraries; retain their notices when distributing
 | React / React DOM | UI | MIT; [upstream](https://github.com/facebook/react) |
 | Chart.js | Velocity plots | MIT; [upstream](https://github.com/chartjs/Chart.js) |
 | idb | IndexedDB wrapper | ISC; [upstream](https://github.com/jakearchibald/idb) |
+| React Hook Form | Program editor form and repeated fields | MIT; [upstream](https://github.com/react-hook-form/react-hook-form) |
+| Zod | Strict program validation and JSON Schema generation | MIT; [upstream](https://github.com/colinhacks/zod) |
+| React Router | Static-host-compatible hash navigation | MIT; [upstream](https://github.com/remix-run/react-router) |
 | Vite / vite-plugin-pwa / Workbox | Build and offline app | MIT (Vite/plugin), MIT (Workbox); package notices retained in dependencies |
 | resvg-js | Build-time icon rasterization | MPL-2.0; [upstream](https://github.com/thx/resvg-js) |
 
