@@ -415,3 +415,28 @@ export async function recoverRecordings() {
 export async function getCapture(id: string): Promise<Session | undefined> {
   return (await database()).get("sessions", id);
 }
+
+export async function setRest(
+  workoutId: string,
+  setId: string,
+  seconds: number,
+  remaining = false,
+) {
+  if (!Number.isInteger(seconds) || seconds < 0 || seconds > 3600)
+    throw new Error("Rest must be 0–3600 seconds.");
+  return mutateWorkout(workoutId, (w) => {
+    if (w.status !== "active") throw new Error("Workout is no longer active.");
+    const set = w.sets.find((s) => s.id === setId);
+    if (!set) throw new Error("Set not found.");
+    if (remaining) {
+      if (w.restSetId === setId && w.restDeadline !== null) {
+        w.restStartedAt = Date.now();
+        w.restDeadline = Date.now() + seconds * 1000;
+      }
+    } else
+      for (const s of w.sets)
+        if (s.id === setId || (set.superset && s.block === set.block))
+          s.restSeconds = seconds;
+    return w;
+  });
+}

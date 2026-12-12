@@ -21,10 +21,11 @@ import {
 } from "./repository";
 import type { ScheduleDay, SetLog, Workout } from "./types";
 import { Dialog } from "../components/Dialog";
-import { RestTimer, primeRestAudio } from "../components/RestTimer";
+import { primeRestAudio } from "../components/RestTimer";
 import { CapturePanel } from "./CapturePanel";
 import { database } from "../storage";
 import { TrainingHub } from "./TrainingHub";
+import { WorkoutSets } from "./WorkoutSets";
 import { SetCaptures } from "./WorkoutDetail";
 
 export function Today() {
@@ -68,7 +69,6 @@ export function Today() {
       <>
         <div className="page-heading">
           <div>
-            <p className="eyebrow">WORKOUT IN PROGRESS · SAVED ON THIS PHONE</p>
             <h1>{active.name}</h1>
             <p>
               Week {active.week} · Day {active.day} · {active.scheduledDate}
@@ -84,88 +84,24 @@ export function Today() {
             <p className="preserve-lines">{active.notes}</p>
           </details>
         )}
-        <div className="set-list grouped-sets">
-          {Array.from(new Set(active.sets.map((s) => s.block))).map((block) => {
-            const rows = active.sets.filter((s) => s.block === block);
-            const next = active.sets.find((s) => s.status === "pending");
-            const names = Array.from(
-              new Set(rows.map((s) => s.exercise.name)),
-            ).join(" + ");
-            return (
-              <details
-                className="card exercise-bubble"
-                key={block}
-                open={
-                  next?.block === block ||
-                  (!!active.restDeadline &&
-                    rows.some((s) => s.id === active.restSetId))
-                }
-              >
-                <summary>
-                  <strong>{names}</strong>
-                  <span>
-                    {rows.filter((s) => s.status === "completed").length}/
-                    {rows.length} ✓
-                  </span>
-                </summary>
-                {rows.map((s) => (
-                  <div key={s.id}>
-                    <SetCard
-                      compact
-                      workout={active}
-                      set={s}
-                      index={active.sets.indexOf(s)}
-                      onCapture={() => setCapture(s.id)}
-                    />
-                    {active.restDeadline && active.restSetId === s.id ? (
-                      <RestTimer
-                        workout={active}
-                        sound={ctx.settings.restSound}
-                        onChange={(deadline) =>
-                          void ctx.act(() =>
-                            mutateWorkout(active.id, (w) => ({
-                              ...w,
-                              restDeadline: deadline,
-                            })),
-                          )
-                        }
-                        onToggleSound={() =>
-                          void ctx.act(() =>
-                            putSettings({
-                              ...ctx.settings,
-                              restSound: !ctx.settings.restSound,
-                            }),
-                          )
-                        }
-                      />
-                    ) : (
-                      <div className="rest-divider">
-                        <span>
-                          {s.superset ? "Round rest" : "Rest"} · {s.restSeconds}
-                          s
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </details>
-            );
-          })}
-        </div>
-        <label className="card">
-          Workout notes
-          <textarea
-            defaultValue={active.notes}
-            key={active.id}
-            onChange={(e) => {
-              const notes = e.target.value;
-              if (notes !== active.notes)
-                void ctx.act(() =>
-                  mutateWorkout(active.id, (w) => ({ ...w, notes })),
-                );
-            }}
-          />
-        </label>
+        <WorkoutSets key={active.id} workout={active} onCapture={setCapture} />
+        <details className="card workout-notes">
+          <summary>Notes</summary>
+          <label>
+            <span className="sr-only">Workout notes</span>
+            <textarea
+              defaultValue={active.notes}
+              key={active.id}
+              onChange={(e) => {
+                const notes = e.target.value;
+                if (notes !== active.notes)
+                  void ctx.act(() =>
+                    mutateWorkout(active.id, (w) => ({ ...w, notes })),
+                  );
+              }}
+            />
+          </label>
+        </details>
         <div className="workout-actions">
           <p>
             {totals!.reps} reps ·{" "}
@@ -268,6 +204,7 @@ export function SetCard({
   onCapture,
   readOnly = false,
   compact = false,
+  showExercise = false,
 }: {
   workout: Workout;
   set: SetLog;
@@ -275,18 +212,19 @@ export function SetCard({
   onCapture?: () => void;
   readOnly?: boolean;
   compact?: boolean;
+  showExercise?: boolean;
 }) {
   const ctx = useWorkout(),
     [saving, setSaving] = useState(false),
-    [fields, setFields] = useState({
-      weight:
-        s.actualWeightKg === null
-          ? ""
-          : numberText(fromKg(s.actualWeightKg, workout.units), 3),
-      reps: s.actualReps === null ? "" : String(s.actualReps),
-      rpe: s.reportedRpe === null ? "" : String(s.reportedRpe),
-    });
-  // Refresh local fields after a capture fills reps, without resetting an in-progress edit.
+    [edited, setEdited] = useState<string[]>([]);
+  const [fields, setFields] = useState({
+    weight:
+      s.actualWeightKg === null
+        ? ""
+        : numberText(fromKg(s.actualWeightKg, workout.units), 3),
+    reps: s.actualReps === null ? "" : String(s.actualReps),
+    rpe: s.reportedRpe === null ? "" : String(s.reportedRpe),
+  });
   useEffect(() => {
     if (s.activeCaptureId)
       setFields((f) => ({
@@ -301,30 +239,23 @@ export function SetCard({
     reportedRpe: fields.rpe === "" ? null : Number(fields.rpe),
   });
   function changeField(key: keyof typeof fields, value: string) {
-    setFields({ ...fields, [key]: value });
-    const numeric = value === "" ? null : Number(value);
+    setFields((f) => ({ ...f, [key]: value }));
+    setEdited((v) => (v.includes(key) ? v : [...v, key]));
+    const n = value === "" ? null : Number(value);
     const changed =
       key === "weight"
-        ? {
-            actualWeightKg:
-              numeric === null ? null : toKg(numeric, workout.units),
-          }
+        ? { actualWeightKg: n === null ? null : toKg(n, workout.units) }
         : key === "reps"
-          ? { actualReps: numeric }
-          : { reportedRpe: numeric };
-    // Save pending edits immediately, including blanks. Completed sets keep their last valid value while editing.
+          ? { actualReps: n }
+          : { reportedRpe: n };
     if (
       s.status !== "completed" ||
-      (numeric !== null &&
-        Number.isFinite(numeric) &&
-        (key !== "reps" || (Number.isInteger(numeric) && numeric >= 1)) &&
-        (key !== "rpe" ||
-          (numeric >= 1 && numeric <= 10 && (numeric * 2) % 1 === 0)))
+      (n !== null &&
+        Number.isFinite(n) &&
+        (key !== "reps" || (Number.isInteger(n) && n >= 1)) &&
+        (key !== "rpe" || (n >= 1 && n <= 10 && (n * 2) % 1 === 0)))
     )
       void ctx.act(() => patchSet(workout.id, s.id, changed));
-  }
-  async function saveFields() {
-    await ctx.act(() => patchSet(workout.id, s.id, patch()));
   }
   async function tick() {
     setSaving(true);
@@ -335,76 +266,53 @@ export function SetCard({
     });
     setSaving(false);
   }
-  const estimated = s.stats.estimatedRpe;
+  const prescribed = (key: string) =>
+    s.status === "pending" &&
+    !edited.includes(key) &&
+    (key === "weight"
+      ? s.actualWeightKg === s.targetLoadKg
+      : key === "reps"
+        ? s.prescription.reps.kind === "fixed" &&
+          s.actualReps === s.prescription.reps.count
+        : false);
+  const est = s.stats.estimatedRpe;
   return (
     <article
       className={`${compact ? "compact-set" : "card"} set-card ${s.status === "completed" ? "completed" : ""}`}
     >
-      <div className="row-between">
-        <div>
+      {(!compact || showExercise) && <h2>{s.exercise.name}</h2>}
+      {readOnly ? (
+        <>
           <p className="eyebrow">
-            {s.superset
-              ? `SUPERSET ${s.block + 1} · ROUND ${s.round + 1}`
-              : `SET ${s.round + 1}`}{" "}
-            · {s.prescription.kind.toUpperCase()}
+            SET {s.round + 1} · {s.prescription.kind.toUpperCase()}
             {s.status === "skipped" ? " · SKIPPED" : ""}
           </p>
-          {(!compact || s.superset) && <h2>{s.exercise.name}</h2>}
-        </div>
-        {!readOnly && (
-          <button
-            className={`set-tick ${s.status === "completed" ? "checked" : ""}`}
-            disabled={saving}
-            aria-label={
-              s.status === "completed"
-                ? `Undo completion of set ${index + 1}`
-                : `Complete set ${index + 1}`
-            }
-            aria-pressed={s.status === "completed"}
-            onClick={() => void tick()}
-          >
-            {saving ? "…" : "✓"}
-          </button>
-        )}
-      </div>
-      <p className="target-line">
-        Target: {repTarget(s.prescription)} reps ·{" "}
-        {s.prescription.load.kind === "bodyweight"
-          ? "bodyweight"
-          : s.targetLoadKg !== null
-            ? `${numberText(fromKg(s.targetLoadKg, workout.units))} ${workout.units}`
-            : s.prescription.load.kind === "percent1rm"
-              ? "needs tested 1RM — enter load"
-              : "enter load"}{" "}
-        · RPE {rpeTarget(s.prescription)} · {s.restSeconds}s{" "}
-        {s.superset ? "round " : ""}rest
-      </p>
-      {s.prescription.load.kind === "percent1rm" && (
-        <p className="muted small-copy">
-          {s.prescription.load.percent}% of{" "}
-          {s.oneRmId
-            ? "tested 1RM at workout start. Target is fixed for this workout."
-            : "tested 1RM. No eligible test found."}
-        </p>
-      )}
-      {s.prescription.notes && (
-        <p className="preserve-lines">{s.prescription.notes}</p>
-      )}
-      {readOnly ? (
-        <p>
-          {numberText(s.actualReps, 0)} reps ×{" "}
-          {s.prescription.load.kind === "bodyweight"
-            ? "bodyweight"
-            : `${s.actualWeightKg === null ? "—" : numberText(fromKg(s.actualWeightKg, workout.units))} ${workout.units}`}{" "}
-          · reported RPE {numberText(s.reportedRpe)}
-          {s.status === "completed" ? " ✓" : ""}
-        </p>
+          <p>
+            {numberText(s.actualReps, 0)} reps ×{" "}
+            {s.prescription.load.kind === "bodyweight" &&
+            s.actualWeightKg === null
+              ? "bodyweight"
+              : `${s.actualWeightKg === null ? "—" : numberText(fromKg(s.actualWeightKg, workout.units))} ${workout.units}`}{" "}
+            · reported RPE {numberText(s.reportedRpe)}
+            {s.status === "completed" ? " ✓" : ""}
+          </p>
+          {s.notes && <p>{s.notes}</p>}
+        </>
       ) : (
         <>
-          <div className="actual-fields">
+          <div className="set-input-row">
+            <span className="set-number" aria-label={`Set ${s.round + 1}`}>
+              {s.round + 1}
+            </span>
             <label>
-              Actual load ({workout.units})
+              <span>
+                {s.prescription.load.kind === "bodyweight"
+                  ? `+${workout.units}`
+                  : workout.units}
+              </span>
               <input
+                aria-label={`Actual load (${workout.units})`}
+                className={prescribed("weight") ? "prescribed-value" : ""}
                 inputMode="decimal"
                 type="number"
                 min="0"
@@ -412,124 +320,146 @@ export function SetCard({
                 value={fields.weight}
                 placeholder={
                   s.prescription.load.kind === "bodyweight"
-                    ? "Optional added load"
-                    : "Total weight"
+                    ? "BW"
+                    : s.targetLoadKg === null
+                      ? "—"
+                      : numberText(fromKg(s.targetLoadKg, workout.units))
                 }
                 onChange={(e) => changeField("weight", e.target.value)}
-                onBlur={() => void saveFields()}
+                onBlur={() =>
+                  void ctx.act(() => patchSet(workout.id, s.id, patch()))
+                }
               />
             </label>
             <label>
-              Actual reps
+              <span>reps</span>
               <input
+                aria-label="Actual reps"
+                className={prescribed("reps") ? "prescribed-value" : ""}
                 inputMode="numeric"
                 type="number"
                 min="0"
                 max="1000"
                 value={fields.reps}
+                placeholder={repTarget(s.prescription)}
                 onChange={(e) => changeField("reps", e.target.value)}
-                onBlur={() => void saveFields()}
+                onBlur={() =>
+                  void ctx.act(() => patchSet(workout.id, s.id, patch()))
+                }
               />
             </label>
             <label>
-              Your RPE
+              <span>RPE</span>
               <input
+                aria-label="Your RPE"
                 inputMode="decimal"
                 type="number"
                 min="1"
                 max="10"
                 step="0.5"
                 value={fields.rpe}
-                placeholder="Optional"
+                placeholder={
+                  s.prescription.rpe ? rpeTarget(s.prescription) : "—"
+                }
                 onChange={(e) => changeField("rpe", e.target.value)}
-                onBlur={() => void saveFields()}
-              />
-            </label>
-          </div>
-          <details className="set-options">
-            <summary>Notes & 1RM attempt</summary>
-            <label>
-              Set notes
-              <textarea
-                defaultValue={s.notes}
-                onChange={(e) =>
-                  void ctx.act(() =>
-                    patchSet(workout.id, s.id, { notes: e.target.value }),
-                  )
+                onBlur={() =>
+                  void ctx.act(() => patchSet(workout.id, s.id, patch()))
                 }
               />
             </label>
-            <label className="check-label">
-              <input
-                type="checkbox"
-                checked={s.confirmOneRm}
-                onChange={(e) =>
-                  void ctx.act(() =>
-                    patchSet(workout.id, s.id, {
-                      confirmOneRm: e.target.checked,
-                    }),
-                  )
-                }
-              />{" "}
-              Explicitly record this as a tested 1RM attempt on Finish
-            </label>
-            {s.confirmOneRm && (
-              <>
+            <button
+              className={`set-tick ${s.status === "completed" ? "checked" : ""}`}
+              disabled={saving}
+              aria-label={
+                s.status === "completed"
+                  ? `Undo completion of set ${index + 1}`
+                  : `Complete set ${index + 1}`
+              }
+              aria-pressed={s.status === "completed"}
+              onClick={() => void tick()}
+            >
+              {saving ? "…" : "✓"}
+            </button>
+            <details className="set-options">
+              <summary aria-label="Set options">⋯</summary>
+              <div className="set-option-panel">
+                <button
+                  className="text-button capture-button"
+                  onClick={onCapture}
+                >
+                  {s.exercise.velocityLift
+                    ? "◎ Measure velocity / record video"
+                    : "◎ Record video"}
+                </button>
                 <label>
-                  Attempt result
-                  <select
-                    value={s.testSuccessful ? "success" : "failed"}
+                  Set notes
+                  <textarea
+                    defaultValue={s.notes}
+                    onChange={(e) =>
+                      void ctx.act(() =>
+                        patchSet(workout.id, s.id, { notes: e.target.value }),
+                      )
+                    }
+                  />
+                </label>
+                <label className="check-label">
+                  <input
+                    type="checkbox"
+                    checked={s.confirmOneRm}
                     onChange={(e) =>
                       void ctx.act(() =>
                         patchSet(workout.id, s.id, {
-                          testSuccessful: e.target.value === "success",
+                          confirmOneRm: e.target.checked,
                         }),
                       )
                     }
-                  >
-                    <option value="success">Successful single</option>
-                    <option value="failed">Failed attempt</option>
-                  </select>
+                  />{" "}
+                  Explicitly record this as a tested 1RM attempt on Finish
                 </label>
-                <p className="muted">
-                  Successful tests need exactly 1 rep. Failed attempts never set
-                  percentage targets. This is separate from calculated e1RM.
-                </p>
-              </>
-            )}
-          </details>
-          <button className="text-button capture-button" onClick={onCapture}>
-            {s.exercise.velocityLift
-              ? "◎ Measure velocity / record video"
-              : "◎ Record video"}
-          </button>
+                {s.confirmOneRm && (
+                  <label>
+                    Attempt result
+                    <select
+                      value={s.testSuccessful ? "success" : "failed"}
+                      onChange={(e) =>
+                        void ctx.act(() =>
+                          patchSet(workout.id, s.id, {
+                            testSuccessful: e.target.value === "success",
+                          }),
+                        )
+                      }
+                    >
+                      <option value="success">Successful single</option>
+                      <option value="failed">Failed attempt</option>
+                    </select>
+                  </label>
+                )}
+              </div>
+            </details>
+          </div>
+          {s.prescription.notes && (
+            <p className="prescription-note">{s.prescription.notes}</p>
+          )}
         </>
       )}
-      {(s.stats.meanVelocity !== null || estimated) && (
+      {(s.stats.meanVelocity !== null || est) && (
         <p className="set-metrics">
-          Mean {numberText(s.stats.meanVelocity, 2)} m/s · Peak{" "}
-          {numberText(s.stats.peakVelocity, 2)} m/s · Loss{" "}
-          {numberText(
-            s.stats.velocityLoss === null ? null : s.stats.velocityLoss * 100,
+          {s.stats.meanVelocity !== null && (
+            <span>{numberText(s.stats.meanVelocity, 2)} m/s</span>
           )}
-          %
-          {estimated && (
-            <>
+          {est && (
+            <span
+              title="Low confidence velocity-loss heuristic"
+              aria-label={`Estimated RPE ${est.value}, low confidence`}
+            >
               {" "}
-              · Est. RPE {estimated.upperBound ? "≤" : ""}
-              {estimated.value} <span className="muted">(low confidence)</span>
-            </>
+              ~{est.upperBound ? "≤" : ""}
+              {est.value} RPE
+            </span>
           )}
-        </p>
-      )}
-      {estimated && (
-        <p className="muted small-copy">
-          Velocity-loss heuristic v1. Not validated as an RPE measurement. Your
-          reported RPE is stored separately.
         </p>
       )}
       {s.captureIds.length > 0 && <SetCaptures workout={workout} set={s} />}
-      {readOnly && s.notes && <p className="preserve-lines">{s.notes}</p>}
     </article>
   );
 }

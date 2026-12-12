@@ -10,7 +10,7 @@ export function primeRestAudio() {
     /* Sound is optional. */
   }
 }
-function beep() {
+export function beepRest() {
   try {
     if (!audio || audio.state !== "running") return;
     const osc = audio.createOscillator(),
@@ -51,7 +51,7 @@ export function RestTimer({
   useEffect(() => {
     if (deadline && seconds === 0 && notified.current !== deadline) {
       notified.current = deadline;
-      if (sound && !document.hidden) beep();
+      if (sound && !document.hidden) beepRest();
     }
   }, [deadline, seconds, sound]);
   if (!deadline) return null;

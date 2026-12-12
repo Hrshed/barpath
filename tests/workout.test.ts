@@ -39,6 +39,7 @@ import {
   rescheduleDay,
   saveCapture,
   selectCapture,
+  setRest,
 } from "../src/workout/repository";
 import {
   defaultSettings,
@@ -485,4 +486,23 @@ it("recognizes focus quotas and rejects targets without corresponding sessions",
   expect(parseProgram(p).weeks[0].quota?.[0].sessions).toBe(1);
   p.weeks[0].quota[0].sessions = 2;
   expect(() => parseProgram(p)).toThrow("session slots");
+});
+
+it("edits rest before starting and adjusts remaining rest without changing set results", async () => {
+  const w = workout();
+  await beginWorkout(w);
+  await setRest(w.id, w.sets[0].id, 75);
+  let saved = (await readCompanion()).workouts[0];
+  expect(saved.restDeadline).toBeNull();
+  expect(saved.sets[0].restSeconds).toBe(75);
+  await patchSet(w.id, w.sets[0].id, { actualWeightKg: 50 });
+  await completeSet(w.id, w.sets[0].id, true);
+  saved = (await readCompanion()).workouts[0];
+  expect(saved.restDeadline! - Date.now()).toBeGreaterThan(74000);
+  await setRest(w.id, w.sets[0].id, 20, true);
+  saved = (await readCompanion()).workouts[0];
+  expect(saved.restDeadline! - Date.now()).toBeLessThanOrEqual(20000);
+  expect(saved.sets[0].restSeconds).toBe(75);
+  expect(saved.sets[0].status).toBe("completed");
+  await expect(setRest(w.id, w.sets[0].id, -1)).rejects.toThrow("0–3600");
 });

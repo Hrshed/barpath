@@ -105,7 +105,10 @@ test("percentage targets, draft resume, rest controls, partial finish, graphs an
   await importProgram(page, p);
   await activate(page);
   const first = page.locator(".set-card").first();
-  await expect(first.getByText(/Target: 5 reps · 135 kg/)).toBeVisible();
+  await expect(first.getByLabel("Actual load (kg)")).toHaveValue("135");
+  await expect(first.getByLabel("Actual load (kg)")).toHaveClass(
+    /prescribed-value/,
+  );
   await expect(first.getByLabel("Your RPE")).toHaveValue("");
   await first.getByLabel("Actual reps").fill("5");
   await first.getByLabel("Your RPE").fill("8.5");
@@ -116,11 +119,18 @@ test("percentage targets, draft resume, rest controls, partial finish, graphs an
     first.getByRole("button", { name: "Undo completion of set 1" }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.getByRole("timer")).toBeVisible();
-  await page.getByRole("button", { name: "+30 sec" }).click();
-  await page.getByRole("button", { name: "Mute", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Increase rest after set 1 by 15 seconds" })
+    .click();
+  await page
+    .getByRole("button", { name: "Reduce rest after set 1 by 15 seconds" })
+    .click();
+  await page.getByRole("button", { name: "Edit rest after set 1" }).click();
+  await page.getByRole("checkbox", { name: "Sound", exact: true }).click();
   await expect(
-    page.getByRole("button", { name: "Unmute", exact: true }),
-  ).toBeVisible();
+    page.getByRole("checkbox", { name: "Sound", exact: true }),
+  ).not.toBeChecked();
+  await page.getByRole("button", { name: "Save rest", exact: true }).click();
   await page.reload();
   await expect(page.getByRole("timer")).toBeVisible();
   await expect(
@@ -129,11 +139,8 @@ test("percentage targets, draft resume, rest controls, partial finish, graphs an
   await tested(page, "160", 0);
   await page.getByRole("link", { name: "Today", exact: true }).click();
   await expect(
-    page
-      .locator(".set-card")
-      .first()
-      .getByText(/Target: 5 reps · 135 kg/),
-  ).toBeVisible();
+    page.locator(".set-card").first().getByLabel("Actual load (kg)"),
+  ).toHaveValue("135");
   await page
     .getByRole("button", { name: "Finish workout", exact: true })
     .click();
@@ -199,7 +206,7 @@ test("cancel confirms and deletes only the active draft; invalid imports do not 
   await activate(page);
   const first = page.locator(".set-card").first();
   await first.getByLabel("Actual load (kg)").fill("50");
-  await first.getByText("Notes & 1RM attempt", { exact: true }).click();
+  await first.locator('summary[aria-label="Set options"]').click();
   await first
     .getByLabel("Explicitly record this as a tested 1RM attempt on Finish")
     .click();
@@ -295,6 +302,11 @@ test("saves a native encoded video locally, replays after reload, and deletes vi
   await page
     .locator(".set-card")
     .first()
+    .locator('summary[aria-label="Set options"]')
+    .click();
+  await page
+    .locator(".set-card")
+    .first()
     .getByRole("button", { name: "Record video", exact: false })
     .click();
   await page.getByRole("button", { name: "Open camera", exact: true }).click();
@@ -364,6 +376,7 @@ test("saves a native encoded video locally, replays after reload, and deletes vi
     };
   });
   const second = page.locator(".set-card").nth(1);
+  await second.locator('summary[aria-label="Set options"]').click();
   await second
     .getByRole("button", { name: "Record video", exact: false })
     .click();
@@ -501,4 +514,176 @@ test("compact focus quotas, free session order, calendar and grouped sets", asyn
     path: "test-results/flexible-today-mobile.png",
     fullPage: true,
   });
+});
+
+test("train a day without collapsing sections, repeated targets or scroll jumps", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 402, height: 874 });
+  await open(page);
+  const p = blankProgram();
+  const work = () => ({
+    ...defaultSet(),
+    load: { kind: "fixed" as const, weight: 50 },
+  });
+  const warm = () => ({
+    ...defaultSet(),
+    kind: "warmup" as const,
+    reps: { kind: "fixed" as const, count: 10 },
+    load: { kind: "fixed" as const, weight: 20 },
+  });
+  p.exercises.push({ id: "push-up", name: "Push-up", velocityLift: null });
+  p.weeks[0].days[0].blocks = [
+    {
+      kind: "straight",
+      exercises: [
+        {
+          exerciseId: "barbell-back-squat",
+          sets: [warm(), warm(), work(), work(), work()],
+        },
+      ],
+    },
+    {
+      kind: "straight",
+      exercises: [
+        {
+          exerciseId: "push-up",
+          sets: [
+            warm(),
+            warm(),
+            ...Array.from({ length: 3 }, () => ({
+              ...work(),
+              load: { kind: "bodyweight" as const },
+              reps: { kind: "range" as const, min: 8, max: 12 },
+            })),
+          ],
+        },
+      ],
+    },
+  ];
+  await importProgram(page, p);
+  await page.getByRole("button", { name: "Activate", exact: true }).click();
+  await page
+    .getByRole("button", { name: /Activate My training block/ })
+    .click();
+  await page.getByRole("link", { name: "Today", exact: true }).click();
+  await page.getByRole("button", { name: "Start workout →" }).click();
+  const warmups = page.locator("#group-warmups"),
+    squat = page.locator("#group-block-0"),
+    push = page.locator("#group-block-1");
+  await expect(warmups).toHaveCount(1);
+  await expect(warmups.locator(".set-card")).toHaveCount(4);
+  await expect(page.locator(".target-line")).toHaveCount(0);
+  await warmups
+    .getByRole("button", { name: "Edit rest after set 1", exact: true })
+    .click();
+  await page.getByLabel("Seconds", { exact: true }).fill("45");
+  await page.getByRole("button", { name: "Save rest", exact: true }).click();
+  await expect(warmups.getByRole("timer")).toHaveCount(0);
+  for (const i of [1, 2, 6, 7]) {
+    const tick = warmups.getByRole("button", {
+      name: `Complete set ${i}`,
+      exact: true,
+    });
+    await tick.evaluate((el) =>
+      el.scrollIntoView({ block: "center", behavior: "instant" }),
+    );
+    const scroll = await page.evaluate(() => scrollY);
+    await tick.click();
+    await expect(
+      warmups.getByRole("button", {
+        name: `Undo completion of set ${i}`,
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(warmups).toHaveAttribute("open", "");
+    expect(
+      Math.abs((await page.evaluate(() => scrollY)) - scroll),
+    ).toBeLessThan(8);
+  }
+  await expect(warmups).toHaveCSS("--fill", "100%");
+  await warmups
+    .getByRole("button", { name: /Next · Barbell back squat/ })
+    .click();
+  await expect(squat).toHaveAttribute("open", "");
+  const first = squat.locator(".set-card").first();
+  await expect(first.getByLabel("Actual load (kg)")).toHaveValue("50");
+  await expect(first.getByLabel("Actual load (kg)")).toHaveClass(
+    /prescribed-value/,
+  );
+  await expect(first.getByLabel("Your RPE")).toHaveValue("");
+  await expect(first.getByLabel("Your RPE")).toHaveAttribute(
+    "placeholder",
+    "8",
+  );
+  await first.getByLabel("Actual load (kg)").fill("55");
+  await expect(first.getByLabel("Actual load (kg)")).not.toHaveClass(
+    /prescribed-value/,
+  );
+  await squat
+    .getByRole("button", { name: "Edit rest after set 3", exact: true })
+    .click();
+  await page.getByLabel("Seconds", { exact: true }).fill("90");
+  await page.getByRole("button", { name: "Save rest", exact: true }).click();
+  await expect(squat.getByRole("timer")).toHaveCount(0);
+  await first
+    .getByRole("button", { name: "Complete set 3", exact: true })
+    .click();
+  await expect(squat).toHaveAttribute("open", "");
+  await expect(squat.getByRole("timer")).toHaveText(/1:(29|30)/);
+  await squat
+    .getByRole("button", { name: "Edit rest after set 3", exact: true })
+    .click();
+  await page.getByLabel("Seconds", { exact: true }).fill("30");
+  await page.getByRole("button", { name: "Save rest", exact: true }).click();
+  await squat
+    .getByRole("button", {
+      name: "Reduce rest after set 3 by 15 seconds",
+      exact: true,
+    })
+    .click();
+  await expect(squat.getByRole("timer")).toHaveText(/0:(14|15)/);
+  await squat
+    .getByRole("button", {
+      name: "Increase rest after set 3 by 15 seconds",
+      exact: true,
+    })
+    .click();
+  await expect(squat.getByRole("timer")).toHaveText(/0:(28|29|30)/);
+  await squat.getByRole("button", { name: "Skip rest", exact: true }).click();
+  await page.screenshot({
+    path: "test-results/training-day-current-mobile.png",
+    fullPage: true,
+  });
+  for (const i of [4, 5])
+    await squat
+      .getByRole("button", { name: `Complete set ${i}`, exact: true })
+      .click();
+  await expect(squat).toHaveAttribute("open", "");
+  await expect(squat).toHaveCSS("--fill", "100%");
+  await squat.getByRole("button", { name: /Next · Push-up/ }).click();
+  await expect(push).toHaveAttribute("open", "");
+  await expect(
+    push.locator(".set-card").first().getByLabel("Actual load (kg)"),
+  ).toHaveAttribute("placeholder", "BW");
+  for (const i of [8, 9, 10]) {
+    const row = push.locator(".set-card").nth(i - 8);
+    await row.getByLabel("Actual reps").fill("10");
+    await row
+      .getByRole("button", { name: `Complete set ${i}`, exact: true })
+      .click();
+  }
+  await expect(push).toHaveAttribute("open", "");
+  await page.screenshot({
+    path: "test-results/training-day-complete-mobile.png",
+    fullPage: true,
+  });
+  await page
+    .getByRole("button", { name: "Finish workout", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Save & finish" }).click();
+  await expect(page.getByText(/SKIPPED/)).toHaveCount(0);
+  await expect(page.locator(".set-card").last()).toContainText(
+    "10 reps × bodyweight · reported RPE —",
+  );
 });
